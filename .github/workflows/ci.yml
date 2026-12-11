@@ -2,7 +2,7 @@ name: Zunftlink CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
 
 # A new commit on the same PR cancels that PR's older run; pushes to main are never cancelled.
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Job names match the checks main's ruleset requires: verify (3.12), verify (3.13), cross-platform (windows-latest).
+  # Job names match the checks the default branch's ruleset requires: verify (3.12), verify (3.13), cross-platform (windows-latest).
   verify:
     runs-on: ubuntu-latest
     strategy:
