@@ -16,3 +16,15 @@ units/*/audit_report.md
 units/*/prompt_*.txt
 units/*/*.py
 units/*/.build_manifest.json
+
+rust_units/*/送出的/
+rust_units/*/external/
+rust_units/*/場.jsonl
+rust_units/*/usage.jsonl
+rust_units/*/.audit_pass.json
+rust_units/*/設計_送出時.json
+rust_units/*/audit_report.md
+rust_units/*/prompt_*.txt
+rust_units/*/報告.txt
+rust_units/*/原話.md
+rust_units/*/.build_manifest.json

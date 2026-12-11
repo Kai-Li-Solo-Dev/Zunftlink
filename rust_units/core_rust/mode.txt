@@ -1,0 +1,4 @@
+language: rust
+mode: direct
+writer: gemma4
+structure_map: ../../structure_map.md

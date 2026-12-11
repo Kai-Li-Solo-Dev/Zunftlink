@@ -1,0 +1,1719 @@
+{
+  "schema_version": "1.1",
+  "description": "Language-neutral Golden Conformance Suite for Zunftlink Core (must pass 100% in Rust, Python, or Go).",
+  "decide_link_cases": [
+    {
+      "id": "S01_proven_clean",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Clean",
+      "expected_reason": "proven_clean"
+    },
+    {
+      "id": "S02_baseline_invalid_status",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "unlinked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Undecided",
+      "expected_reason": "invalid_baseline_proof"
+    },
+    {
+      "id": "S03_baseline_empty_targets",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "file_ref",
+        "spec_hash": "5df34420e764",
+        "targets": [],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Undecided",
+      "expected_reason": "invalid_baseline_proof"
+    },
+    {
+      "id": "S04_baseline_has_missing_refs",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": [
+          "gone.py"
+        ]
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Undecided",
+      "expected_reason": "invalid_baseline_proof"
+    },
+    {
+      "id": "S05_baseline_missing_target_fp",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "file:pkg/helper.py",
+            "uri": "pkg/helper.py",
+            "kind": "file",
+            "fingerprint": null
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "file:pkg/helper.py",
+            "uri": "pkg/helper.py",
+            "kind": "file",
+            "fingerprint": "82487d61cb4c"
+          }
+        ],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Undecided",
+      "expected_reason": "missing_baseline_target_fingerprint"
+    },
+    {
+      "id": "S06_unreadable_target_not_orphan",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "file_ref",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "file:pkg/helper.py",
+            "uri": "pkg/helper.py",
+            "kind": "file",
+            "fingerprint": "82487d61cb4c"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "missing_ref",
+        "rule_id": null,
+        "spec_hash": "5df34420e764",
+        "targets": [],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff"
+      ],
+      "unreadable_targets": [
+        "pkg/helper.py"
+      ],
+      "expected_kind": "Undecided",
+      "expected_reason": "unreadable_endpoint"
+    },
+    {
+      "id": "S07_unreadable_spec_not_orphan",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": null,
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [
+        "README.md"
+      ],
+      "expected_kind": "Undecided",
+      "expected_reason": "unreadable_endpoint"
+    },
+    {
+      "id": "S08_orphan_both",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": null,
+      "present_targets": [],
+      "unreadable_targets": [],
+      "expected_kind": "Orphan",
+      "expected_reason": "orphan_both"
+    },
+    {
+      "id": "S09_orphan_spec",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": null,
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Orphan",
+      "expected_reason": "orphan_spec"
+    },
+    {
+      "id": "S10_orphan_target_case_c",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "file_ref",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "file:pkg/helper.py",
+            "uri": "pkg/helper.py",
+            "kind": "file",
+            "fingerprint": "82487d61cb4c"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "missing_ref",
+        "rule_id": null,
+        "spec_hash": "5df34420e764",
+        "targets": [],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Orphan",
+      "expected_reason": "orphan_target"
+    },
+    {
+      "id": "S11_orphan_partial_missing_ref",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": [
+          "docs/missing.md"
+        ]
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Orphan",
+      "expected_reason": "orphan_missing_ref"
+    },
+    {
+      "id": "S12_lost_unique_case_b",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "unlinked",
+        "rule_id": null,
+        "spec_hash": "5df34420e764",
+        "targets": [],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Lost",
+      "expected_reason": "status_changed:linked->unlinked"
+    },
+    {
+      "id": "S13_lost_became_non_binding",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "non_binding:ignored",
+        "rule_id": null,
+        "spec_hash": "5df34420e764",
+        "targets": [],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Lost",
+      "expected_reason": "status_changed:linked->non_binding:ignored"
+    },
+    {
+      "id": "S14_lost_unknown_status",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "weird_status_v9",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Lost",
+      "expected_reason": "status_changed:linked->weird_status_v9"
+    },
+    {
+      "id": "S15_lost_target_set_shrunk",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          },
+          {
+            "target_id": "code:src/pair.py::beta_gate",
+            "uri": "src/pair.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Lost",
+      "expected_reason": "target_set_changed"
+    },
+    {
+      "id": "S16_lost_target_set_expanded",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          },
+          {
+            "target_id": "code:src/pair.py::beta_gate",
+            "uri": "src/pair.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Lost",
+      "expected_reason": "target_set_changed"
+    },
+    {
+      "id": "S17_undecided_missing_cur_spec_fp",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": null,
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Undecided",
+      "expected_reason": "missing_current_fingerprint"
+    },
+    {
+      "id": "S18_undecided_missing_cur_target_fp",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "file_ref",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "file:pkg/helper.py",
+            "uri": "pkg/helper.py",
+            "kind": "file",
+            "fingerprint": "82487d61cb4c"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "file_ref",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "file:pkg/helper.py",
+            "uri": "pkg/helper.py",
+            "kind": "file",
+            "fingerprint": null
+          }
+        ],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Undecided",
+      "expected_reason": "missing_current_fingerprint"
+    },
+    {
+      "id": "S19_suspect_spec",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "6be2dd5453b7",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Suspect",
+      "expected_reason": "suspect_spec"
+    },
+    {
+      "id": "S20_suspect_target_case_d",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "file_ref",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "file:pkg/helper.py",
+            "uri": "pkg/helper.py",
+            "kind": "file",
+            "fingerprint": "82487d61cb4c"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "file_ref",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "file:pkg/helper.py",
+            "uri": "pkg/helper.py",
+            "kind": "file",
+            "fingerprint": "1bfdc44fbe49"
+          }
+        ],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Suspect",
+      "expected_reason": "suspect_target"
+    },
+    {
+      "id": "S21_suspect_both",
+      "old": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "5df34420e764",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "d82d03683f64"
+          }
+        ],
+        "missing_refs": []
+      },
+      "cur": {
+        "spec_id": "spec:README.md::Retry",
+        "spec_uri": "README.md",
+        "status": "linked",
+        "rule_id": "unique",
+        "spec_hash": "6be2dd5453b7",
+        "targets": [
+          {
+            "target_id": "code:src/retry.py::retry_backoff",
+            "uri": "src/retry.py",
+            "kind": "symbol",
+            "fingerprint": "5ab2f4374443"
+          }
+        ],
+        "missing_refs": []
+      },
+      "present_targets": [
+        "code:src/retry.py::retry_backoff",
+        "code:src/pair.py::beta_gate",
+        "file:pkg/helper.py"
+      ],
+      "unreadable_targets": [],
+      "expected_kind": "Suspect",
+      "expected_reason": "suspect_both"
+    }
+  ],
+  "core_check_cases": [
+    {
+      "id": "C01_all_proven_clean",
+      "baseline": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "file_ref",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "file:pkg/helper.py",
+                "uri": "pkg/helper.py",
+                "kind": "file",
+                "fingerprint": "82487d61cb4c"
+              }
+            ],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/pair.py::beta_gate",
+          "code:src/retry.py::retry_backoff",
+          "file:pkg/helper.py"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py",
+            "pkg/helper.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "current": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "file_ref",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "file:pkg/helper.py",
+                "uri": "pkg/helper.py",
+                "kind": "file",
+                "fingerprint": "82487d61cb4c"
+              }
+            ],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/pair.py::beta_gate",
+          "code:src/retry.py::retry_backoff",
+          "file:pkg/helper.py"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py",
+            "pkg/helper.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "expected_exit_code": 0,
+      "expected_summary": {
+        "clean": 2,
+        "suspect": 0,
+        "orphan": 0,
+        "lost": 0,
+        "undecided": 0,
+        "added": 0
+      }
+    },
+    {
+      "id": "C02_case_b_unique_lost",
+      "baseline": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "file_ref",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "file:pkg/helper.py",
+                "uri": "pkg/helper.py",
+                "kind": "file",
+                "fingerprint": "82487d61cb4c"
+              }
+            ],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/pair.py::beta_gate",
+          "code:src/retry.py::retry_backoff",
+          "file:pkg/helper.py"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py",
+            "pkg/helper.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "current": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "unlinked",
+            "rule_id": null,
+            "spec_hash": "5df34420e764",
+            "targets": [],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "file_ref",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "file:pkg/helper.py",
+                "uri": "pkg/helper.py",
+                "kind": "file",
+                "fingerprint": "82487d61cb4c"
+              }
+            ],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:a.py::retry_backoff",
+          "code:src/pair.py::beta_gate",
+          "code:src/retry.py::retry_backoff",
+          "file:pkg/helper.py"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py",
+            "pkg/helper.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "expected_exit_code": 1,
+      "expected_summary": {
+        "clean": 1,
+        "suspect": 0,
+        "orphan": 0,
+        "lost": 1,
+        "undecided": 0,
+        "added": 0
+      }
+    },
+    {
+      "id": "C03_case_c_file_ref_deleted",
+      "baseline": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "file_ref",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "file:pkg/helper.py",
+                "uri": "pkg/helper.py",
+                "kind": "file",
+                "fingerprint": "82487d61cb4c"
+              }
+            ],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/pair.py::beta_gate",
+          "code:src/retry.py::retry_backoff",
+          "file:pkg/helper.py"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py",
+            "pkg/helper.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "current": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "missing_ref",
+            "rule_id": null,
+            "spec_hash": "5df34420e764",
+            "targets": [],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/retry.py::retry_backoff"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py",
+            "pkg/helper.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "expected_exit_code": 1,
+      "expected_summary": {
+        "clean": 1,
+        "suspect": 0,
+        "orphan": 1,
+        "lost": 0,
+        "undecided": 0,
+        "added": 0
+      }
+    },
+    {
+      "id": "C04_case_d_file_ref_edited",
+      "baseline": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "file_ref",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "file:pkg/helper.py",
+                "uri": "pkg/helper.py",
+                "kind": "file",
+                "fingerprint": "82487d61cb4c"
+              }
+            ],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/pair.py::beta_gate",
+          "code:src/retry.py::retry_backoff",
+          "file:pkg/helper.py"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py",
+            "pkg/helper.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "current": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "file_ref",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "file:pkg/helper.py",
+                "uri": "pkg/helper.py",
+                "kind": "file",
+                "fingerprint": "1bfdc44fbe49"
+              }
+            ],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/pair.py::beta_gate",
+          "code:src/retry.py::retry_backoff",
+          "file:pkg/helper.py"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py",
+            "pkg/helper.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "expected_exit_code": 1,
+      "expected_summary": {
+        "clean": 1,
+        "suspect": 1,
+        "orphan": 0,
+        "lost": 0,
+        "undecided": 0,
+        "added": 0
+      }
+    },
+    {
+      "id": "C05_partial_missing_ref_not_clean",
+      "baseline": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "file_ref",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "file:pkg/helper.py",
+                "uri": "pkg/helper.py",
+                "kind": "file",
+                "fingerprint": "82487d61cb4c"
+              }
+            ],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/pair.py::beta_gate",
+          "code:src/retry.py::retry_backoff",
+          "file:pkg/helper.py"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py",
+            "pkg/helper.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "current": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": [
+              "gone.py"
+            ]
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "file_ref",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "file:pkg/helper.py",
+                "uri": "pkg/helper.py",
+                "kind": "file",
+                "fingerprint": "82487d61cb4c"
+              }
+            ],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/pair.py::beta_gate",
+          "code:src/retry.py::retry_backoff",
+          "file:pkg/helper.py"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py",
+            "pkg/helper.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "expected_exit_code": 1,
+      "expected_summary": {
+        "clean": 1,
+        "suspect": 0,
+        "orphan": 1,
+        "lost": 0,
+        "undecided": 0,
+        "added": 0
+      }
+    },
+    {
+      "id": "C06_unreadable_target_is_undecided",
+      "baseline": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "file_ref",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "file:pkg/helper.py",
+                "uri": "pkg/helper.py",
+                "kind": "file",
+                "fingerprint": "82487d61cb4c"
+              }
+            ],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/pair.py::beta_gate",
+          "code:src/retry.py::retry_backoff",
+          "file:pkg/helper.py"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py",
+            "pkg/helper.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "current": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "missing_ref",
+            "rule_id": null,
+            "spec_hash": "5df34420e764",
+            "targets": [],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/retry.py::retry_backoff"
+        ],
+        "unreadable_targets": [
+          "pkg/helper.py"
+        ],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "expected_exit_code": 1,
+      "expected_summary": {
+        "clean": 1,
+        "suspect": 0,
+        "orphan": 0,
+        "lost": 0,
+        "undecided": 1,
+        "added": 0
+      }
+    },
+    {
+      "id": "C07_rule_provenance_mismatch_refuses_diff",
+      "baseline": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "file_ref",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "file:pkg/helper.py",
+                "uri": "pkg/helper.py",
+                "kind": "file",
+                "fingerprint": "82487d61cb4c"
+              }
+            ],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/pair.py::beta_gate",
+          "code:src/retry.py::retry_backoff",
+          "file:pkg/helper.py"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py",
+            "pkg/helper.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "current": {
+        "rule_provenance": "linker=2.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "file_ref",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "file:pkg/helper.py",
+                "uri": "pkg/helper.py",
+                "kind": "file",
+                "fingerprint": "82487d61cb4c"
+              }
+            ],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/pair.py::beta_gate",
+          "code:src/retry.py::retry_backoff",
+          "file:pkg/helper.py"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py",
+            "pkg/helper.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "expected_exit_code": 2,
+      "expected_error": "RuleProvenanceMismatch"
+    },
+    {
+      "id": "C08_own_output_leaked_refuses_diff",
+      "baseline": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "file_ref",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "file:pkg/helper.py",
+                "uri": "pkg/helper.py",
+                "kind": "file",
+                "fingerprint": "82487d61cb4c"
+              }
+            ],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/pair.py::beta_gate",
+          "code:src/retry.py::retry_backoff",
+          "file:pkg/helper.py"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            "src/retry.py",
+            "pkg/helper.py"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "current": {
+        "rule_provenance": "linker=1.0,reader_md=1.0,reader_py=1.0",
+        "links": [
+          {
+            "spec_id": "spec:README.md::Retry",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "unique",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "code:src/retry.py::retry_backoff",
+                "uri": "src/retry.py",
+                "kind": "symbol",
+                "fingerprint": "d82d03683f64"
+              }
+            ],
+            "missing_refs": []
+          },
+          {
+            "spec_id": "spec:README.md::Helper",
+            "spec_uri": "README.md",
+            "status": "linked",
+            "rule_id": "file_ref",
+            "spec_hash": "5df34420e764",
+            "targets": [
+              {
+                "target_id": "file:pkg/helper.py",
+                "uri": "pkg/helper.py",
+                "kind": "file",
+                "fingerprint": "82487d61cb4c"
+              }
+            ],
+            "missing_refs": []
+          }
+        ],
+        "present_targets": [
+          "code:src/pair.py::beta_gate",
+          "code:src/retry.py::retry_backoff",
+          "file:pkg/helper.py"
+        ],
+        "unreadable_targets": [],
+        "coverage": {
+          "scanned_files": [
+            "README.md",
+            ".zunftlink.json"
+          ],
+          "unlinked_specs": 0
+        }
+      },
+      "expected_exit_code": 2,
+      "expected_error": "OwnOutputLeaked"
+    }
+  ]
+}

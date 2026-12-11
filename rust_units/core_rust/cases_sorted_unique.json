@@ -1,0 +1,40 @@
+{
+ "函式": "sorted_unique",
+ "題": [
+  {
+   "名字": "基本排序去重",
+   "參數": [
+    "&[\"b\".to_string(), \"a\".to_string(), \"b\".to_string()]"
+   ],
+   "預期": "vec![\"a\".to_string(), \"b\".to_string()]"
+  },
+  {
+   "名字": "空輸入",
+   "參數": [
+    "&[] as &[String]"
+   ],
+   "預期": "Vec::<String>::new()"
+  },
+  {
+   "名字": "單一元素",
+   "參數": [
+    "&[\"x\".to_string()]"
+   ],
+   "預期": "vec![\"x\".to_string()]"
+  },
+  {
+   "名字": "全部重複",
+   "參數": [
+    "&[\"c\".to_string(), \"c\".to_string(), \"c\".to_string()]"
+   ],
+   "預期": "vec![\"c\".to_string()]"
+  },
+  {
+   "名字": "多元素混合",
+   "參數": [
+    "&[\"b\".to_string(), \"a\".to_string(), \"c\".to_string(), \"a\".to_string(), \"b\".to_string()]"
+   ],
+   "預期": "vec![\"a\".to_string(), \"b\".to_string(), \"c\".to_string()]"
+  }
+ ]
+}
