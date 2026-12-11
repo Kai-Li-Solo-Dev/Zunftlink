@@ -96,4 +96,4 @@ All 10 product modules (129 functions, 1,737 unit tests) were engineered and ver
 
 ## License
 
-MIT
+Apache-2.0

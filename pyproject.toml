@@ -7,7 +7,7 @@ name = "zunftlink"
 version = "0.1.0"
 description = "Type-checker for Specs — deterministic, zero-LLM Spec-to-Code drift checker"
 readme = "README.md"
-license = {text = "MIT"}
+license = {text = "Apache-2.0"}
 requires-python = ">=3.11"
 dependencies = []
 
