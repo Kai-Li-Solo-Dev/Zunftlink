@@ -6,52 +6,38 @@ import re
 import sys
 import types
 from pathlib import PurePosixPath
-
-import model
 import linker
 import core_diff
 import core_guide
-import readers_spec
 from readers_spec import parse_markdown, parse_toml_example
 from reader_python import parse_python
 from reader_rust import parse_rust
 from reader_toml import parse_config_toml
 import store
 
-# reader_python, reader_rust and store are not in the upstream unit list, so they may
-# be absent when this unit is loaded on its own. Fall back to an empty placeholder
-# module so the import does not fail. Calls stay module-qualified, so tests can
-# monkeypatch attributes on the placeholder (for example store.save_store).
-try:
-    import reader_python
-except ModuleNotFoundError:
-    reader_python = types.ModuleType("reader_python")
+for _mod_name in (
+    "model",
+    "linker",
+    "core_diff",
+    "core_guide",
+    "readers_spec",
+    "reader_python",
+    "reader_rust",
+    "reader_toml",
+    "store",
+):
+    try:
+        globals()[_mod_name] = __import__(_mod_name)
+    except ModuleNotFoundError:
+        globals()[_mod_name] = types.ModuleType(_mod_name)
 
-try:
-    import reader_rust
-except ModuleNotFoundError:
-    reader_rust = types.ModuleType("reader_rust")
+PARSER_MODULES = {
+    "readers_spec": readers_spec,
+    "reader_python": reader_python,
+    "reader_rust": reader_rust,
+    "reader_toml": reader_toml,
+}
 
-try:
-    import store
-except ModuleNotFoundError:
-    store = types.ModuleType("store")
-
-# Exact message returned (exit_code 2) when no baseline store exists.
-NO_BASELINE_MSG = "No baseline found (.zunftlink.json). Run `zunftlink scan` first.\n"
-
-# Lower-cased basename prefixes that are always excluded (case-insensitive startswith).
-EXCLUDE_PREFIXES = ("license", "changelog", "contributing", "security")
-
-# Exact basenames of config TOML files treated as code.
-CODE_BASENAMES = ("pyproject.toml", "Cargo.toml")
-
-# fullmatch against a BASENAME: matches .py (but not test_*.py / *_test.py), .rs,
-# pyproject.toml, Cargo.toml.
-CODE_FILE_RE = re.compile(r"(?!test_)[^/]*(?<!_test)\.py|[^/]*\.rs|pyproject\.toml|Cargo\.toml")
-
-# Parser dispatch key -> (side, module name, function name).
-# Keys: ".md", ".toml.example", ".py", ".rs", "config.toml" (pyproject.toml / Cargo.toml).
 PARSER_TABLE = {
     ".md": ("spec", "readers_spec", "parse_markdown"),
     ".toml.example": ("spec", "readers_spec", "parse_toml_example"),
@@ -60,19 +46,15 @@ PARSER_TABLE = {
     "config.toml": ("code", "reader_toml", "parse_config_toml"),
 }
 
-# Module name -> module object; always resolve the parser with getattr at call time.
-PARSER_MODULES = {
-    "readers_spec": readers_spec,
-    "reader_python": reader_python,
-    "reader_rust": reader_rust,
-    "reader_toml": None,
-}
+CODE_BASENAMES = frozenset({"pyproject.toml", "Cargo.toml"})
 
-try:
-    import reader_toml
-except ModuleNotFoundError:
-    reader_toml = types.ModuleType("reader_toml")
-PARSER_MODULES["reader_toml"] = reader_toml
+EXCLUDE_PREFIXES = ("license", "changelog", "contributing", "security")
+
+CODE_FILE_RE = re.compile(
+    r"(?!(?:test_.*|.*_test)\.py$)(?:.*\.py|.*\.rs|pyproject\.toml|Cargo\.toml)"
+)
+
+NO_BASELINE_MSG = "No baseline found (.zunftlink.json). Run `zunftlink scan` first.\n"
 
 
 def is_excluded_file(rel, config):
@@ -246,22 +228,6 @@ def parse_args(argv):
     return vars(parser.parse_args(argv))
 
 
-def main(argv=None):
-    if argv is None:
-        argv = sys.argv[1:]
-    args = parse_args(argv)
-    if args["command"] == "scan":
-        res = cmd_scan(args["dir"])
-    elif args["command"] == "check":
-        res = cmd_check(args["dir"], as_json=args["json"])
-    elif args["command"] == "guide":
-        res = cmd_guide(args["dir"], file_filter=args["file"], include_all=args["all"], max_items=args["max"])
-    else:
-        res = cmd_clear(args["dir"], spec_id=args["id"])
-    print(res["output"], end="")
-    return int(res["exit_code"])
-
-
 def guide_item(root_dir, spec_part, include_all, code_parts):
     text = store.read_enclosing_slice(root_dir, spec_part)
     reasons = core_guide.classify_rule(spec_part, text, include_all=include_all)
@@ -283,3 +249,19 @@ def format_check_text(diff, packets):
     for orphan in diff["orphans"]:
         lines.append(f"[orphan] {orphan['spec_id']} reason={orphan['reason']} missing={', '.join(orphan.get('missing_codes', []))}")
     return "\n".join(lines) + "\n"
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    if args["command"] == "scan":
+        res = cmd_scan(args["dir"])
+    elif args["command"] == "check":
+        res = cmd_check(args["dir"], as_json=args["json"])
+    elif args["command"] == "guide":
+        res = cmd_guide(args["dir"], file_filter=args["file"], include_all=args["all"], max_items=args["max"])
+    else:
+        res = cmd_clear(args["dir"], spec_id=args["id"])
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    print(res["output"], end="")
+    return int(res["exit_code"])

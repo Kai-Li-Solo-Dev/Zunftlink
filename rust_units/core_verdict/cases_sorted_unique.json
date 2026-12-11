@@ -1,0 +1,45 @@
+{
+ "函式": "sorted_unique",
+ "題": [
+  {
+   "名字": "排序並去除相鄰重複",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"b\".to_string(), \"a\".to_string(), \"b\".to_string()]"
+   ],
+   "預期": "vec![\"a\".to_string(), \"b\".to_string()]"
+  },
+  {
+   "名字": "空切片",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[] as &[String]"
+   ],
+   "預期": "Vec::<String>::new()"
+  },
+  {
+   "名字": "已排序且唯一",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"a\".to_string(), \"b\".to_string(), \"c\".to_string()]"
+   ],
+   "預期": "vec![\"a\".to_string(), \"b\".to_string(), \"c\".to_string()]"
+  },
+  {
+   "名字": "交錯重複需排序後去重",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"b\".to_string(), \"a\".to_string(), \"b\".to_string(), \"a\".to_string()]"
+   ],
+   "預期": "vec![\"a\".to_string(), \"b\".to_string()]"
+  }
+ ]
+}

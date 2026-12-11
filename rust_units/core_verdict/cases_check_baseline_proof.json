@@ -1,0 +1,85 @@
+{
+ "函式": "check_baseline_proof",
+ "題": [
+  {
+   "名字": "valid_baseline_returns_none",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/lib.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "status_not_linked_returns_invalid_baseline_proof",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"unlinked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/lib.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }"
+   ],
+   "預期": "Some(Verdict { spec_id: \"s1\".to_string(), kind: VerdictKind::Undecided, reason: \"invalid_baseline_proof\".to_string(), rule_id: \"core.v1.proof_check\".to_string(), detail_targets: vec![] })"
+  },
+  {
+   "名字": "invalid_spec_hash_length_returns_invalid_baseline_proof",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abc\".to_string()), targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/lib.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }"
+   ],
+   "預期": "Some(Verdict { spec_id: \"s1\".to_string(), kind: VerdictKind::Undecided, reason: \"invalid_baseline_proof\".to_string(), rule_id: \"core.v1.proof_check\".to_string(), detail_targets: vec![] })"
+  },
+  {
+   "名字": "none_spec_hash_returns_invalid_baseline_proof",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: None, targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/lib.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }"
+   ],
+   "預期": "Some(Verdict { spec_id: \"s1\".to_string(), kind: VerdictKind::Undecided, reason: \"invalid_baseline_proof\".to_string(), rule_id: \"core.v1.proof_check\".to_string(), detail_targets: vec![] })"
+  },
+  {
+   "名字": "empty_targets_returns_invalid_baseline_proof",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }"
+   ],
+   "預期": "Some(Verdict { spec_id: \"s1\".to_string(), kind: VerdictKind::Undecided, reason: \"invalid_baseline_proof\".to_string(), rule_id: \"core.v1.proof_check\".to_string(), detail_targets: vec![] })"
+  },
+  {
+   "名字": "non_empty_missing_refs_returns_invalid_baseline_proof",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/lib.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![\"ref1\".to_string()], unresolved_refs: vec![] }"
+   ],
+   "預期": "Some(Verdict { spec_id: \"s1\".to_string(), kind: VerdictKind::Undecided, reason: \"invalid_baseline_proof\".to_string(), rule_id: \"core.v1.proof_check\".to_string(), detail_targets: vec![] })"
+  },
+  {
+   "名字": "non_empty_unresolved_refs_returns_invalid_baseline_proof",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/lib.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![\"ref1\".to_string()] }"
+   ],
+   "預期": "Some(Verdict { spec_id: \"s1\".to_string(), kind: VerdictKind::Undecided, reason: \"invalid_baseline_proof\".to_string(), rule_id: \"core.v1.proof_check\".to_string(), detail_targets: vec![] })"
+  },
+  {
+   "名字": "invalid_target_fingerprint_returns_missing_baseline_target_fingerprint",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/lib.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abc\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }"
+   ],
+   "預期": "Some(Verdict { spec_id: \"s1\".to_string(), kind: VerdictKind::Undecided, reason: \"missing_baseline_target_fingerprint\".to_string(), rule_id: \"core.v1.proof_check\".to_string(), detail_targets: vec![] })"
+  }
+ ]
+}

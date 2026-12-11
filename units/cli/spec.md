@@ -49,7 +49,7 @@ Implement the thin CLI shell for `zunftlink` supporting `scan`, `check`, `guide`
      - `check [dir] [--json]` (default `"."`)
      - `guide [dir] [--file URI] [--all] [--max N]` (default `"."`, `max=10`)
      - `clear [dir] [--id SPEC_ID]` (default `"."`)
-   - `main(argv=None)` parses args, dispatches to the command function, prints `res["output"]` (without extra blank newline), and returns `res["exit_code"]` (int).
+   - `main(argv=None)` parses args, dispatches to the command function, ensures `sys.stdout` is configured for UTF-8 output (`if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")`) so non-UTF-8 consoles (e.g. Windows `cp1252`) can print CJK/Unicode output safely while remaining compatible with `io.StringIO` in tests, prints `res["output"]` (without extra blank newline), and returns `res["exit_code"]` (int).
 
 ## Scope
 - Thin orchestration shell only — all parsing, linking, diffing, guide ranking/rendering, and storage MUST delegate to the imported units (`model`, `linker`, `core_diff`, `core_guide`, `readers_spec`, `reader_python`, `reader_rust`, `reader_toml`, `store`).

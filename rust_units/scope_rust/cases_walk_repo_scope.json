@@ -1,0 +1,69 @@
+{
+ "函式": "walk_repo_scope",
+ "題": [
+  {
+   "名字": "empty_directory",
+   "reqs": [
+    5,
+    1,
+    2
+   ],
+   "參數": [
+    "{ let dir = std::env::temp_dir().join(format!(\"scope_walk_empty_{}\", std::process::id())); let _ = std::fs::create_dir_all(&dir); Box::leak(dir.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+   ],
+   "預期": "Ok(ScopeLedger { scanned_files: vec![], spec_files: vec![], code_files: vec![], ignored_other_files: vec![], excluded_files: vec![], unreadable_files: vec![], excluded_dirs: vec![], total_walked_files: 0, rule_provenance: \"bca42cb8aa95\".to_string() })"
+  },
+  {
+   "名字": "mixed_files_with_own_output",
+   "reqs": [
+    5,
+    1,
+    2,
+    3,
+    4
+   ],
+   "參數": [
+    "{ let dir = std::env::temp_dir().join(format!(\"scope_walk_files_{}\", std::process::id())); let _ = std::fs::create_dir_all(&dir); std::fs::write(dir.join(\"a.md\"), b\"hello\").unwrap(); std::fs::write(dir.join(\"data.csv\"), b\"a,b\").unwrap(); std::fs::write(dir.join(\".zunftlink.json\"), b\"{}\").unwrap(); Box::leak(dir.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+   ],
+   "預期": "Ok(ScopeLedger { scanned_files: vec![\"a.md\".into()], spec_files: vec![\"a.md\".into()], code_files: vec![], ignored_other_files: vec![\"data.csv\".into()], excluded_files: vec![FileEntry { uri: \".zunftlink.json\".into(), reason: \"own_output\".into() }], unreadable_files: vec![], excluded_dirs: vec![], total_walked_files: 3, rule_provenance: \"bca42cb8aa95\".to_string() })"
+  },
+  {
+   "名字": "gitignore_and_universal_dir_pruning",
+   "reqs": [
+    5,
+    1,
+    2,
+    3
+   ],
+   "參數": [
+    "{ let dir = std::env::temp_dir().join(format!(\"scope_walk_gi_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&dir); std::fs::create_dir_all(dir.join(\"target\")).unwrap(); std::fs::write(dir.join(\".gitignore\"), b\"secret.md\\n\").unwrap(); std::fs::write(dir.join(\"secret.md\"), b\"ignored\").unwrap(); std::fs::write(dir.join(\"ok.rs\"), b\"fn a() {}\").unwrap(); std::fs::write(dir.join(\"target/gen.rs\"), b\"fn g() {}\").unwrap(); Box::leak(dir.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+   ],
+   "預期": "Ok(ScopeLedger { scanned_files: vec![\"ok.rs\".into()], spec_files: vec![], code_files: vec![\"ok.rs\".into()], ignored_other_files: vec![\".gitignore\".into()], excluded_files: vec![FileEntry { uri: \"secret.md\".into(), reason: \"gitignore\".into() }], unreadable_files: vec![], excluded_dirs: vec![\"target\".into()], total_walked_files: 3, rule_provenance: \"bca42cb8aa95\".into() })"
+  },
+  {
+   "名字": "resilience_broken_symlink_and_binary_file",
+   "reqs": [
+    5,
+    4
+   ],
+   "參數": [
+    "{ let dir = std::env::temp_dir().join(format!(\"scope_walk_res_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&dir); std::fs::create_dir_all(&dir).unwrap(); std::fs::write(dir.join(\"bin.py\"), &[0x61u8, 0x00u8, 0x62u8]).unwrap(); std::os::unix::fs::symlink(dir.join(\"missing.rs\"), dir.join(\"bad.rs\")).unwrap(); std::fs::write(dir.join(\"ok.md\"), b\"# hi\").unwrap(); Box::leak(dir.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+   ],
+   "預期": "Ok(ScopeLedger { scanned_files: vec![\"ok.md\".into()], spec_files: vec![\"ok.md\".into()], code_files: vec![], ignored_other_files: vec![], excluded_files: vec![], unreadable_files: vec![FileEntry { uri: \"bad.rs\".into(), reason: \"broken_symlink\".into() }, FileEntry { uri: \"bin.py\".into(), reason: \"binary_file\".into() }], excluded_dirs: vec![], total_walked_files: 3, rule_provenance: \"bca42cb8aa95\".into() })"
+  },
+  {
+   "名字": "config_max_depth_oversized_and_exclude_dirs",
+   "reqs": [
+    5,
+    1,
+    2,
+    4,
+    6
+   ],
+   "參數": [
+    "{ let dir = std::env::temp_dir().join(format!(\"scope_walk_cfg_{}\", std::process::id())); let _ = std::fs::remove_dir_all(&dir); std::fs::create_dir_all(dir.join(\"vendor\")).unwrap(); std::fs::create_dir_all(dir.join(\"a/b\")).unwrap(); std::fs::write(dir.join(\"zunftlink.toml\"), \"max_depth = 2\\nmax_file_bytes = 10\\nexclude_dirs = [\\\"vendor\\\"]\\n\").unwrap(); std::fs::write(dir.join(\"vendor/v.rs\"), b\"fn v() {}\").unwrap(); std::fs::write(dir.join(\"a/b/deep.md\"), b\"deep\").unwrap(); std::fs::write(dir.join(\"big.md\"), b\"0123456789abcdef\").unwrap(); std::fs::write(dir.join(\"ok.md\"), b\"hi\").unwrap(); Box::leak(dir.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+   ],
+   "預期": "Ok(ScopeLedger { scanned_files: vec![\"ok.md\".into()], spec_files: vec![\"ok.md\".into()], code_files: vec![], ignored_other_files: vec![\"zunftlink.toml\".into()], excluded_files: vec![FileEntry { uri: \"a/b/deep.md\".into(), reason: \"max_depth\".into() }], unreadable_files: vec![FileEntry { uri: \"big.md\".into(), reason: \"oversized\".into() }], excluded_dirs: vec![\"vendor\".into()], total_walked_files: 4, rule_provenance: \"2725c0cd9da7\".into() })"
+  }
+ ]
+}

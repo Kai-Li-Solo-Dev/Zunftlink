@@ -1,0 +1,21 @@
+{
+ "函式": "default_scope_config",
+ "題": [
+  {
+   "名字": "returns_exact_universal_defaults",
+   "reqs": [
+    1
+   ],
+   "參數": [],
+   "預期": "ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+  },
+  {
+   "名字": "deterministic_second_call_matches_defaults",
+   "reqs": [
+    1
+   ],
+   "參數": [],
+   "預期": "ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+  }
+ ]
+}

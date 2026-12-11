@@ -1,0 +1,37 @@
+{
+ "函式": "classify_walked_file",
+ "題": [
+  {
+   "名字": "other_file_classified_cleanly",
+   "reqs": [
+    5,
+    3
+   ],
+   "參數": [
+    "\"data.csv\"",
+    "Path::new(\"/dev/null\")",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }",
+    "&ignore::gitignore::Gitignore::empty()",
+    "Path::new(\"/\")",
+    "&mut ScopeLedger::default()"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "own_output_excluded_cleanly",
+   "reqs": [
+    5,
+    3
+   ],
+   "參數": [
+    "\".zunftlink.json\"",
+    "Path::new(\"/dev/null\")",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }",
+    "&ignore::gitignore::Gitignore::empty()",
+    "Path::new(\"/\")",
+    "&mut ScopeLedger::default()"
+   ],
+   "預期": "()"
+  }
+ ]
+}

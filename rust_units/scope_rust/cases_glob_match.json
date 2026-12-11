@@ -1,0 +1,137 @@
+{
+ "函式": "glob_match",
+ "題": [
+  {
+   "名字": "empty_pattern_empty_string",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"\"",
+    "b\"\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "empty_pattern_nonempty_string",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"\"",
+    "b\"a\""
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "literal_equal",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"abc\"",
+    "b\"abc\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "literal_mismatch",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"abc\"",
+    "b\"abd\""
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "star_matches_suffix",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"a*\"",
+    "b\"abc\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "star_between_literals",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"a*b\"",
+    "b\"axxb\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "question_matches_non_slash",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"a?\"",
+    "b\"ab\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "question_does_not_match_slash",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"a?\"",
+    "b\"a/\""
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "double_star_slash_does_not_match_partial_segment",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"**/x\"",
+    "b\"ax\""
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "multiple_double_star_slashes",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"**/x/**/y\"",
+    "b\"a/x/b/y\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "trailing_double_star",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"a/**\"",
+    "b\"a/b/c\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "bare_double_star_matches_all",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"**\"",
+    "b\"a/b/c\""
+   ],
+   "預期": "true"
+  }
+ ]
+}

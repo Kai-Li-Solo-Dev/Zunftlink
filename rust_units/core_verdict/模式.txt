@@ -1,4 +1,4 @@
 語言：rust
 寫法：direct
-誰寫：gemma4
+誰寫：config
 結構圖：../../structure_map.md
