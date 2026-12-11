@@ -1,0 +1,64 @@
+name: Zunftlink CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A new commit on the same PR cancels that PR's older run; pushes to main are never cancelled.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Job names match the checks main's ruleset requires: verify (3.12), verify (3.13), cross-platform (windows-latest).
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]   # 3.11 is the lowest version pyproject.toml promises
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit cases (every units/<unit>/cases_*.json against the shipped module)
+        run: python scripts/run_cases.py
+      - name: Static checks (undefined names; complexity ratchet, new code stays at CC <= 10)
+        run: |
+          python -m pip install --upgrade pip ruff
+          ruff check --select F821,F822,F823 .
+          python scripts/complexity_ratchet.py
+      - name: Relative links in Markdown files
+        run: python .github/scripts/check_md_links.py
+      - name: Install the wheel and run zunftlink on this repository
+        run: |
+          python -m venv /tmp/wheel_venv
+          /tmp/wheel_venv/bin/pip install --no-deps .
+          cd "$RUNNER_TEMP" && cp -r "$GITHUB_WORKSPACE" repo && cd repo
+          /tmp/wheel_venv/bin/zunftlink scan .
+          /tmp/wheel_venv/bin/zunftlink check .
+          /tmp/wheel_venv/bin/zunftlink guide . --max 3
+
+  cross-platform:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit cases
+        run: python scripts/run_cases.py
+      - name: Install and run zunftlink on this repository
+        shell: bash
+        run: |
+          python -m pip install .
+          cd "$RUNNER_TEMP" && cp -r "$GITHUB_WORKSPACE" repo && cd repo
+          zunftlink scan .
+          zunftlink check .
+          zunftlink guide . --max 3
