@@ -28,3 +28,5 @@ rust_units/*/prompt_*.txt
 rust_units/*/報告.txt
 rust_units/*/原話.md
 rust_units/*/.build_manifest.json
+rust_units/套件/
+target/

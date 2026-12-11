@@ -1,0 +1,148 @@
+{
+ "函式": "classify_file_kind",
+ "題": [
+  {
+   "名字": "預設 spec_globs 匹配 README.md",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"README.md\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "FileKind::Spec"
+  },
+  {
+   "名字": "docs/**/*.md 匹配 docs/a.md",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"docs/a.md\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "FileKind::Spec"
+  },
+  {
+   "名字": "*.toml.example 匹配",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"a.toml.example\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "FileKind::Spec"
+  },
+  {
+   "名字": "rs 副檔名為 Code",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"src/main.rs\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "FileKind::Code"
+  },
+  {
+   "名字": "py 副檔名為 Code",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"script.py\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "FileKind::Code"
+  },
+  {
+   "名字": "Cargo.toml 為 Code",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"Cargo.toml\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "FileKind::Code"
+  },
+  {
+   "名字": "pyproject.toml 為 Code",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"pyproject.toml\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "FileKind::Code"
+  },
+  {
+   "名字": "未知副檔名為 Other",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"data.csv\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "FileKind::Other"
+  },
+  {
+   "名字": "Spec 優先於 Code",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"a.rs\"",
+    "&ScopeConfig { spec_globs: vec![\"*.rs\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "FileKind::Spec"
+  },
+  {
+   "名字": "extra_code_extensions 匹配",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"data.json\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![\"json\".into()], config_hash: \"default\".into() }"
+   ],
+   "預期": "FileKind::Code"
+  },
+  {
+   "名字": "多點副檔名取最後一段",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"a.b.rs\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "FileKind::Code"
+  },
+  {
+   "名字": "無副檔名為 Other",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"Makefile\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "FileKind::Other"
+  },
+  {
+   "名字": "點結尾無副檔名為 Other",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"foo.\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "FileKind::Other"
+  }
+ ]
+}

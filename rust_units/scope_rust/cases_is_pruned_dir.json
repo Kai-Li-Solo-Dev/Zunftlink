@@ -1,0 +1,82 @@
+{
+ "函式": "is_pruned_dir",
+ "題": [
+  {
+   "名字": "target_dir",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"target\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "src_dir",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"src\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "git_dir",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\".git\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "node_modules",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"node_modules\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "nested_target",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"a/target\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "custom_exclude",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"custom\"",
+    "&ScopeConfig { exclude_dirs: vec![\"custom\".into()], ..ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() } }"
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "custom_not_excluded",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"custom\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "false"
+  }
+ ]
+}

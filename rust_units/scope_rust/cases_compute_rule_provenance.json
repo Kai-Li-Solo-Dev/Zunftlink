@@ -1,0 +1,65 @@
+{
+ "函式": "compute_rule_provenance",
+ "題": [
+  {
+   "名字": "empty_inputs_produces_default_canonical",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"default\"",
+    "&[]",
+    "&[]"
+   ],
+   "預期": "\"bca42cb8aa95\".to_string()"
+  },
+  {
+   "名字": "modules_sorted_by_name",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"h\"",
+    "&[(\"b\".to_string(), \"2\".to_string()), (\"a\".to_string(), \"1\".to_string())]",
+    "&[]"
+   ],
+   "預期": "\"6d66c58ef6b5\".to_string()"
+  },
+  {
+   "名字": "external_adapters_sorted_by_name",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"h\"",
+    "&[]",
+    "&[AdapterProvenance { name: \"z\".to_string(), version: \"1\".to_string(), exec_sha12: \"aaaa\".to_string() }, AdapterProvenance { name: \"a\".to_string(), version: \"2\".to_string(), exec_sha12: \"bbbb\".to_string() }]"
+   ],
+   "預期": "\"27a2a66ba197\".to_string()"
+  },
+  {
+   "名字": "empty_config_hash_boundary",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"\"",
+    "&[]",
+    "&[]"
+   ],
+   "預期": "\"c77a5a93228b\".to_string()"
+  },
+  {
+   "名字": "modules_and_adapters_combined_deterministic",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"abc\"",
+    "&[(\"modB\".to_string(), \"9\".to_string()), (\"modA\".to_string(), \"8\".to_string())]",
+    "&[AdapterProvenance { name: \"zeta\".to_string(), version: \"3\".to_string(), exec_sha12: \"cafe\".to_string() }, AdapterProvenance { name: \"alpha\".to_string(), version: \"1\".to_string(), exec_sha12: \"ba12\".to_string() }]"
+   ],
+   "預期": "\"51816b34286f\".to_string()"
+  }
+ ]
+}
