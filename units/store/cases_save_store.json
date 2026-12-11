@@ -7,7 +7,7 @@
     2
    ],
    "參數": [
-    "/tmp",
+    "sub/",
     {
      "version": 1,
      "links": [],
@@ -17,7 +17,13 @@
      }
     }
    ],
-   "預期": "/tmp/.zunftlink.json"
+   "預期": "sub/.zunftlink.json",
+   "先有的檔": {
+    "sub/.keep": ""
+   },
+   "跑完的檔": {
+    "sub/.zunftlink.json": "{\n  \"links\": [],\n  \"meta\": {\n    \"a\": \"é\",\n    \"b\": 1\n  },\n  \"version\": 1\n}\n"
+   }
   },
   {
    "名字": "valid data with link dicts returns path",
@@ -25,7 +31,7 @@
     2
    ],
    "參數": [
-    "/tmp",
+    "sub/",
     {
      "version": 3,
      "links": [
@@ -39,7 +45,13 @@
      "meta": {}
     }
    ],
-   "預期": "/tmp/.zunftlink.json"
+   "預期": "sub/.zunftlink.json",
+   "先有的檔": {
+    "sub/.keep": ""
+   },
+   "跑完的檔": {
+    "sub/.zunftlink.json": "{\n  \"links\": [\n    {\n      \"code_ids\": [\n        \"c1\"\n      ],\n      \"spec_id\": \"s1\"\n    }\n  ],\n  \"meta\": {},\n  \"version\": 3\n}\n"
+   }
   },
   {
    "名字": "root_dir None rejected",
