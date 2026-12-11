@@ -1,0 +1,49 @@
+{
+ "函式": "to_rel_posix",
+ "題": [
+  {
+   "名字": "nested_path",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "Path::new(\"/r/a/b.md\")",
+    "Path::new(\"/r\")"
+   ],
+   "預期": "\"a/b.md\""
+  },
+  {
+   "名字": "same_path",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "Path::new(\"/r\")",
+    "Path::new(\"/r\")"
+   ],
+   "預期": "\"\""
+  },
+  {
+   "名字": "src_main",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "Path::new(\"/r/src/main.rs\")",
+    "Path::new(\"/r\")"
+   ],
+   "預期": "\"src/main.rs\""
+  },
+  {
+   "名字": "deep_docs",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "Path::new(\"/r/docs/x/y.md\")",
+    "Path::new(\"/r\")"
+   ],
+   "預期": "\"docs/x/y.md\""
+  }
+ ]
+}

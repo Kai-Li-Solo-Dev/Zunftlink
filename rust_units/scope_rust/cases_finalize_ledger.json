@@ -1,0 +1,25 @@
+{
+ "函式": "finalize_ledger",
+ "題": [
+  {
+   "名字": "empty_ledger_noop",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "&mut ScopeLedger::default()"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "unsorted_ledger_sorted",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "&mut ScopeLedger { scanned_files: vec![\"b.md\".into(), \"a.md\".into()], spec_files: vec![\"d.md\".into(), \"c.md\".into()], code_files: vec![\"f.rs\".into(), \"e.rs\".into()], ignored_other_files: vec![\"h.csv\".into(), \"g.csv\".into()], excluded_files: vec![FileEntry { uri: \"z\".into(), reason: \"r\".into() }, FileEntry { uri: \"a\".into(), reason: \"r\".into() }], unreadable_files: vec![FileEntry { uri: \"y\".into(), reason: \"e\".into() }, FileEntry { uri: \"b\".into(), reason: \"e\".into() }], excluded_dirs: vec![\"z\".into(), \"a\".into()], total_walked_files: 0, rule_provenance: \"\".into() }"
+   ],
+   "預期": "()"
+  }
+ ]
+}

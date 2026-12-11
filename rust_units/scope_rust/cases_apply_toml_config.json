@@ -1,0 +1,71 @@
+{
+ "函式": "apply_toml_config",
+ "題": [
+  {
+   "名字": "single max_depth override",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&mut ScopeConfig { max_depth: 8, ..ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() } }",
+    "&toml::from_str::<toml::Value>(\"max_depth = 3\").unwrap()"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "spec_globs override",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&mut ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }",
+    "&toml::from_str::<toml::Value>(\"spec_globs = [\\\"x.md\\\"]\").unwrap()"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "exclude_dirs override",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&mut ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }",
+    "&toml::from_str::<toml::Value>(\"exclude_dirs = [\\\"vendor\\\"]\").unwrap()"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "max_file_bytes as u64 override",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&mut ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }",
+    "&toml::from_str::<toml::Value>(\"max_file_bytes = 1024\").unwrap()"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "combined multi-field override",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&mut ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }",
+    "&toml::from_str::<toml::Value>(\"spec_globs = [\\\"*.md\\\"]\\nmax_depth = 2\\nmax_file_bytes = 500\\nexclude_dirs = [\\\"vendor\\\"]\\nexclude_globs = [\\\"tests/**\\\"]\\nexclude_files = [\\\"foo.txt\\\"]\\nplaceholder_prefixes = [\\\"TODO\\\"]\\nextra_code_extensions = [\\\"json\\\"]\").unwrap()"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "empty scope leaves defaults untouched",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&mut ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }",
+    "&toml::from_str::<toml::Value>(\"\").unwrap()"
+   ],
+   "預期": "()"
+  }
+ ]
+}

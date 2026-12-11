@@ -1,0 +1,4 @@
+語言：rust
+模式：direct
+誰寫：config
+結構圖：../../structure_map.md

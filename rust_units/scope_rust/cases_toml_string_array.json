@@ -1,0 +1,65 @@
+{
+ "函式": "toml_string_array",
+ "題": [
+  {
+   "名字": "None 回傳 None",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "None"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "字串陣列轉為 Vec<String>",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "Some(&toml::Value::Array(vec![toml::Value::String(\"a\".into())]))"
+   ],
+   "預期": "Some(vec![\"a\".to_string()])"
+  },
+  {
+   "名字": "空陣列回傳 Some 空 Vec",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "Some(&toml::Value::Array(vec![]))"
+   ],
+   "預期": "Some(vec![])"
+  },
+  {
+   "名字": "非陣列值回傳 None",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "Some(&toml::Value::String(\"x\".into()))"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "混合陣列僅保留字串",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "Some(&toml::Value::Array(vec![toml::Value::String(\"a\".into()), toml::Value::Integer(1), toml::Value::String(\"b\".into())]))"
+   ],
+   "預期": "Some(vec![\"a\".to_string(), \"b\".to_string()])"
+  },
+  {
+   "名字": "布林值不是陣列回傳 None",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "Some(&toml::Value::Boolean(true))"
+   ],
+   "預期": "None"
+  }
+ ]
+}

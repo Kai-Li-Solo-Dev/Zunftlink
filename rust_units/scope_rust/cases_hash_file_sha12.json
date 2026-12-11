@@ -1,0 +1,35 @@
+{
+ "函式": "hash_file_sha12",
+ "題": [
+  {
+   "名字": "empty_dev_null_returns_sha12_of_empty",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"/dev/null\""
+   ],
+   "預期": "Ok(\"e3b0c44298fc\".to_string())"
+  },
+  {
+   "名字": "temp_file_hello_returns_exact_sha12",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "{ let p = std::env::temp_dir().join(format!(\"zl_hf_{}.txt\", std::process::id())); std::fs::write(&p, b\"hello\").unwrap(); Box::leak(p.to_str().unwrap().to_string().into_boxed_str()) as &str }"
+   ],
+   "預期": "Ok(\"2cf24dba5fb0\".to_string())"
+  },
+  {
+   "名字": "nonexistent_path_returns_io_error",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"/nonexistent_zunftlink_path_xyz\""
+   ],
+   "預期": "Err(\"io_error\".to_string())"
+  }
+ ]
+}

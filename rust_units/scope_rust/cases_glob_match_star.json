@@ -1,0 +1,82 @@
+{
+ "函式": "glob_match_star",
+ "題": [
+  {
+   "名字": "single_star_matches_within_segment",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"*\"",
+    "b\"abc\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "single_star_does_not_cross_slash",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"*\"",
+    "b\"a/b\""
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "double_star_crosses_slash",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"**\"",
+    "b\"a/b\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "single_star_matches_empty_string",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"*\"",
+    "b\"\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "double_star_with_suffix_skips_dirs",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"**/x\"",
+    "b\"a/x\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "single_star_prefix_matches_basename",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"*.md\"",
+    "b\"a.md\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "single_star_prefix_does_not_cross_slash",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "b\"*.md\"",
+    "b\"a/b.md\""
+   ],
+   "預期": "false"
+  }
+ ]
+}

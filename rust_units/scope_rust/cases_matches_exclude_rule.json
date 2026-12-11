@@ -1,0 +1,164 @@
+{
+ "函式": "matches_exclude_rule",
+ "題": [
+  {
+   "名字": "own_output 優先",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\".zunftlink.json\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"own_output\".to_string())"
+  },
+  {
+   "名字": "universal_exclude_dir",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"target/a.rs\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_exclude_dir\".to_string())"
+  },
+  {
+   "名字": "config_exclude_dir",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"custom/a.rs\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![\"custom\".into()], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"config_exclude_dir\".to_string())"
+  },
+  {
+   "名字": "universal_meta_file",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"LICENSE\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_meta_file\".to_string())"
+  },
+  {
+   "名字": "universal_meta_file 大小寫不敏感",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"ChAnGeLoG.md\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_meta_file\".to_string())"
+  },
+  {
+   "名字": "config_exclude_file",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"secret.txt\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![\"secret.txt\".into()], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"config_exclude_file\".to_string())"
+  },
+  {
+   "名字": "max_depth 超過",
+   "reqs": [
+    3,
+    6
+   ],
+   "參數": [
+    "\"a/b/c.md\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 2, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"max_depth\".to_string())"
+  },
+  {
+   "名字": "max_depth 邊界等於",
+   "reqs": [
+    3,
+    8
+   ],
+   "參數": [
+    "\"a/b.md\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 2, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "config_exclude_glob 無斜線",
+   "reqs": [
+    3,
+    7
+   ],
+   "參數": [
+    "\"a.tmp\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![\"*.tmp\".into()], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"config_exclude_glob\".to_string())"
+  },
+  {
+   "名字": "config_exclude_glob 有斜線",
+   "reqs": [
+    3,
+    7
+   ],
+   "參數": [
+    "\"tests/a.md\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![\"tests/**\".into()], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"config_exclude_glob\".to_string())"
+  },
+  {
+   "名字": "無排除規則",
+   "reqs": [
+    3,
+    8
+   ],
+   "參數": [
+    "\"src/a.rs\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "own_output 優先於 universal_exclude_dir",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"target/.zunftlink.json\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"own_output\".to_string())"
+  },
+  {
+   "名字": "universal_exclude_dir 優先於 config_exclude_dir",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"target/custom/a.rs\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![\"custom\".into()], exclude_globs: vec![], exclude_files: vec![], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_exclude_dir\".to_string())"
+  },
+  {
+   "名字": "universal_meta_file 優先於 config_exclude_file",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"license.txt\"",
+    "&ScopeConfig { spec_globs: vec![\"*.md\".into(), \"docs/**/*.md\".into(), \"*.toml.example\".into()], exclude_dirs: vec![], exclude_globs: vec![], exclude_files: vec![\"license.txt\".into()], placeholder_prefixes: vec![], max_depth: 8, max_file_bytes: 2_097_152, extra_code_extensions: vec![], config_hash: \"default\".into() }"
+   ],
+   "預期": "Some(\"universal_meta_file\".to_string())"
+  }
+ ]
+}

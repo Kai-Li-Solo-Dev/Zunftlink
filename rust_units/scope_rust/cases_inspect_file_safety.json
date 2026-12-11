@@ -1,0 +1,101 @@
+{
+ "函式": "inspect_file_safety",
+ "題": [
+  {
+   "名字": "regular_safe_file_returns_ok",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&{ let d = std::env::temp_dir().join(format!(\"zl_ifs_ok_{}\", std::process::id())); let _ = std::fs::create_dir_all(&d); std::fs::canonicalize(&d).unwrap() }",
+    "&{ let d = std::env::temp_dir().join(format!(\"zl_ifs_ok_{}\", std::process::id())); let _ = std::fs::create_dir_all(&d); let f = d.join(\"a.txt\"); std::fs::write(&f, b\"hello\").unwrap(); f }",
+    "1024u64"
+   ],
+   "預期": "Ok(())"
+  },
+  {
+   "名字": "empty_file_returns_ok",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&{ let d = std::env::temp_dir().join(format!(\"zl_ifs_empty_{}\", std::process::id())); let _ = std::fs::create_dir_all(&d); std::fs::canonicalize(&d).unwrap() }",
+    "&{ let d = std::env::temp_dir().join(format!(\"zl_ifs_empty_{}\", std::process::id())); let _ = std::fs::create_dir_all(&d); let f = d.join(\"empty.txt\"); std::fs::write(&f, b\"\").unwrap(); f }",
+    "1024u64"
+   ],
+   "預期": "Ok(())"
+  },
+  {
+   "名字": "file_exactly_at_max_bytes_returns_ok",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&{ let d = std::env::temp_dir().join(format!(\"zl_ifs_exact_{}\", std::process::id())); let _ = std::fs::create_dir_all(&d); std::fs::canonicalize(&d).unwrap() }",
+    "&{ let d = std::env::temp_dir().join(format!(\"zl_ifs_exact_{}\", std::process::id())); let _ = std::fs::create_dir_all(&d); let f = d.join(\"a.txt\"); std::fs::write(&f, b\"hello\").unwrap(); f }",
+    "5u64"
+   ],
+   "預期": "Ok(())"
+  },
+  {
+   "名字": "oversized_file_returns_err_oversized",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&{ let d = std::env::temp_dir().join(format!(\"zl_ifs_big_{}\", std::process::id())); let _ = std::fs::create_dir_all(&d); std::fs::canonicalize(&d).unwrap() }",
+    "&{ let d = std::env::temp_dir().join(format!(\"zl_ifs_big_{}\", std::process::id())); let _ = std::fs::create_dir_all(&d); let f = d.join(\"a.txt\"); std::fs::write(&f, b\"0123456789abcdef\").unwrap(); f }",
+    "10u64"
+   ],
+   "預期": "Err(\"oversized\".to_string())"
+  },
+  {
+   "名字": "null_byte_file_returns_err_binary_file",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&{ let d = std::env::temp_dir().join(format!(\"zl_ifs_bin_{}\", std::process::id())); let _ = std::fs::create_dir_all(&d); std::fs::canonicalize(&d).unwrap() }",
+    "&{ let d = std::env::temp_dir().join(format!(\"zl_ifs_bin_{}\", std::process::id())); let _ = std::fs::create_dir_all(&d); let f = d.join(\"b.bin\"); std::fs::write(&f, &[0x68u8, 0x00u8, 0x69u8]).unwrap(); f }",
+    "1024u64"
+   ],
+   "預期": "Err(\"binary_file\".to_string())"
+  },
+  {
+   "名字": "broken_symlink_returns_err_broken_symlink",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&{ let d = std::env::temp_dir().join(format!(\"zl_ifs_broken_{}\", std::process::id())); let _ = std::fs::create_dir_all(&d); std::fs::canonicalize(&d).unwrap() }",
+    "&{ let d = std::env::temp_dir().join(format!(\"zl_ifs_broken_{}\", std::process::id())); let _ = std::fs::create_dir_all(&d); let f = d.join(\"bad\"); let _ = std::fs::remove_file(&f); std::os::unix::fs::symlink(d.join(\"nope\"), &f).unwrap(); f }",
+    "1024u64"
+   ],
+   "預期": "Err(\"broken_symlink\".to_string())"
+  },
+  {
+   "名字": "symlink_outside_repo_returns_err_symlink_outside_repo",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&{ let d = std::env::temp_dir().join(format!(\"zl_ifs_out_{}\", std::process::id())); let _ = std::fs::create_dir_all(&d); std::fs::canonicalize(&d).unwrap() }",
+    "&{ let d = std::env::temp_dir().join(format!(\"zl_ifs_out_{}\", std::process::id())); let o = std::env::temp_dir().join(format!(\"zl_ifs_outside_{}\", std::process::id())); let _ = std::fs::create_dir_all(&d); let _ = std::fs::create_dir_all(&o); let real = o.join(\"real.txt\"); std::fs::write(&real, b\"secret\").unwrap(); let f = d.join(\"out\"); let _ = std::fs::remove_file(&f); std::os::unix::fs::symlink(&real, &f).unwrap(); f }",
+    "1024u64"
+   ],
+   "預期": "Err(\"symlink_outside_repo\".to_string())"
+  },
+  {
+   "名字": "missing_file_returns_err_io_error",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "Path::new(\"/tmp\")",
+    "Path::new(\"/tmp/zl_nonexistent_file_99999\")",
+    "1024u64"
+   ],
+   "預期": "Err(\"io_error\".to_string())"
+  }
+ ]
+}
