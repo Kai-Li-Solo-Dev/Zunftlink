@@ -1,0 +1,60 @@
+{
+ "函式": "compute_added",
+ "題": [
+  {
+   "名字": "empty_both",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&[]",
+    "&[]"
+   ],
+   "預期": "Vec::<String>::new()"
+  },
+  {
+   "名字": "new_linked_spec_added",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&[LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: None, spec_hash: None, targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }]",
+    "&[LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: None, spec_hash: None, targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }, LinkRecord { spec_id: \"s2\".to_string(), spec_uri: \"specs/s2.md\".to_string(), status: \"linked\".to_string(), rule_id: None, spec_hash: None, targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }]"
+   ],
+   "預期": "vec![\"s2\".to_string()]"
+  },
+  {
+   "名字": "new_unlinked_spec_not_added",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&[LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: None, spec_hash: None, targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }]",
+    "&[LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: None, spec_hash: None, targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }, LinkRecord { spec_id: \"s2\".to_string(), spec_uri: \"specs/s2.md\".to_string(), status: \"unlinked\".to_string(), rule_id: None, spec_hash: None, targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }]"
+   ],
+   "預期": "Vec::<String>::new()"
+  },
+  {
+   "名字": "baseline_unlinked_current_linked_added",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&[LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"unlinked\".to_string(), rule_id: None, spec_hash: None, targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }]",
+    "&[LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: None, spec_hash: None, targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }]"
+   ],
+   "預期": "vec![\"s1\".to_string()]"
+  },
+  {
+   "名字": "duplicate_new_linked_spec_deduped",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&[]",
+    "&[LinkRecord { spec_id: \"s2\".to_string(), spec_uri: \"specs/s2.md\".to_string(), status: \"linked\".to_string(), rule_id: None, spec_hash: None, targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }, LinkRecord { spec_id: \"s2\".to_string(), spec_uri: \"specs/s2.md\".to_string(), status: \"linked\".to_string(), rule_id: None, spec_hash: None, targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }]"
+   ],
+   "預期": "vec![\"s2\".to_string()]"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-use std::fmt;
+use std::default::Default;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum VerdictKind {
@@ -22,6 +22,7 @@ pub struct Verdict {
 pub enum CoreError {
     OwnOutputLeaked(Vec<String>),
     RuleProvenanceMismatch,
+    CoverageMismatch,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -41,12 +42,16 @@ pub struct LinkRecord {
     pub spec_hash: Option<String>,
     pub targets: Vec<TargetRecord>,
     pub missing_refs: Vec<String>,
+    pub unresolved_refs: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Coverage {
+    pub total_walked_files: usize,
     pub scanned_files: Vec<String>,
-    pub unlinked_specs: usize,
+    pub ignored_other_files: Vec<String>,
+    pub excluded_files: Vec<String>,
+    pub unreadable_files: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -58,7 +63,7 @@ pub struct Snapshot {
     pub coverage: Coverage,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Summary {
     pub clean: usize,
     pub suspect: usize,
@@ -66,6 +71,7 @@ pub struct Summary {
     pub lost: usize,
     pub undecided: usize,
     pub added: usize,
+    pub unlinked_specs: usize,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

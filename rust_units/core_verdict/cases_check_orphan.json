@@ -1,0 +1,77 @@
+{
+ "函式": "check_orphan",
+ "題": [
+  {
+   "名字": "cur_none_missing_targets_returns_orphan_both",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }, TargetRecord { target_id: \"t2\".to_string(), uri: \"src/b.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }",
+    "None",
+    "&[]"
+   ],
+   "預期": "Some(Verdict { spec_id: \"s1\".to_string(), kind: VerdictKind::Orphan, reason: \"orphan_both\".to_string(), rule_id: \"core.v1.existence\".to_string(), detail_targets: vec![\"t1\".to_string(), \"t2\".to_string()] })"
+  },
+  {
+   "名字": "cur_none_no_missing_targets_returns_orphan_spec",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/lib.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }",
+    "None",
+    "&[\"t1\".to_string()]"
+   ],
+   "預期": "Some(Verdict { spec_id: \"s1\".to_string(), kind: VerdictKind::Orphan, reason: \"orphan_spec\".to_string(), rule_id: \"core.v1.existence\".to_string(), detail_targets: vec![] })"
+  },
+  {
+   "名字": "cur_some_missing_targets_returns_orphan_target",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }, TargetRecord { target_id: \"t2\".to_string(), uri: \"src/b.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }",
+    "Some(&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] })",
+    "&[\"t1\".to_string()]"
+   ],
+   "預期": "Some(Verdict { spec_id: \"s1\".to_string(), kind: VerdictKind::Orphan, reason: \"orphan_target\".to_string(), rule_id: \"core.v1.existence\".to_string(), detail_targets: vec![\"t2\".to_string()] })"
+  },
+  {
+   "名字": "cur_some_no_missing_targets_but_missing_refs_returns_orphan_missing_ref",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/lib.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }",
+    "Some(&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/lib.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![\"ref2\".to_string(), \"ref1\".to_string()], unresolved_refs: vec![] })",
+    "&[\"t1\".to_string()]"
+   ],
+   "預期": "Some(Verdict { spec_id: \"s1\".to_string(), kind: VerdictKind::Orphan, reason: \"orphan_missing_ref\".to_string(), rule_id: \"core.v1.existence\".to_string(), detail_targets: vec![\"ref1\".to_string(), \"ref2\".to_string()] })"
+  },
+  {
+   "名字": "cur_some_no_missing_targets_and_no_missing_refs_returns_none",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/lib.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }",
+    "Some(&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"src/lib.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] })",
+    "&[\"t1\".to_string()]"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "missing_targets_sorted_unique",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"specs/s1.md\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"rule1\".to_string()), spec_hash: Some(\"abcdef012345\".to_string()), targets: vec![TargetRecord { target_id: \"t3\".to_string(), uri: \"src/c.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }, TargetRecord { target_id: \"t1\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }, TargetRecord { target_id: \"t2\".to_string(), uri: \"src/b.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }, TargetRecord { target_id: \"t4\".to_string(), uri: \"src/d.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abcdef012345\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }",
+    "None",
+    "&[\"t1\".to_string()]"
+   ],
+   "預期": "Some(Verdict { spec_id: \"s1\".to_string(), kind: VerdictKind::Orphan, reason: \"orphan_both\".to_string(), rule_id: \"core.v1.existence\".to_string(), detail_targets: vec![\"t2\".to_string(), \"t3\".to_string(), \"t4\".to_string()] })"
+  }
+ ]
+}
