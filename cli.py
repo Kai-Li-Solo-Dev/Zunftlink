@@ -32,10 +32,10 @@ for _mod_name in (
         globals()[_mod_name] = types.ModuleType(_mod_name)
 
 PARSER_MODULES = {
-    "readers_spec": readers_spec,
-    "reader_python": reader_python,
-    "reader_rust": reader_rust,
-    "reader_toml": reader_toml,
+    "readers_spec": globals()["readers_spec"],
+    "reader_python": globals()["reader_python"],
+    "reader_rust": globals()["reader_rust"],
+    "reader_toml": globals()["reader_toml"],
 }
 
 PARSER_TABLE = {
