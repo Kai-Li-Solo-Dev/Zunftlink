@@ -1,4 +1,4 @@
 language: python
 mode: direct
-writer: deepseek
+writer: config
 structure_map: ../../structure_map.md

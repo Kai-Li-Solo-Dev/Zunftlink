@@ -7,46 +7,29 @@ import sys
 import types
 from pathlib import PurePosixPath
 
-import model
-import linker
-import core_diff
-import core_guide
-import readers_spec
+for _mod_name in (
+    "model",
+    "linker",
+    "core_diff",
+    "core_guide",
+    "readers_spec",
+    "reader_python",
+    "reader_rust",
+    "reader_toml",
+    "store",
+):
+    try:
+        globals()[_mod_name] = __import__(_mod_name)
+    except ModuleNotFoundError:
+        globals()[_mod_name] = types.ModuleType(_mod_name)
 
-# reader_python, reader_rust and store are not in the upstream unit list, so they may
-# be absent when this unit is loaded on its own. Fall back to an empty placeholder
-# module so the import does not fail. Calls stay module-qualified, so tests can
-# monkeypatch attributes on the placeholder (for example store.save_store).
-try:
-    import reader_python
-except ModuleNotFoundError:
-    reader_python = types.ModuleType("reader_python")
+PARSER_MODULES = {
+    "readers_spec": readers_spec,
+    "reader_python": reader_python,
+    "reader_rust": reader_rust,
+    "reader_toml": reader_toml,
+}
 
-try:
-    import reader_rust
-except ModuleNotFoundError:
-    reader_rust = types.ModuleType("reader_rust")
-
-try:
-    import store
-except ModuleNotFoundError:
-    store = types.ModuleType("store")
-
-# Exact message returned (exit_code 2) when no baseline store exists.
-NO_BASELINE_MSG = "No baseline found (.zunftlink.json). Run `zunftlink scan` first.\n"
-
-# Lower-cased basename prefixes that are always excluded (case-insensitive startswith).
-EXCLUDE_PREFIXES = ("license", "changelog", "contributing", "security")
-
-# Exact basenames of config TOML files treated as code.
-CODE_BASENAMES = ("pyproject.toml", "Cargo.toml")
-
-# fullmatch against a BASENAME: matches .py (but not test_*.py / *_test.py), .rs,
-# pyproject.toml, Cargo.toml.
-CODE_FILE_RE = re.compile(r"(?!test_)[^/]*(?<!_test)\.py|[^/]*\.rs|pyproject\.toml|Cargo\.toml")
-
-# Parser dispatch key -> (side, module name, function name).
-# Keys: ".md", ".toml.example", ".py", ".rs", "config.toml" (pyproject.toml / Cargo.toml).
 PARSER_TABLE = {
     ".md": ("spec", "readers_spec", "parse_markdown"),
     ".toml.example": ("spec", "readers_spec", "parse_toml_example"),
@@ -55,16 +38,12 @@ PARSER_TABLE = {
     "config.toml": ("code", "reader_toml", "parse_config_toml"),
 }
 
-# Module name -> module object; always resolve the parser with getattr at call time.
-PARSER_MODULES = {
-    "readers_spec": readers_spec,
-    "reader_python": reader_python,
-    "reader_rust": reader_rust,
-    "reader_toml": None,
-}
+CODE_BASENAMES = frozenset({"pyproject.toml", "Cargo.toml"})
 
-try:
-    import reader_toml
-except ModuleNotFoundError:
-    reader_toml = types.ModuleType("reader_toml")
-PARSER_MODULES["reader_toml"] = reader_toml
+EXCLUDE_PREFIXES = ("license", "changelog", "contributing", "security")
+
+CODE_FILE_RE = re.compile(
+    r"(?!(?:test_.*|.*_test)\.py$)(?:.*\.py|.*\.rs|pyproject\.toml|Cargo\.toml)"
+)
+
+NO_BASELINE_MSG = "No baseline found (.zunftlink.json). Run `zunftlink scan` first.\n"
