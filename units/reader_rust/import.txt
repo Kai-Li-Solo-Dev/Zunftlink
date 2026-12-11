@@ -1,0 +1,30 @@
+import re
+
+from model import norm_hash, disambiguate_fqns, make_part
+
+# Line prefix (after .strip()) that starts a brace-balanced test-only block to skip entirely.
+RS_CFG_TEST = "#[cfg(test)]"
+
+# Max number of numeric literals kept per declaration (literals = sorted(set(numbers))[:12]).
+RS_MAX_LITERALS = 12
+
+# impl header: optional `pub`/`pub(...)` and `unsafe`, then `impl` keyword; group(1) = everything after `impl`.
+# Anchored at line start (after indentation), so `fn foo() -> impl Iterator {` does NOT match.
+RS_IMPL_RE = re.compile(r"^\s*(?:pub(?:\([^)]*\))?\s+)?(?:unsafe\s+)?impl\b(.*)$")
+
+# Splits off a trailing `where` clause from an impl header.
+RS_WHERE_RE = re.compile(r"\bwhere\b")
+
+# Splits `Trait for Type` into [Trait, Type] (used with maxsplit=1).
+RS_FOR_RE = re.compile(r"\s+for\s+")
+
+# Declaration line: any run of modifiers (`pub`, `pub(...)`, `async`, `unsafe`, and `const` ONLY when followed by `fn`),
+# then group(1) = kind in fn/struct/enum/const, group(2) = identifier name.
+# `pub const fn new` -> ("fn", "new"); `const MAX: usize = 10;` -> ("const", "MAX").
+RS_DECL_RE = re.compile(
+    r"^\s*(?:(?:pub(?:\([^)]*\))?|async|unsafe|const(?=\s+(?:async\s+|unsafe\s+)*fn\b))\s+)*"
+    r"(fn|struct|enum|const)\s+([A-Za-z_][A-Za-z0-9_]*)"
+)
+
+# Numeric literal tokens (integers or decimals) standing alone as words; `u8` / `u32` do NOT yield numbers.
+RS_NUM_RE = re.compile(r"\b\d+(?:\.\d+)?\b")

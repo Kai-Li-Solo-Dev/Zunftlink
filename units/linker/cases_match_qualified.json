@@ -1,0 +1,323 @@
+{
+ "函式": "match_qualified",
+ "題": [
+  {
+   "名字": "basic qualified match by stem and def",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "qualified": [
+      "cfg.parse_config"
+     ]
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "c1c1c1c1c1c1"
+     }
+    ]
+   ],
+   "預期": [
+    "src/cfg.py::parse_config"
+   ]
+  },
+  {
+   "名字": "module stem mismatch returns empty",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "qualified": [
+      "other.parse_config"
+     ]
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "c1c1c1c1c1c1"
+     }
+    ]
+   ],
+   "預期": []
+  },
+  {
+   "名字": "entry without dot is skipped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "qualified": [
+      "nodot"
+     ]
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "c1c1c1c1c1c1"
+     }
+    ]
+   ],
+   "預期": []
+  },
+  {
+   "名字": "empty anchors and empty code parts",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {},
+    []
+   ],
+   "預期": []
+  },
+  {
+   "名字": "empty qualified list returns empty",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "qualified": []
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "c1c1c1c1c1c1"
+     }
+    ]
+   ],
+   "預期": []
+  },
+  {
+   "名字": "stem matches but symbol not in defs",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "qualified": [
+      "cfg.load_config"
+     ]
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "c1c1c1c1c1c1"
+     }
+    ]
+   ],
+   "預期": []
+  },
+  {
+   "名字": "code part without defs key is not matched",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "qualified": [
+      "cfg.parse_config"
+     ]
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {},
+      "content_hash": "c1c1c1c1c1c1"
+     }
+    ]
+   ],
+   "預期": []
+  },
+  {
+   "名字": "rsplit on last dot keeps multi-dot module",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "qualified": [
+      "a.b.parse_config"
+     ]
+    },
+    [
+     {
+      "id": "pkg/a.b.py::parse_config",
+      "uri": "pkg/a.b.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "h1"
+     },
+     {
+      "id": "pkg/b.py::parse_config",
+      "uri": "pkg/b.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "h2"
+     }
+    ]
+   ],
+   "預期": [
+    "pkg/a.b.py::parse_config"
+   ]
+  },
+  {
+   "名字": "one-to-N matches returned sorted",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "qualified": [
+      "cfg.parse_config"
+     ]
+    },
+    [
+     {
+      "id": "z/cfg.py::parse_config",
+      "uri": "z/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "h1"
+     },
+     {
+      "id": "a/cfg.py::parse_config",
+      "uri": "a/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "h2"
+     }
+    ]
+   ],
+   "預期": [
+    "a/cfg.py::parse_config",
+    "z/cfg.py::parse_config"
+   ]
+  },
+  {
+   "名字": "multiple qualified entries union and dedupe",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "qualified": [
+      "cfg.parse_config",
+      "util.helper",
+      "cfg.parse_config",
+      "nodot"
+     ]
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "h1"
+     },
+     {
+      "id": "lib/util.py::helper",
+      "uri": "lib/util.py",
+      "logical": {
+       "fqn": "helper"
+      },
+      "anchors": {
+       "defs": [
+        "helper"
+       ]
+      },
+      "content_hash": "h2"
+     }
+    ]
+   ],
+   "預期": [
+    "lib/util.py::helper",
+    "src/cfg.py::parse_config"
+   ]
+  }
+ ]
+}

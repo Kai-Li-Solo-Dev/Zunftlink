@@ -1,0 +1,229 @@
+{
+ "函式": "colocated_stems",
+ "題": [
+  {
+   "名字": "paths and qualified prefixes combined",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "paths": [
+      "src/cfg.py"
+     ],
+     "qualified": [
+      "util.helper"
+     ]
+    }
+   ],
+   "預期": [
+    "cfg",
+    "util"
+   ]
+  },
+  {
+   "名字": "dry run paths sorted with uppercase first",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "paths": [
+      "src/cfg.py",
+      "docs/missing/x.md",
+      "README.md"
+     ]
+    }
+   ],
+   "預期": [
+    "README",
+    "cfg",
+    "x"
+   ]
+  },
+  {
+   "名字": "duplicate stems across paths and qualified deduplicated",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "paths": [
+      "a/cfg.py",
+      "b/cfg.rs"
+     ],
+     "qualified": [
+      "cfg.parse"
+     ]
+    }
+   ],
+   "預期": [
+    "cfg"
+   ]
+  },
+  {
+   "名字": "qualified without dot skipped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "qualified": [
+      "nodot"
+     ]
+    }
+   ],
+   "預期": []
+  },
+  {
+   "名字": "empty anchors returns empty list",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {}
+   ],
+   "預期": []
+  },
+  {
+   "名字": "explicit empty lists return empty list",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "paths": [],
+     "qualified": []
+    }
+   ],
+   "預期": []
+  },
+  {
+   "名字": "symbols key alone contributes nothing",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "parse_config"
+     ]
+    }
+   ],
+   "預期": []
+  },
+  {
+   "名字": "multi-dot qualified splits on last dot only",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "qualified": [
+      "a.b.c"
+     ]
+    }
+   ],
+   "預期": [
+    "a.b"
+   ]
+  },
+  {
+   "名字": "qualified with trailing dot yields prefix",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "qualified": [
+      "mod."
+     ]
+    }
+   ],
+   "預期": [
+    "mod"
+   ]
+  },
+  {
+   "名字": "mixed dotted and undotted qualified",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "qualified": [
+      "nodot",
+      "linker.build_links"
+     ]
+    }
+   ],
+   "預期": [
+    "linker"
+   ]
+  },
+  {
+   "名字": "path without extension uses full name as stem",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "paths": [
+      "docs/Makefile"
+     ]
+    }
+   ],
+   "預期": [
+    "Makefile"
+   ]
+  },
+  {
+   "名字": "double extension strips only last suffix",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "paths": [
+      "dist/archive.tar.gz"
+     ]
+    }
+   ],
+   "預期": [
+    "archive.tar"
+   ]
+  },
+  {
+   "名字": "trailing slash path normalized by PurePosixPath",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "paths": [
+      "src/pkg/"
+     ]
+    }
+   ],
+   "預期": [
+    "pkg"
+   ]
+  },
+  {
+   "名字": "empty path string yields empty stem via file_stem delegation",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "paths": [
+      ""
+     ]
+    }
+   ],
+   "預期": [
+    ""
+   ]
+  }
+ ]
+}

@@ -1,0 +1,370 @@
+{
+ "函式": "toml_entries",
+ "題": [
+  {
+   "名字": "design example: root default, section switch, comment and blank skipped",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a = 1\n[s]\n# c\n\nb-c = \"x\" # z\n"
+   ],
+   "預期": [
+    {
+     "line": 1,
+     "section": "root",
+     "key": "a",
+     "code_line": "a = 1",
+     "value": "1"
+    },
+    {
+     "line": 5,
+     "section": "s",
+     "key": "b-c",
+     "code_line": "b-c = \"x\"",
+     "value": "\"x\""
+    }
+   ]
+  },
+  {
+   "名字": "empty text yields empty list",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": []
+  },
+  {
+   "名字": "array-of-tables header sets section",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "[[bin]]\nname = \"z\""
+   ],
+   "預期": [
+    {
+     "line": 2,
+     "section": "bin",
+     "key": "name",
+     "code_line": "name = \"z\"",
+     "value": "\"z\""
+    }
+   ]
+  },
+  {
+   "名字": "quoted key does not match key regex",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"quoted\" = 1"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "key before any header uses default root section",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a = 1"
+   ],
+   "預期": [
+    {
+     "line": 1,
+     "section": "root",
+     "key": "a",
+     "code_line": "a = 1",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "名字": "multiple section changes tracked in source order",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "x = 1\n[a]\ny = 2\n[[b]]\nz = 3"
+   ],
+   "預期": [
+    {
+     "line": 1,
+     "section": "root",
+     "key": "x",
+     "code_line": "x = 1",
+     "value": "1"
+    },
+    {
+     "line": 3,
+     "section": "a",
+     "key": "y",
+     "code_line": "y = 2",
+     "value": "2"
+    },
+    {
+     "line": 5,
+     "section": "b",
+     "key": "z",
+     "code_line": "z = 3",
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "名字": "line numbers count skipped comment and blank lines",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "# c\n\nk = 2"
+   ],
+   "預期": [
+    {
+     "line": 3,
+     "section": "root",
+     "key": "k",
+     "code_line": "k = 2",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "名字": "only comments and blanks yields empty list",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "# a\n\n   \n# b\n"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "section header only yields empty list",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "[package]\n"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "hash inside quoted value kept in code_line and value",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "u = \"a#b\" # c"
+   ],
+   "預期": [
+    {
+     "line": 1,
+     "section": "root",
+     "key": "u",
+     "code_line": "u = \"a#b\"",
+     "value": "\"a#b\""
+    }
+   ]
+  },
+  {
+   "名字": "no spaces around equals",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "k=v"
+   ],
+   "預期": [
+    {
+     "line": 1,
+     "section": "root",
+     "key": "k",
+     "code_line": "k=v",
+     "value": "v"
+    }
+   ]
+  },
+  {
+   "名字": "extra spaces around equals consumed, code_line keeps them",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "k   =   v"
+   ],
+   "預期": [
+    {
+     "line": 1,
+     "section": "root",
+     "key": "k",
+     "code_line": "k   =   v",
+     "value": "v"
+    }
+   ]
+  },
+  {
+   "名字": "leading indentation stripped from code_line",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "[s]\n  k = 1"
+   ],
+   "預期": [
+    {
+     "line": 2,
+     "section": "s",
+     "key": "k",
+     "code_line": "k = 1",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "名字": "empty value after equals",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "k ="
+   ],
+   "預期": [
+    {
+     "line": 1,
+     "section": "root",
+     "key": "k",
+     "code_line": "k =",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "名字": "non key-value line ignored",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "not a key line\nk = 1"
+   ],
+   "預期": [
+    {
+     "line": 2,
+     "section": "root",
+     "key": "k",
+     "code_line": "k = 1",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "名字": "key starting with digit ignored",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "1a = 2"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "dotted key ignored",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.b = 1"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "section header with trailing comment still sets section",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "[s] # c\nk = 1"
+   ],
+   "預期": [
+    {
+     "line": 2,
+     "section": "s",
+     "key": "k",
+     "code_line": "k = 1",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "名字": "array value kept raw",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "k = [1, 2]"
+   ],
+   "預期": [
+    {
+     "line": 1,
+     "section": "root",
+     "key": "k",
+     "code_line": "k = [1, 2]",
+     "value": "[1, 2]"
+    }
+   ]
+  },
+  {
+   "名字": "CRLF line endings split correctly",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a = 1\r\nb = 2"
+   ],
+   "預期": [
+    {
+     "line": 1,
+     "section": "root",
+     "key": "a",
+     "code_line": "a = 1",
+     "value": "1"
+    },
+    {
+     "line": 2,
+     "section": "root",
+     "key": "b",
+     "code_line": "b = 2",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "名字": "duplicate keys in same section both emitted",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "[[bin]]\nname = \"a\"\n[[bin]]\nname = \"b\""
+   ],
+   "預期": [
+    {
+     "line": 2,
+     "section": "bin",
+     "key": "name",
+     "code_line": "name = \"a\"",
+     "value": "\"a\""
+    },
+    {
+     "line": 4,
+     "section": "bin",
+     "key": "name",
+     "code_line": "name = \"b\"",
+     "value": "\"b\""
+    }
+   ]
+  }
+ ]
+}

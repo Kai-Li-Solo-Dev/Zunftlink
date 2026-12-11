@@ -1,0 +1,11 @@
+import hashlib
+import re
+
+FINE_MAX_LINES = 80
+
+SIDES = ("spec", "code")
+SECTION_ROLES = ("active", "reference", "snapshot")
+FILE_ROLES = ("active_spec", "config_example", "active_code", "excluded")
+LINK_STATUSES = ("linked", "unlinked", "missing_ref", "non_binding:reference", "non_binding:snapshot", "non_binding:ignored")
+MATCH_BYS = ("@link", "qualified", "colocated", "unique", "file_ref", None)
+PACKET_REASONS = ("suspect_spec", "suspect_code", "suspect_both", "orphan_code", "orphan_spec", "initial")

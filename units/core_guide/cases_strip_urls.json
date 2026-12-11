@@ -1,0 +1,95 @@
+{
+ "函式": "strip_urls",
+ "題": [
+  {
+   "名字": "removes youtube url with query param from middle",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "see https://youtu.be/x?t=320s now"
+   ],
+   "預期": "see  now"
+  },
+  {
+   "名字": "empty string boundary",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": ""
+  },
+  {
+   "名字": "text without url unchanged",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "no url here"
+   ],
+   "預期": "no url here"
+  },
+  {
+   "名字": "http scheme removed",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a http://x.com b"
+   ],
+   "預期": "a  b"
+  },
+  {
+   "名字": "url at end of text",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "go https://x.y/z?limit=5s"
+   ],
+   "預期": "go "
+  },
+  {
+   "名字": "multiple urls removed",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "http://a https://b"
+   ],
+   "預期": " "
+  },
+  {
+   "名字": "url stops at newline",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "https://a.com/p\nnext line"
+   ],
+   "預期": "\nnext line"
+  },
+  {
+   "名字": "non-http scheme not removed",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "ftp://host/file"
+   ],
+   "預期": "ftp://host/file"
+  },
+  {
+   "名字": "only a url yields empty",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "https://example.com/a?t=320s"
+   ],
+   "預期": ""
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "函式": "rs_decl_record",
+ "題": [
+  {
+   "名字": "lines None cannot be sliced for snippet raises TypeError",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    null,
+    "struct",
+    "Foo",
+    null,
+    0,
+    0
+   ],
+   "預期": {
+    "丟出": "TypeError"
+   }
+  },
+  {
+   "名字": "end None breaks end + 1 slice bound raises TypeError",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    null,
+    "fn",
+    "go",
+    [
+     "fn go() { 3 }"
+    ],
+    0,
+    null
+   ],
+   "預期": {
+    "丟出": "TypeError"
+   }
+  },
+  {
+   "名字": "non-str line element breaks newline join raises TypeError",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "Foo",
+    "fn",
+    "a",
+    [
+     1,
+     2
+    ],
+    0,
+    1
+   ],
+   "預期": {
+    "丟出": "TypeError"
+   }
+  },
+  {
+   "名字": "start None breaks slice inside impl branch raises TypeError",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "Wrapper<Display>",
+    "fn",
+    "fmt",
+    [
+     "impl<T> Display for Wrapper<T> {",
+     "    fn fmt(&self) -> u8 { 42 }",
+     "}"
+    ],
+    null,
+    null
+   ],
+   "預期": {
+    "丟出": "TypeError"
+   }
+  }
+ ]
+}

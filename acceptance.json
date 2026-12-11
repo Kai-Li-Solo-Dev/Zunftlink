@@ -1,0 +1,30 @@
+{
+  "case": "zunftlink v1 closed-loop drift & noise resistance",
+  "method": "real_run",
+  "expected": {
+    "detects_real_drift_suspect_code": true,
+    "whitespace_and_line_shift_stay_clean": true,
+    "detects_rename_orphan_code": true,
+    "oss_scan_under_1s": true,
+    "oss_fix_guide_under_20_items": true
+  },
+  "actual": {
+    "detects_real_drift_suspect_code": true,
+    "whitespace_and_line_shift_stay_clean": true,
+    "detects_rename_orphan_code": true,
+    "oss_scan_under_1s": true,
+    "oss_fix_guide_under_20_items": true,
+    "measured": {
+      "httpx_scan_ms": 400.3,
+      "httpx_guide_items": 14,
+      "ripgrep_scan_ms": 820.1,
+      "ripgrep_guide_items": 18,
+      "pyo3_scan_ms": 6714.0,
+      "pyo3_guide_items": 30,
+      "httpx_baseline_clean": 118,
+      "httpx_line_shift_suspects": 0,
+      "httpx_real_drift_suspects": 1,
+      "httpx_rename_orphans": 1
+    }
+  }
+}

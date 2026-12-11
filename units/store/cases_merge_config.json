@@ -1,0 +1,540 @@
+{
+ "函式": "merge_config",
+ "題": [
+  {
+   "名字": "empty table yields universal defaults in listed order",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {}
+   ],
+   "預期": {
+    "spec_globs": [
+     "*.md",
+     "docs/**/*.md",
+     "*.toml.example",
+     "docs/**/*.toml.example"
+    ],
+    "exclude_dirs": [
+     ".git",
+     "node_modules",
+     "target",
+     "dist",
+     "build",
+     "__pycache__",
+     ".venv",
+     "venv",
+     "tests",
+     "test",
+     "archive",
+     "research",
+     "examples",
+     "benches"
+    ],
+    "exclude_files": [
+     "LICENSE",
+     "LICENSE.md",
+     "CHANGELOG.md",
+     "CONTRIBUTING.md",
+     "SECURITY.md",
+     "CODE_OF_CONDUCT.md"
+    ],
+    "max_depth": 6
+   }
+  },
+  {
+   "名字": "spec_globs replaces default and max_depth overrides",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "spec_globs": [
+      "spec/*.md"
+     ],
+     "max_depth": 3
+    }
+   ],
+   "預期": {
+    "spec_globs": [
+     "spec/*.md"
+    ],
+    "exclude_dirs": [
+     ".git",
+     "node_modules",
+     "target",
+     "dist",
+     "build",
+     "__pycache__",
+     ".venv",
+     "venv",
+     "tests",
+     "test",
+     "archive",
+     "research",
+     "examples",
+     "benches"
+    ],
+    "exclude_files": [
+     "LICENSE",
+     "LICENSE.md",
+     "CHANGELOG.md",
+     "CONTRIBUTING.md",
+     "SECURITY.md",
+     "CODE_OF_CONDUCT.md"
+    ],
+    "max_depth": 3
+   }
+  },
+  {
+   "名字": "empty spec_globs replaces default with empty list",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "spec_globs": []
+    }
+   ],
+   "預期": {
+    "spec_globs": [],
+    "exclude_dirs": [
+     ".git",
+     "node_modules",
+     "target",
+     "dist",
+     "build",
+     "__pycache__",
+     ".venv",
+     "venv",
+     "tests",
+     "test",
+     "archive",
+     "research",
+     "examples",
+     "benches"
+    ],
+    "exclude_files": [
+     "LICENSE",
+     "LICENSE.md",
+     "CHANGELOG.md",
+     "CONTRIBUTING.md",
+     "SECURITY.md",
+     "CODE_OF_CONDUCT.md"
+    ],
+    "max_depth": 6
+   }
+  },
+  {
+   "名字": "exclude_files unioned deduped sorted",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "exclude_files": [
+      "NOTES.md",
+      "LICENSE"
+     ]
+    }
+   ],
+   "預期": {
+    "spec_globs": [
+     "*.md",
+     "docs/**/*.md",
+     "*.toml.example",
+     "docs/**/*.toml.example"
+    ],
+    "exclude_dirs": [
+     ".git",
+     "node_modules",
+     "target",
+     "dist",
+     "build",
+     "__pycache__",
+     ".venv",
+     "venv",
+     "tests",
+     "test",
+     "archive",
+     "research",
+     "examples",
+     "benches"
+    ],
+    "exclude_files": [
+     "CHANGELOG.md",
+     "CODE_OF_CONDUCT.md",
+     "CONTRIBUTING.md",
+     "LICENSE",
+     "LICENSE.md",
+     "NOTES.md",
+     "SECURITY.md"
+    ],
+    "max_depth": 6
+   }
+  },
+  {
+   "名字": "exclude_dirs unioned deduped sorted keeps .git",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "exclude_dirs": [
+      "vendor",
+      ".git"
+     ]
+    }
+   ],
+   "預期": {
+    "spec_globs": [
+     "*.md",
+     "docs/**/*.md",
+     "*.toml.example",
+     "docs/**/*.toml.example"
+    ],
+    "exclude_dirs": [
+     ".git",
+     ".venv",
+     "__pycache__",
+     "archive",
+     "benches",
+     "build",
+     "dist",
+     "examples",
+     "node_modules",
+     "research",
+     "target",
+     "test",
+     "tests",
+     "vendor",
+     "venv"
+    ],
+    "exclude_files": [
+     "LICENSE",
+     "LICENSE.md",
+     "CHANGELOG.md",
+     "CONTRIBUTING.md",
+     "SECURITY.md",
+     "CODE_OF_CONDUCT.md"
+    ],
+    "max_depth": 6
+   }
+  },
+  {
+   "名字": "empty exclude_dirs list still triggers sorted defaults",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "exclude_dirs": []
+    }
+   ],
+   "預期": {
+    "spec_globs": [
+     "*.md",
+     "docs/**/*.md",
+     "*.toml.example",
+     "docs/**/*.toml.example"
+    ],
+    "exclude_dirs": [
+     ".git",
+     ".venv",
+     "__pycache__",
+     "archive",
+     "benches",
+     "build",
+     "dist",
+     "examples",
+     "node_modules",
+     "research",
+     "target",
+     "test",
+     "tests",
+     "venv"
+    ],
+    "exclude_files": [
+     "LICENSE",
+     "LICENSE.md",
+     "CHANGELOG.md",
+     "CONTRIBUTING.md",
+     "SECURITY.md",
+     "CODE_OF_CONDUCT.md"
+    ],
+    "max_depth": 6
+   }
+  },
+  {
+   "名字": "empty exclude_files list still triggers sorted defaults",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "exclude_files": []
+    }
+   ],
+   "預期": {
+    "spec_globs": [
+     "*.md",
+     "docs/**/*.md",
+     "*.toml.example",
+     "docs/**/*.toml.example"
+    ],
+    "exclude_dirs": [
+     ".git",
+     "node_modules",
+     "target",
+     "dist",
+     "build",
+     "__pycache__",
+     ".venv",
+     "venv",
+     "tests",
+     "test",
+     "archive",
+     "research",
+     "examples",
+     "benches"
+    ],
+    "exclude_files": [
+     "CHANGELOG.md",
+     "CODE_OF_CONDUCT.md",
+     "CONTRIBUTING.md",
+     "LICENSE",
+     "LICENSE.md",
+     "SECURITY.md"
+    ],
+    "max_depth": 6
+   }
+  },
+  {
+   "名字": "max_depth minimum boundary 1 accepted",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "max_depth": 1
+    }
+   ],
+   "預期": {
+    "spec_globs": [
+     "*.md",
+     "docs/**/*.md",
+     "*.toml.example",
+     "docs/**/*.toml.example"
+    ],
+    "exclude_dirs": [
+     ".git",
+     "node_modules",
+     "target",
+     "dist",
+     "build",
+     "__pycache__",
+     ".venv",
+     "venv",
+     "tests",
+     "test",
+     "archive",
+     "research",
+     "examples",
+     "benches"
+    ],
+    "exclude_files": [
+     "LICENSE",
+     "LICENSE.md",
+     "CHANGELOG.md",
+     "CONTRIBUTING.md",
+     "SECURITY.md",
+     "CODE_OF_CONDUCT.md"
+    ],
+    "max_depth": 1
+   }
+  },
+  {
+   "名字": "unknown keys ignored, exactly 4 keys returned",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "other": "x",
+     "max_depth": 10
+    }
+   ],
+   "預期": {
+    "spec_globs": [
+     "*.md",
+     "docs/**/*.md",
+     "*.toml.example",
+     "docs/**/*.toml.example"
+    ],
+    "exclude_dirs": [
+     ".git",
+     "node_modules",
+     "target",
+     "dist",
+     "build",
+     "__pycache__",
+     ".venv",
+     "venv",
+     "tests",
+     "test",
+     "archive",
+     "research",
+     "examples",
+     "benches"
+    ],
+    "exclude_files": [
+     "LICENSE",
+     "LICENSE.md",
+     "CHANGELOG.md",
+     "CONTRIBUTING.md",
+     "SECURITY.md",
+     "CODE_OF_CONDUCT.md"
+    ],
+    "max_depth": 10
+   }
+  },
+  {
+   "名字": "max_depth bool rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "max_depth": true
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "max_depth must be an int >= 1"
+   }
+  },
+  {
+   "名字": "max_depth zero rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "max_depth": 0
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "max_depth must be an int >= 1"
+   }
+  },
+  {
+   "名字": "max_depth negative rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "max_depth": -1
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "max_depth must be an int >= 1"
+   }
+  },
+  {
+   "名字": "max_depth string rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "max_depth": "3"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "max_depth must be an int >= 1"
+   }
+  },
+  {
+   "名字": "max_depth float rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "max_depth": 2.5
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "max_depth must be an int >= 1"
+   }
+  },
+  {
+   "名字": "max_depth null rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "max_depth": null
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "max_depth must be an int >= 1"
+   }
+  },
+  {
+   "名字": "delegates spec_globs validation to config_str_list",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "spec_globs": "x"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "spec_globs must be a list of non-empty str"
+   }
+  },
+  {
+   "名字": "delegates exclude_dirs validation to config_str_list",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "exclude_dirs": "vendor"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "exclude_dirs must be a list of non-empty str"
+   }
+  },
+  {
+   "名字": "delegates exclude_files validation with empty item",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "exclude_files": [
+      ""
+     ]
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "exclude_files must be a list of non-empty str"
+   }
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "函式": "parse_config_toml",
+ "題": [
+  {
+   "名字": "uri None raises ValueError",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    null,
+    "a=1"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "empty uri raises ValueError",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "",
+    "a=1"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "non-str int uri raises ValueError",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    5,
+    "a=1"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "bool uri is rejected with ValueError",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    true,
+    "a=1"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "list uri raises ValueError",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "p.toml"
+    ],
+    "a=1"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "text None raises ValueError",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "p.toml",
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "non-str int text raises ValueError",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "p.toml",
+    123
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "bool text is rejected with ValueError",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "p.toml",
+    false
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "list text raises ValueError",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "p.toml",
+    [
+     "a=1"
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "both invalid still raises ValueError (uri checked first)",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    null,
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "empty text returns empty parts and duplicates",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "p.toml",
+    ""
+   ],
+   "預期": {
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "whitespace-only lines are skipped producing no parts",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "p.toml",
+    "   \n\t\n\n"
+   ],
+   "預期": {
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "only comments and section headers produce no parts",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "Cargo.toml",
+    "# header comment\n\n[package]\n[[bin]]\n  # indented comment\n"
+   ],
+   "預期": {
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "quoted key lines do not match key regex and are ignored",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "p.toml",
+    "\"quoted\" = 1\n'single' = 2\n"
+   ],
+   "預期": {
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "non key-value lines such as bare words and array continuations are ignored",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "p.toml",
+    "[tool.x]\n  \"a\",\n]\njust words\n1abc = 2\n"
+   ],
+   "預期": {
+    "parts": [],
+    "duplicates": {}
+   }
+  }
+ ]
+}

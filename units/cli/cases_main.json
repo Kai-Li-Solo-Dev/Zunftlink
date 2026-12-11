@@ -1,0 +1,64 @@
+{
+ "函式": "main",
+ "題": [
+  {
+   "名字": "check without baseline dispatches to cmd_check and returns 2",
+   "reqs": [
+    3,
+    2
+   ],
+   "參數": [
+    [
+     "check",
+     "/nonexistent_zunftlink_cli_dir_d"
+    ]
+   ],
+   "預期": 2
+  },
+  {
+   "名字": "check --json without baseline still returns 2 (baseline check precedes format)",
+   "reqs": [
+    3,
+    2
+   ],
+   "參數": [
+    [
+     "check",
+     "/nonexistent_zunftlink_cli_dir_e",
+     "--json"
+    ]
+   ],
+   "預期": 2
+  },
+  {
+   "名字": "clear --id without baseline dispatches to cmd_clear with spec_id and returns 2",
+   "reqs": [
+    3,
+    2
+   ],
+   "參數": [
+    [
+     "clear",
+     "/nonexistent_zunftlink_cli_dir_f",
+     "--id",
+     "X"
+    ]
+   ],
+   "預期": 2
+  },
+  {
+   "名字": "guide on nonexistent dir returns 0",
+   "reqs": [
+    3,
+    2
+   ],
+   "參數": [
+    [
+     "guide",
+     "/nonexistent_zunftlink_cli_dir_g"
+    ]
+   ],
+   "預期": 0
+  }
+ ]
+}

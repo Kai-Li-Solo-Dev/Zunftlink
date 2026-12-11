@@ -1,0 +1,155 @@
+{
+ "函式": "rs_check_inputs",
+ "題": [
+  {
+   "名字": "valid uri and empty text returns null",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    ""
+   ],
+   "預期": null
+  },
+  {
+   "名字": "valid uri and non-empty text returns null",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "src/lib.rs",
+    "fn a() {}"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "empty uri raises",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "",
+    "x"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "null uri raises",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    null,
+    "x"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "int uri raises",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    5,
+    "x"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "bool uri rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    true,
+    "x"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "list uri rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "a.rs"
+    ],
+    "x"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "null text raises",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "text must be a str"
+   }
+  },
+  {
+   "名字": "int text raises",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    3
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "text must be a str"
+   }
+  },
+  {
+   "名字": "bool text rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    false
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "text must be a str"
+   }
+  },
+  {
+   "名字": "uri checked before text when both invalid",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "",
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  }
+ ]
+}

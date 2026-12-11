@@ -1,0 +1,394 @@
+{
+ "函式": "spec_block_part",
+ "題": [
+  {
+   "名字": "plain block under H1 active",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "a.md",
+    "a.md::Doc",
+    {
+     "start": 3,
+     "end": 3,
+     "context_path": [
+      "# Doc"
+     ],
+     "body": "Intro line"
+    }
+   ],
+   "預期": {
+    "id": "spec:a.md::Doc",
+    "side": "spec",
+    "file_role": "active_spec",
+    "section_role": "active",
+    "granularity": "fine",
+    "physical": {
+     "uri": "a.md",
+     "range": {
+      "start": 3,
+      "end": 3
+     },
+     "enclosing_range": {
+      "start": 3,
+      "end": 3
+     }
+    },
+    "logical": {
+     "fqn": "a.md::Doc",
+     "kind": "section_block",
+     "context_path": [
+      "# Doc"
+     ]
+    },
+    "anchors": {
+     "symbols": [],
+     "qualified": [],
+     "explicit_links": [],
+     "paths": [],
+     "literals": [],
+     "ignored": false
+    },
+    "hash": "81261b7be621"
+   }
+  },
+  {
+   "名字": "reference section with bare identifier anchor",
+   "reqs": [
+    3,
+    1,
+    2
+   ],
+   "參數": [
+    "a.md",
+    "a.md::Doc > References",
+    {
+     "start": 4,
+     "end": 4,
+     "context_path": [
+      "# Doc",
+      "## References"
+     ],
+     "body": "- `foo`"
+    }
+   ],
+   "預期": {
+    "id": "spec:a.md::Doc > References",
+    "side": "spec",
+    "file_role": "active_spec",
+    "section_role": "reference",
+    "granularity": "fine",
+    "physical": {
+     "uri": "a.md",
+     "range": {
+      "start": 4,
+      "end": 4
+     },
+     "enclosing_range": {
+      "start": 4,
+      "end": 4
+     }
+    },
+    "logical": {
+     "fqn": "a.md::Doc > References",
+     "kind": "section_block",
+     "context_path": [
+      "# Doc",
+      "## References"
+     ]
+    },
+    "anchors": {
+     "symbols": [
+      "foo"
+     ],
+     "qualified": [],
+     "explicit_links": [],
+     "paths": [],
+     "literals": [],
+     "ignored": false
+    },
+    "hash": "5ee8ab2d4c89"
+   }
+  },
+  {
+   "名字": "snapshot multi-line block with path and literal, fqn with ordinal kept",
+   "reqs": [
+    3,
+    1,
+    2
+   ],
+   "參數": [
+    "a.md",
+    "a.md::Doc > Changelog#2",
+    {
+     "start": 5,
+     "end": 6,
+     "context_path": [
+      "# Doc",
+      "## Changelog"
+     ],
+     "body": "- see `cfg.toml`\n  limit 7"
+    }
+   ],
+   "預期": {
+    "id": "spec:a.md::Doc > Changelog#2",
+    "side": "spec",
+    "file_role": "active_spec",
+    "section_role": "snapshot",
+    "granularity": "fine",
+    "physical": {
+     "uri": "a.md",
+     "range": {
+      "start": 5,
+      "end": 6
+     },
+     "enclosing_range": {
+      "start": 5,
+      "end": 6
+     }
+    },
+    "logical": {
+     "fqn": "a.md::Doc > Changelog#2",
+     "kind": "section_block",
+     "context_path": [
+      "# Doc",
+      "## Changelog"
+     ]
+    },
+    "anchors": {
+     "symbols": [],
+     "qualified": [],
+     "explicit_links": [],
+     "paths": [
+      "cfg.toml"
+     ],
+     "literals": [
+      "7"
+     ],
+     "ignored": false
+    },
+    "hash": "6068cf54a52c"
+   }
+  },
+  {
+   "名字": "tab H1 with References word ignored",
+   "reqs": [
+    3,
+    1
+   ],
+   "參數": [
+    "a.md",
+    "a.md::Product References > Config",
+    {
+     "start": 3,
+     "end": 3,
+     "context_path": [
+      "#\tProduct References",
+      "## Config"
+     ],
+     "body": "x"
+    }
+   ],
+   "預期": {
+    "id": "spec:a.md::Product References > Config",
+    "side": "spec",
+    "file_role": "active_spec",
+    "section_role": "active",
+    "granularity": "fine",
+    "physical": {
+     "uri": "a.md",
+     "range": {
+      "start": 3,
+      "end": 3
+     },
+     "enclosing_range": {
+      "start": 3,
+      "end": 3
+     }
+    },
+    "logical": {
+     "fqn": "a.md::Product References > Config",
+     "kind": "section_block",
+     "context_path": [
+      "#\tProduct References",
+      "## Config"
+     ]
+    },
+    "anchors": {
+     "symbols": [],
+     "qualified": [],
+     "explicit_links": [],
+     "paths": [],
+     "literals": [],
+     "ignored": false
+    },
+    "hash": "2d711642b726"
+   }
+  },
+  {
+   "名字": "ignore marker sets ignored true, empty context root",
+   "reqs": [
+    3,
+    2
+   ],
+   "參數": [
+    "a.md",
+    "a.md::root",
+    {
+     "start": 1,
+     "end": 1,
+     "context_path": [],
+     "body": "plain <!-- @ignore -->"
+    }
+   ],
+   "預期": {
+    "id": "spec:a.md::root",
+    "side": "spec",
+    "file_role": "active_spec",
+    "section_role": "active",
+    "granularity": "fine",
+    "physical": {
+     "uri": "a.md",
+     "range": {
+      "start": 1,
+      "end": 1
+     },
+     "enclosing_range": {
+      "start": 1,
+      "end": 1
+     }
+    },
+    "logical": {
+     "fqn": "a.md::root",
+     "kind": "section_block",
+     "context_path": []
+    },
+    "anchors": {
+     "symbols": [],
+     "qualified": [],
+     "explicit_links": [],
+     "paths": [],
+     "literals": [],
+     "ignored": true
+    },
+    "hash": "35510a251565"
+   }
+  },
+  {
+   "名字": "complex expression anchors under 舊版快照 snapshot",
+   "reqs": [
+    3,
+    1,
+    2
+   ],
+   "參數": [
+    "a.md",
+    "a.md::舊版快照",
+    {
+     "start": 2,
+     "end": 2,
+     "context_path": [
+      "## 舊版快照"
+     ],
+     "body": "call `model.norm_hash(x)`"
+    }
+   ],
+   "預期": {
+    "id": "spec:a.md::舊版快照",
+    "side": "spec",
+    "file_role": "active_spec",
+    "section_role": "snapshot",
+    "granularity": "fine",
+    "physical": {
+     "uri": "a.md",
+     "range": {
+      "start": 2,
+      "end": 2
+     },
+     "enclosing_range": {
+      "start": 2,
+      "end": 2
+     }
+    },
+    "logical": {
+     "fqn": "a.md::舊版快照",
+     "kind": "section_block",
+     "context_path": [
+      "## 舊版快照"
+     ]
+    },
+    "anchors": {
+     "symbols": [
+      "model",
+      "norm_hash"
+     ],
+     "qualified": [
+      "model.norm_hash"
+     ],
+     "explicit_links": [],
+     "paths": [],
+     "literals": [],
+     "ignored": false
+    },
+    "hash": "d1f60e209728"
+   }
+  },
+  {
+   "名字": "explicit links extracted",
+   "reqs": [
+    3,
+    2
+   ],
+   "參數": [
+    "a.md",
+    "a.md::Doc",
+    {
+     "start": 2,
+     "end": 2,
+     "context_path": [
+      "# Doc"
+     ],
+     "body": "<!-- @link: model.make_part, b -->"
+    }
+   ],
+   "預期": {
+    "id": "spec:a.md::Doc",
+    "side": "spec",
+    "file_role": "active_spec",
+    "section_role": "active",
+    "granularity": "fine",
+    "physical": {
+     "uri": "a.md",
+     "range": {
+      "start": 2,
+      "end": 2
+     },
+     "enclosing_range": {
+      "start": 2,
+      "end": 2
+     }
+    },
+    "logical": {
+     "fqn": "a.md::Doc",
+     "kind": "section_block",
+     "context_path": [
+      "# Doc"
+     ]
+    },
+    "anchors": {
+     "symbols": [],
+     "qualified": [],
+     "explicit_links": [
+      "b",
+      "model.make_part"
+     ],
+     "paths": [],
+     "literals": [],
+     "ignored": false
+    },
+    "hash": "797d3d5d9f4e"
+   }
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "函式": "cmd_clear",
+ "題": [
+  {
+   "名字": "spec_id given, no baseline store -> exit 2 with exact NO_BASELINE_MSG",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "/nonexistent_zunftlink_cli_dir_a",
+    "README.md::A"
+   ],
+   "預期": {
+    "exit_code": 2,
+    "output": "No baseline found (.zunftlink.json). Run `zunftlink scan` first.\n"
+   }
+  },
+  {
+   "名字": "spec_id empty string is not None -> baseline branch taken, missing baseline -> exit 2",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "/nonexistent_zunftlink_cli_dir_b",
+    ""
+   ],
+   "預期": {
+    "exit_code": 2,
+    "output": "No baseline found (.zunftlink.json). Run `zunftlink scan` first.\n"
+   }
+  },
+  {
+   "名字": "spec_id with nested path id, no baseline -> exit 2 (scan runs but baseline missing)",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "/nonexistent_zunftlink_cli_dir_c",
+    "docs/guide/a.md::Config::Limits"
+   ],
+   "預期": {
+    "exit_code": 2,
+    "output": "No baseline found (.zunftlink.json). Run `zunftlink scan` first.\n"
+   }
+  }
+ ]
+}

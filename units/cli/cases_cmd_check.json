@@ -1,0 +1,47 @@
+{
+ "函式": "cmd_check",
+ "題": [
+  {
+   "名字": "no_baseline_text_mode_exit_2",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "/nonexistent/zunftlink_no_baseline_dir_a",
+    false
+   ],
+   "預期": {
+    "exit_code": 2,
+    "output": "No baseline found (.zunftlink.json). Run `zunftlink scan` first.\n"
+   }
+  },
+  {
+   "名字": "no_baseline_json_mode_still_exact_message",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "/nonexistent/zunftlink_no_baseline_dir_b",
+    true
+   ],
+   "預期": {
+    "exit_code": 2,
+    "output": "No baseline found (.zunftlink.json). Run `zunftlink scan` first.\n"
+   }
+  },
+  {
+   "名字": "no_baseline_default_as_json_omitted",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "/nonexistent/zunftlink_no_baseline_dir_c",
+    false
+   ],
+   "預期": {
+    "exit_code": 2,
+    "output": "No baseline found (.zunftlink.json). Run `zunftlink scan` first.\n"
+   }
+  }
+ ]
+}

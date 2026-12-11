@@ -1,0 +1,669 @@
+{
+ "函式": "parse_toml_example",
+ "題": [
+  {
+   "名字": "single root key",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "c.toml.example",
+    "port = 80"
+   ],
+   "預期": [
+    {
+     "id": "spec:c.toml.example::[root].port",
+     "side": "spec",
+     "file_role": "config_example",
+     "section_role": "active",
+     "granularity": "fine",
+     "physical": {
+      "uri": "c.toml.example",
+      "range": {
+       "start": 1,
+       "end": 1
+      },
+      "enclosing_range": {
+       "start": 1,
+       "end": 1
+      }
+     },
+     "logical": {
+      "fqn": "c.toml.example::[root].port",
+      "kind": "config_key",
+      "context_path": [
+       "c.toml.example",
+       "[root]"
+      ]
+     },
+     "anchors": {
+      "symbols": [
+       "port"
+      ],
+      "qualified": [],
+      "explicit_links": [],
+      "ignored": false,
+      "paths": [],
+      "literals": [
+       "80"
+      ]
+     },
+     "hash": "68adb1089d80"
+    }
+   ]
+  },
+  {
+   "名字": "duplicate key in repeated section disambiguated with #2; inline comment stripped",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "c.toml.example",
+    "[s]\na = 1\n[s]\na = 2 # was 9"
+   ],
+   "預期": [
+    {
+     "id": "spec:c.toml.example::[s].a",
+     "side": "spec",
+     "file_role": "config_example",
+     "section_role": "active",
+     "granularity": "fine",
+     "physical": {
+      "uri": "c.toml.example",
+      "range": {
+       "start": 2,
+       "end": 2
+      },
+      "enclosing_range": {
+       "start": 2,
+       "end": 2
+      }
+     },
+     "logical": {
+      "fqn": "c.toml.example::[s].a",
+      "kind": "config_key",
+      "context_path": [
+       "c.toml.example",
+       "[s]"
+      ]
+     },
+     "anchors": {
+      "symbols": [
+       "a"
+      ],
+      "qualified": [],
+      "explicit_links": [],
+      "ignored": false,
+      "paths": [],
+      "literals": [
+       "1"
+      ]
+     },
+     "hash": "b5bc1ffd9091"
+    },
+    {
+     "id": "spec:c.toml.example::[s].a#2",
+     "side": "spec",
+     "file_role": "config_example",
+     "section_role": "active",
+     "granularity": "fine",
+     "physical": {
+      "uri": "c.toml.example",
+      "range": {
+       "start": 4,
+       "end": 4
+      },
+      "enclosing_range": {
+       "start": 4,
+       "end": 4
+      }
+     },
+     "logical": {
+      "fqn": "c.toml.example::[s].a#2",
+      "kind": "config_key",
+      "context_path": [
+       "c.toml.example",
+       "[s]"
+      ]
+     },
+     "anchors": {
+      "symbols": [
+       "a"
+      ],
+      "qualified": [],
+      "explicit_links": [],
+      "ignored": false,
+      "paths": [],
+      "literals": [
+       "2"
+      ]
+     },
+     "hash": "d6caeea65266"
+    }
+   ]
+  },
+  {
+   "名字": "section header with comment; value inline comment numbers excluded",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "c.toml.example",
+    "[server] # main\nsizes = [30, 4, 30, 100] # max 9"
+   ],
+   "預期": [
+    {
+     "id": "spec:c.toml.example::[server].sizes",
+     "side": "spec",
+     "file_role": "config_example",
+     "section_role": "active",
+     "granularity": "fine",
+     "physical": {
+      "uri": "c.toml.example",
+      "range": {
+       "start": 2,
+       "end": 2
+      },
+      "enclosing_range": {
+       "start": 2,
+       "end": 2
+      }
+     },
+     "logical": {
+      "fqn": "c.toml.example::[server].sizes",
+      "kind": "config_key",
+      "context_path": [
+       "c.toml.example",
+       "[server]"
+      ]
+     },
+     "anchors": {
+      "symbols": [
+       "sizes"
+      ],
+      "qualified": [],
+      "explicit_links": [],
+      "ignored": false,
+      "paths": [],
+      "literals": [
+       "100",
+       "30",
+       "4"
+      ]
+     },
+     "hash": "012f2337cda8"
+    }
+   ]
+  },
+  {
+   "名字": "comments and blank lines only produce empty list",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "c.toml.example",
+    "# only comment\n\n"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "empty text produces empty list",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "c.toml.example",
+    ""
+   ],
+   "預期": []
+  },
+  {
+   "名字": "invalid keys and non key=value lines produce empty list",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "c.toml.example",
+    "1a = 2\nbad line\n= 3"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "triple duplicate key gets #2 and #3 by occurrence order",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "c.toml.example",
+    "a = 1\na = 2\na = 3"
+   ],
+   "預期": [
+    {
+     "id": "spec:c.toml.example::[root].a",
+     "side": "spec",
+     "file_role": "config_example",
+     "section_role": "active",
+     "granularity": "fine",
+     "physical": {
+      "uri": "c.toml.example",
+      "range": {
+       "start": 1,
+       "end": 1
+      },
+      "enclosing_range": {
+       "start": 1,
+       "end": 1
+      }
+     },
+     "logical": {
+      "fqn": "c.toml.example::[root].a",
+      "kind": "config_key",
+      "context_path": [
+       "c.toml.example",
+       "[root]"
+      ]
+     },
+     "anchors": {
+      "symbols": [
+       "a"
+      ],
+      "qualified": [],
+      "explicit_links": [],
+      "ignored": false,
+      "paths": [],
+      "literals": [
+       "1"
+      ]
+     },
+     "hash": "b5bc1ffd9091"
+    },
+    {
+     "id": "spec:c.toml.example::[root].a#2",
+     "side": "spec",
+     "file_role": "config_example",
+     "section_role": "active",
+     "granularity": "fine",
+     "physical": {
+      "uri": "c.toml.example",
+      "range": {
+       "start": 2,
+       "end": 2
+      },
+      "enclosing_range": {
+       "start": 2,
+       "end": 2
+      }
+     },
+     "logical": {
+      "fqn": "c.toml.example::[root].a#2",
+      "kind": "config_key",
+      "context_path": [
+       "c.toml.example",
+       "[root]"
+      ]
+     },
+     "anchors": {
+      "symbols": [
+       "a"
+      ],
+      "qualified": [],
+      "explicit_links": [],
+      "ignored": false,
+      "paths": [],
+      "literals": [
+       "2"
+      ]
+     },
+     "hash": "d6caeea65266"
+    },
+    {
+     "id": "spec:c.toml.example::[root].a#3",
+     "side": "spec",
+     "file_role": "config_example",
+     "section_role": "active",
+     "granularity": "fine",
+     "physical": {
+      "uri": "c.toml.example",
+      "range": {
+       "start": 3,
+       "end": 3
+      },
+      "enclosing_range": {
+       "start": 3,
+       "end": 3
+      }
+     },
+     "logical": {
+      "fqn": "c.toml.example::[root].a#3",
+      "kind": "config_key",
+      "context_path": [
+       "c.toml.example",
+       "[root]"
+      ]
+     },
+     "anchors": {
+      "symbols": [
+       "a"
+      ],
+      "qualified": [],
+      "explicit_links": [],
+      "ignored": false,
+      "paths": [],
+      "literals": [
+       "3"
+      ]
+     },
+     "hash": "ede465b6a3ca"
+    }
+   ]
+  },
+  {
+   "名字": "same key in different sections is not disambiguated",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "c.toml.example",
+    "[x]\nk = 1\n[y]\nk = 1"
+   ],
+   "預期": [
+    {
+     "id": "spec:c.toml.example::[x].k",
+     "side": "spec",
+     "file_role": "config_example",
+     "section_role": "active",
+     "granularity": "fine",
+     "physical": {
+      "uri": "c.toml.example",
+      "range": {
+       "start": 2,
+       "end": 2
+      },
+      "enclosing_range": {
+       "start": 2,
+       "end": 2
+      }
+     },
+     "logical": {
+      "fqn": "c.toml.example::[x].k",
+      "kind": "config_key",
+      "context_path": [
+       "c.toml.example",
+       "[x]"
+      ]
+     },
+     "anchors": {
+      "symbols": [
+       "k"
+      ],
+      "qualified": [],
+      "explicit_links": [],
+      "ignored": false,
+      "paths": [],
+      "literals": [
+       "1"
+      ]
+     },
+     "hash": "57028f630a0b"
+    },
+    {
+     "id": "spec:c.toml.example::[y].k",
+     "side": "spec",
+     "file_role": "config_example",
+     "section_role": "active",
+     "granularity": "fine",
+     "physical": {
+      "uri": "c.toml.example",
+      "range": {
+       "start": 4,
+       "end": 4
+      },
+      "enclosing_range": {
+       "start": 4,
+       "end": 4
+      }
+     },
+     "logical": {
+      "fqn": "c.toml.example::[y].k",
+      "kind": "config_key",
+      "context_path": [
+       "c.toml.example",
+       "[y]"
+      ]
+     },
+     "anchors": {
+      "symbols": [
+       "k"
+      ],
+      "qualified": [],
+      "explicit_links": [],
+      "ignored": false,
+      "paths": [],
+      "literals": [
+       "1"
+      ]
+     },
+     "hash": "57028f630a0b"
+    }
+   ]
+  },
+  {
+   "名字": "hash in uri removed from base fqn but uri and context_path keep it",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "c#.toml",
+    "a = 1"
+   ],
+   "預期": [
+    {
+     "id": "spec:c.toml::[root].a",
+     "side": "spec",
+     "file_role": "config_example",
+     "section_role": "active",
+     "granularity": "fine",
+     "physical": {
+      "uri": "c#.toml",
+      "range": {
+       "start": 1,
+       "end": 1
+      },
+      "enclosing_range": {
+       "start": 1,
+       "end": 1
+      }
+     },
+     "logical": {
+      "fqn": "c.toml::[root].a",
+      "kind": "config_key",
+      "context_path": [
+       "c#.toml",
+       "[root]"
+      ]
+     },
+     "anchors": {
+      "symbols": [
+       "a"
+      ],
+      "qualified": [],
+      "explicit_links": [],
+      "ignored": false,
+      "paths": [],
+      "literals": [
+       "1"
+      ]
+     },
+     "hash": "b5bc1ffd9091"
+    }
+   ]
+  },
+  {
+   "名字": "literals sorted unique and capped at 5",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "c.toml.example",
+    "v = 10 9 8 7 6 5"
+   ],
+   "預期": [
+    {
+     "id": "spec:c.toml.example::[root].v",
+     "side": "spec",
+     "file_role": "config_example",
+     "section_role": "active",
+     "granularity": "fine",
+     "physical": {
+      "uri": "c.toml.example",
+      "range": {
+       "start": 1,
+       "end": 1
+      },
+      "enclosing_range": {
+       "start": 1,
+       "end": 1
+      }
+     },
+     "logical": {
+      "fqn": "c.toml.example::[root].v",
+      "kind": "config_key",
+      "context_path": [
+       "c.toml.example",
+       "[root]"
+      ]
+     },
+     "anchors": {
+      "symbols": [
+       "v"
+      ],
+      "qualified": [],
+      "explicit_links": [],
+      "ignored": false,
+      "paths": [],
+      "literals": [
+       "10",
+       "5",
+       "6",
+       "7",
+       "8"
+      ]
+     },
+     "hash": "acf2221187d7"
+    }
+   ]
+  },
+  {
+   "名字": "empty uri rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "",
+    "a = 1"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "None uri rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    null,
+    "a = 1"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "non-str (int) uri rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    123,
+    "a = 1"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "bool uri rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    true,
+    "a = 1"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "None text rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "c.toml.example",
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "text must be a str"
+   }
+  },
+  {
+   "名字": "non-str (int) text rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "c.toml.example",
+    5
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "text must be a str"
+   }
+  },
+  {
+   "名字": "bool text rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "c.toml.example",
+    false
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "text must be a str"
+   }
+  },
+  {
+   "名字": "both invalid: uri validated first",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    null,
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  }
+ ]
+}

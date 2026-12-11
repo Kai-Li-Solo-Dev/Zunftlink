@@ -1,0 +1,156 @@
+{
+ "函式": "load_config",
+ "題": [
+  {
+   "名字": "null root_dir rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "root_dir must be a non-empty str"
+   }
+  },
+  {
+   "名字": "empty root_dir rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "root_dir must be a non-empty str"
+   }
+  },
+  {
+   "名字": "int root_dir rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    123
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "root_dir must be a non-empty str"
+   }
+  },
+  {
+   "名字": "bool root_dir rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    true
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "root_dir must be a non-empty str"
+   }
+  },
+  {
+   "名字": "list root_dir rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "/tmp"
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "root_dir must be a non-empty str"
+   }
+  },
+  {
+   "名字": "no toml file returns universal defaults",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "/tmp/zunftlink_store_test_noconf"
+   ],
+   "預期": {
+    "spec_globs": [
+     "*.md",
+     "docs/**/*.md",
+     "*.toml.example",
+     "docs/**/*.toml.example"
+    ],
+    "exclude_dirs": [
+     ".git",
+     "node_modules",
+     "target",
+     "dist",
+     "build",
+     "__pycache__",
+     ".venv",
+     "venv",
+     "tests",
+     "test",
+     "archive",
+     "research",
+     "examples",
+     "benches"
+    ],
+    "exclude_files": [
+     "LICENSE",
+     "LICENSE.md",
+     "CHANGELOG.md",
+     "CONTRIBUTING.md",
+     "SECURITY.md",
+     "CODE_OF_CONDUCT.md"
+    ],
+    "max_depth": 6
+   }
+  },
+  {
+   "名字": "nonexistent nested root returns universal defaults",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "/tmp/zunftlink_store_test_noconf_missing/deeper"
+   ],
+   "預期": {
+    "spec_globs": [
+     "*.md",
+     "docs/**/*.md",
+     "*.toml.example",
+     "docs/**/*.toml.example"
+    ],
+    "exclude_dirs": [
+     ".git",
+     "node_modules",
+     "target",
+     "dist",
+     "build",
+     "__pycache__",
+     ".venv",
+     "venv",
+     "tests",
+     "test",
+     "archive",
+     "research",
+     "examples",
+     "benches"
+    ],
+    "exclude_files": [
+     "LICENSE",
+     "LICENSE.md",
+     "CHANGELOG.md",
+     "CONTRIBUTING.md",
+     "SECURITY.md",
+     "CODE_OF_CONDUCT.md"
+    ],
+    "max_depth": 6
+   }
+  }
+ ]
+}

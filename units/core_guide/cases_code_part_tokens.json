@@ -1,0 +1,247 @@
+{
+ "函式": "code_part_tokens",
+ "題": [
+  {
+   "名字": "fqn_and_uri_stem_client_stopword_dedup",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "fqn": "Client.max_redirects",
+     "uri": "httpx/_client.py"
+    }
+   ],
+   "預期": [
+    "max",
+    "redirects"
+   ]
+  },
+  {
+   "名字": "config_stem_stopword_removed",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "fqn": "Timeout",
+     "uri": "httpx/_config.py"
+    }
+   ],
+   "預期": [
+    "timeout"
+   ]
+  },
+  {
+   "名字": "text_key_included_snake_split",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "fqn": "send",
+     "uri": "a.py",
+     "text": "retry_limit"
+    }
+   ],
+   "預期": [
+    "limit",
+    "retry",
+    "send"
+   ]
+  },
+  {
+   "名字": "text_none_treated_empty_short_tokens_dropped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "fqn": "x",
+     "uri": "a.py",
+     "text": null
+    }
+   ],
+   "預期": []
+  },
+  {
+   "名字": "empty_dict_returns_empty",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {}
+   ],
+   "預期": []
+  },
+  {
+   "名字": "text_non_str_int_ignored",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "fqn": "Timeout",
+     "uri": "t.py",
+     "text": 5
+    }
+   ],
+   "預期": [
+    "timeout"
+   ]
+  },
+  {
+   "名字": "text_list_ignored",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "fqn": "Timeout",
+     "uri": "t.py",
+     "text": [
+      "retry_limit"
+     ]
+    }
+   ],
+   "預期": [
+    "timeout"
+   ]
+  },
+  {
+   "名字": "fqn_null_uses_uri_stem_only",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "fqn": null,
+     "uri": "pkg/retry_policy.py"
+    }
+   ],
+   "預期": [
+    "policy",
+    "retry"
+   ]
+  },
+  {
+   "名字": "uri_empty_string_no_stem",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "fqn": "Pool.max_connections",
+     "uri": ""
+    }
+   ],
+   "預期": [
+    "connections",
+    "max",
+    "pool"
+   ]
+  },
+  {
+   "名字": "uri_null_no_stem",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "fqn": "Pool.max_connections",
+     "uri": null
+    }
+   ],
+   "預期": [
+    "connections",
+    "max",
+    "pool"
+   ]
+  },
+  {
+   "名字": "camelcase_acronym_split_and_stem_dedup",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "fqn": "HTTPTransport",
+     "uri": "src/transport.py"
+    }
+   ],
+   "預期": [
+    "http",
+    "transport"
+   ]
+  },
+  {
+   "名字": "cjk_bigrams_from_text",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "fqn": "f",
+     "uri": "a.py",
+     "text": "重試次數"
+    }
+   ],
+   "預期": [
+    "次數",
+    "試次",
+    "重試"
+   ]
+  },
+  {
+   "名字": "stopwords_in_text_excluded",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "fqn": "load",
+     "uri": "cfg.py",
+     "text": "default config value"
+    }
+   ],
+   "預期": [
+    "cfg",
+    "load"
+   ]
+  },
+  {
+   "名字": "multi_suffix_uri_stem_keeps_inner_suffix",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "fqn": "pack",
+     "uri": "dist/archive.tar.gz"
+    }
+   ],
+   "預期": [
+    "archive",
+    "pack",
+    "tar"
+   ]
+  },
+  {
+   "名字": "digits_and_numeric_words_not_tokens",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "fqn": "retry3",
+     "uri": "a.py",
+     "text": "limit 20"
+    }
+   ],
+   "預期": [
+    "limit",
+    "retry"
+   ]
+  }
+ ]
+}

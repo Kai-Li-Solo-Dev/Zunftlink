@@ -1,0 +1,413 @@
+{
+ "函式": "make_packet",
+ "題": [
+  {
+   "名字": "design example: relatedLocations sorted by id",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    {
+     "id": "spec:a",
+     "physical": {
+      "uri": "a.md"
+     },
+     "logical": {
+      "fqn": "a"
+     }
+    },
+    "rule text",
+    [
+     [
+      {
+       "id": "code:z",
+       "physical": {
+        "uri": "z.py"
+       },
+       "logical": {
+        "fqn": "z"
+       }
+      },
+      "zz"
+     ],
+     [
+      {
+       "id": "code:b",
+       "physical": {
+        "uri": "b.py"
+       },
+       "logical": {
+        "fqn": "b"
+       }
+      },
+      "bb"
+     ]
+    ],
+    "qualified",
+    "suspect_code"
+   ],
+   "預期": {
+    "spec_id": "spec:a",
+    "match_by": "qualified",
+    "reason": "suspect_code",
+    "location": {
+     "physical": {
+      "uri": "a.md"
+     },
+     "logical": {
+      "fqn": "a"
+     },
+     "snippet": "rule text"
+    },
+    "relatedLocations": [
+     {
+      "id": "code:b",
+      "physical": {
+       "uri": "b.py"
+      },
+      "logical": {
+       "fqn": "b"
+      },
+      "snippet": "bb"
+     },
+     {
+      "id": "code:z",
+      "physical": {
+       "uri": "z.py"
+      },
+      "logical": {
+       "fqn": "z"
+      },
+      "snippet": "zz"
+     }
+    ]
+   }
+  },
+  {
+   "名字": "empty code_entries, match_by None, reason initial",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    {
+     "id": "spec:a",
+     "physical": {},
+     "logical": {}
+    },
+    "",
+    [],
+    null,
+    "initial"
+   ],
+   "預期": {
+    "spec_id": "spec:a",
+    "match_by": null,
+    "reason": "initial",
+    "location": {
+     "physical": {},
+     "logical": {},
+     "snippet": ""
+    },
+    "relatedLocations": []
+   }
+  },
+  {
+   "名字": "match_by @link with reason orphan_spec",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    {
+     "id": "spec:x",
+     "physical": {
+      "uri": "x.md"
+     },
+     "logical": {
+      "fqn": "x"
+     }
+    },
+    "text",
+    [],
+    "@link",
+    "orphan_spec"
+   ],
+   "預期": {
+    "spec_id": "spec:x",
+    "match_by": "@link",
+    "reason": "orphan_spec",
+    "location": {
+     "physical": {
+      "uri": "x.md"
+     },
+     "logical": {
+      "fqn": "x"
+     },
+     "snippet": "text"
+    },
+    "relatedLocations": []
+   }
+  },
+  {
+   "名字": "reject unknown reason",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    {
+     "id": "spec:a",
+     "physical": {},
+     "logical": {}
+    },
+    "",
+    [],
+    null,
+    "clean"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "reject unknown match_by",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    {
+     "id": "spec:a",
+     "physical": {},
+     "logical": {}
+    },
+    "",
+    [],
+    "guess",
+    "initial"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "reject unhashable match_by list without TypeError",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    {
+     "id": "spec:a",
+     "physical": {},
+     "logical": {}
+    },
+    "",
+    [],
+    [
+     "qualified"
+    ],
+    "initial"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "reject spec_part None",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    null,
+    "",
+    [],
+    null,
+    "initial"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "reject spec_part with empty id",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    {
+     "id": "",
+     "physical": {},
+     "logical": {}
+    },
+    "",
+    [],
+    null,
+    "initial"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "reject spec_part with non-dict physical",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    {
+     "id": "spec:a",
+     "physical": null,
+     "logical": {}
+    },
+    "",
+    [],
+    null,
+    "initial"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "reject spec_part missing logical",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    {
+     "id": "spec:a",
+     "physical": {}
+    },
+    "",
+    [],
+    null,
+    "initial"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "reject spec_snippet None",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    {
+     "id": "spec:a",
+     "physical": {},
+     "logical": {}
+    },
+    null,
+    [],
+    null,
+    "initial"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "reject code_entries None",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    {
+     "id": "spec:a",
+     "physical": {},
+     "logical": {}
+    },
+    "",
+    null,
+    null,
+    "initial"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "reject code entry with non-str snippet",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    {
+     "id": "spec:a",
+     "physical": {},
+     "logical": {}
+    },
+    "",
+    [
+     [
+      {
+       "id": "code:f",
+       "physical": {},
+       "logical": {}
+      },
+      1
+     ]
+    ],
+    null,
+    "initial"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "reject code entry of length 1",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    {
+     "id": "spec:a",
+     "physical": {},
+     "logical": {}
+    },
+    "",
+    [
+     [
+      {
+       "id": "code:f",
+       "physical": {},
+       "logical": {}
+      }
+     ]
+    ],
+    null,
+    "initial"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "reject code entry whose code_part lacks id",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    {
+     "id": "spec:a",
+     "physical": {},
+     "logical": {}
+    },
+    "",
+    [
+     [
+      {
+       "physical": {},
+       "logical": {}
+      },
+      "x"
+     ]
+    ],
+    "unique",
+    "suspect_both"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  }
+ ]
+}

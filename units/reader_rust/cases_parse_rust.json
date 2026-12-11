@@ -1,0 +1,395 @@
+{
+ "函式": "parse_rust",
+ "題": [
+  {
+   "名字": "empty_text_no_parts",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    ""
+   ],
+   "預期": {
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "whitespace_only_text_no_parts",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "   \n\n  "
+   ],
+   "預期": {
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "non_decl_lines_no_parts",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "let x = 5;\n// comment\n}"
+   ],
+   "預期": {
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "skip_single_test_fn",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "fn test_a() {}"
+   ],
+   "預期": {
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "skip_multiline_test_fn_and_second_test_fn",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "fn test_a() {\n    let x = 1;\n}\npub fn test_b() {}"
+   ],
+   "預期": {
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "skip_cfg_test_block",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "#[cfg(test)]\nmod tests {\n    fn helper() {}\n}"
+   ],
+   "預期": {
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "skip_indented_cfg_test_block_with_nested_items",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "    #[cfg(test)]\nmod tests {\n    struct S { x: u8 }\n    const C: u8 = 1;\n}"
+   ],
+   "預期": {
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "impl_with_only_test_fn_no_parts",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "impl Foo {\n    fn test_x() {}\n}"
+   ],
+   "預期": {
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "test_fn_then_cfg_test_block",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "fn test_x() {}\n#[cfg(test)]\nmod t {\n}"
+   ],
+   "預期": {
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "uri_empty_raises",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "",
+    "fn a() {}"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "uri_none_raises",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    null,
+    "x"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "uri_int_raises",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    7,
+    "x"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "uri_bool_rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    true,
+    "x"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "uri_list_rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "a.rs"
+    ],
+    "x"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "text_none_raises",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "text must be a str"
+   }
+  },
+  {
+   "名字": "text_int_raises",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    3
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "text must be a str"
+   }
+  },
+  {
+   "名字": "text_bool_rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    false
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "text must be a str"
+   }
+  },
+  {
+   "名字": "text_list_rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    [
+     "fn a() {}"
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "text must be a str"
+   }
+  },
+  {
+   "名字": "both_invalid_uri_checked_first",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "",
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "uri must be a non-empty str"
+   }
+  },
+  {
+   "名字": "mixed_struct_impl_const_skips_tests",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "pub struct Foo {\n    x: u32,\n}\nimpl<T> Display for Wrapper<T> {\n    fn fmt(&self) -> u8 { 42 }\n}\n#[cfg(test)]\nmod tests {\n    fn helper() {}\n}\nfn test_a() {}\nconst MAX: usize = 10;"
+   ],
+   "預期": {
+    "parts": [
+     {
+      "id": "code:a.rs::Foo",
+      "side": "code",
+      "file_role": "active_code",
+      "section_role": "active",
+      "granularity": "fine",
+      "physical": {
+       "uri": "a.rs",
+       "range": {
+        "start": 1,
+        "end": 1
+       },
+       "enclosing_range": {
+        "start": 1,
+        "end": 3
+       }
+      },
+      "logical": {
+       "fqn": "a.rs::Foo",
+       "kind": "struct",
+       "context_path": [
+        "a.rs",
+        "Foo"
+       ]
+      },
+      "anchors": {
+       "defs": [
+        "Foo"
+       ],
+       "literals": []
+      },
+      "hash": "797e126e3f6a"
+     },
+     {
+      "id": "code:a.rs::Wrapper<Display>::fmt",
+      "side": "code",
+      "file_role": "active_code",
+      "section_role": "active",
+      "granularity": "fine",
+      "physical": {
+       "uri": "a.rs",
+       "range": {
+        "start": 5,
+        "end": 5
+       },
+       "enclosing_range": {
+        "start": 5,
+        "end": 5
+       }
+      },
+      "logical": {
+       "fqn": "a.rs::Wrapper<Display>::fmt",
+       "kind": "fn",
+       "context_path": [
+        "a.rs",
+        "Wrapper<Display>",
+        "fmt"
+       ]
+      },
+      "anchors": {
+       "defs": [
+        "Wrapper<Display>::fmt",
+        "fmt"
+       ],
+       "literals": [
+        "42"
+       ]
+      },
+      "hash": "89f034175976"
+     },
+     {
+      "id": "code:a.rs::MAX",
+      "side": "code",
+      "file_role": "active_code",
+      "section_role": "active",
+      "granularity": "fine",
+      "physical": {
+       "uri": "a.rs",
+       "range": {
+        "start": 12,
+        "end": 12
+       },
+       "enclosing_range": {
+        "start": 12,
+        "end": 12
+       }
+      },
+      "logical": {
+       "fqn": "a.rs::MAX",
+       "kind": "const",
+       "context_path": [
+        "a.rs",
+        "MAX"
+       ]
+      },
+      "anchors": {
+       "defs": [
+        "MAX"
+       ],
+       "literals": [
+        "10"
+       ]
+      },
+      "hash": "48aeab72eb8b"
+     }
+    ],
+    "duplicates": {}
+   }
+  }
+ ]
+}

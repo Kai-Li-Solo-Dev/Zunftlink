@@ -1,0 +1,1010 @@
+{
+ "函式": "link_spec_part",
+ "題": [
+  {
+   "名字": "dry_run_colocated_with_file_refs_and_missing",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "docs/s.md::## Cfg",
+     "logical": {
+      "fqn": "## Cfg"
+     },
+     "anchors": {
+      "symbols": [
+       "parse_config"
+      ],
+      "paths": [
+       "src/cfg.py",
+       "docs/missing/x.md",
+       "README.md"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "hash": "c1c1c1c1c1c1"
+     }
+    ],
+    [
+     "src/cfg.py",
+     "README.md"
+    ]
+   ],
+   "預期": {
+    "spec_id": "docs/s.md::## Cfg",
+    "spec_fqn": "## Cfg",
+    "status": "linked",
+    "match_by": "colocated",
+    "code_ids": [
+     "src/cfg.py::parse_config"
+    ],
+    "file_refs": [
+     "README.md",
+     "src/cfg.py"
+    ],
+    "missing_files": [
+     "docs/missing/x.md"
+    ],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {
+     "src/cfg.py::parse_config": "c1c1c1c1c1c1"
+    }
+   }
+  },
+  {
+   "名字": "explicit_link_wins_priority_over_unique",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "explicit_links": [
+       "parse_config"
+      ],
+      "symbols": [
+       "parse_config"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "hash": "c1c1c1c1c1c1"
+     }
+    ],
+    []
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "linked",
+    "match_by": "@link",
+    "code_ids": [
+     "src/cfg.py::parse_config"
+    ],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {
+     "src/cfg.py::parse_config": "c1c1c1c1c1c1"
+    }
+   }
+  },
+  {
+   "名字": "qualified_match",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "qualified": [
+       "cfg.parse_config"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "hash": "c1c1c1c1c1c1"
+     }
+    ],
+    []
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "linked",
+    "match_by": "qualified",
+    "code_ids": [
+     "src/cfg.py::parse_config"
+    ],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {
+     "src/cfg.py::parse_config": "c1c1c1c1c1c1"
+    }
+   }
+  },
+  {
+   "名字": "colocated_via_qualified_prefix_when_qualified_sym_misses",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "qualified": [
+       "cfg.other"
+      ],
+      "symbols": [
+       "parse_config"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "hash": "c1c1c1c1c1c1"
+     }
+    ],
+    []
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "linked",
+    "match_by": "colocated",
+    "code_ids": [
+     "src/cfg.py::parse_config"
+    ],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {
+     "src/cfg.py::parse_config": "c1c1c1c1c1c1"
+    }
+   }
+  },
+  {
+   "名字": "colocated_accepts_non_distinctive_symbol",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## IO",
+     "logical": {
+      "fqn": "## IO"
+     },
+     "anchors": {
+      "symbols": [
+       "load"
+      ],
+      "paths": [
+       "src/io.py"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [
+     {
+      "id": "src/io.py::load",
+      "uri": "src/io.py",
+      "logical": {
+       "fqn": "load"
+      },
+      "anchors": {
+       "defs": [
+        "load"
+       ]
+      },
+      "hash": "e3e3e3e3e3e3"
+     }
+    ],
+    [
+     "src/io.py"
+    ]
+   ],
+   "預期": {
+    "spec_id": "d.md::## IO",
+    "spec_fqn": "## IO",
+    "status": "linked",
+    "match_by": "colocated",
+    "code_ids": [
+     "src/io.py::load"
+    ],
+    "file_refs": [
+     "src/io.py"
+    ],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {
+     "src/io.py::load": "e3e3e3e3e3e3"
+    }
+   }
+  },
+  {
+   "名字": "unique_bare_distinctive_symbol",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "symbols": [
+       "parse_config"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "hash": "c1c1c1c1c1c1"
+     }
+    ],
+    []
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "linked",
+    "match_by": "unique",
+    "code_ids": [
+     "src/cfg.py::parse_config"
+    ],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {
+     "src/cfg.py::parse_config": "c1c1c1c1c1c1"
+    }
+   }
+  },
+  {
+   "名字": "one_to_n_union_explicit_plus_unique",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "explicit_links": [
+       "parse_config"
+      ],
+      "symbols": [
+       "LinkMap"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [
+     {
+      "id": "src/util.py::LinkMap",
+      "uri": "src/util.py",
+      "logical": {
+       "fqn": "LinkMap"
+      },
+      "anchors": {
+       "defs": [
+        "LinkMap"
+       ]
+      },
+      "hash": "d2d2d2d2d2d2"
+     },
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "hash": "c1c1c1c1c1c1"
+     }
+    ],
+    []
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "linked",
+    "match_by": "@link",
+    "code_ids": [
+     "src/cfg.py::parse_config",
+     "src/util.py::LinkMap"
+    ],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {
+     "src/cfg.py::parse_config": "c1c1c1c1c1c1",
+     "src/util.py::LinkMap": "d2d2d2d2d2d2"
+    }
+   }
+  },
+  {
+   "名字": "unique_rejected_more_than_3_matches_unlinked",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "symbols": [
+       "parse_config"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [
+     {
+      "id": "a/a1.py::parse_config",
+      "uri": "a/a1.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "hash": "111111111111"
+     },
+     {
+      "id": "b/b1.py::parse_config",
+      "uri": "b/b1.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "hash": "222222222222"
+     },
+     {
+      "id": "c/c1.py::parse_config",
+      "uri": "c/c1.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "hash": "333333333333"
+     },
+     {
+      "id": "d/d1.py::parse_config",
+      "uri": "d/d1.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "hash": "444444444444"
+     }
+    ],
+    []
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "unlinked",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "stopword_symbol_not_unique_unlinked",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "symbols": [
+       "run"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [
+     {
+      "id": "src/x.py::run",
+      "uri": "src/x.py",
+      "logical": {
+       "fqn": "run"
+      },
+      "anchors": {
+       "defs": [
+        "run"
+       ]
+      },
+      "hash": "f4f4f4f4f4f4"
+     }
+    ],
+    []
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "unlinked",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "file_ref_exact_only",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "paths": [
+       "README.md"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [],
+    [
+     "README.md"
+    ]
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "linked",
+    "match_by": "file_ref",
+    "code_ids": [],
+    "file_refs": [
+     "README.md"
+    ],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "file_ref_basename_match",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "paths": [
+       "cfg.py"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [],
+    [
+     "src/cfg.py"
+    ]
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "linked",
+    "match_by": "file_ref",
+    "code_ids": [],
+    "file_refs": [
+     "src/cfg.py"
+    ],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "file_ref_beats_missing_ref",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "paths": [
+       "README.md",
+       "docs/gone.md"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [],
+    [
+     "README.md"
+    ]
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "linked",
+    "match_by": "file_ref",
+    "code_ids": [],
+    "file_refs": [
+     "README.md"
+    ],
+    "missing_files": [
+     "docs/gone.md"
+    ],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "missing_ref_repo_relative",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "paths": [
+       "docs/gone.md"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [],
+    []
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "missing_ref",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [
+     "docs/gone.md"
+    ],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "bare_filename_missing_is_unlinked",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "paths": [
+       "gone.md"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [],
+    []
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "unlinked",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "bad_prefix_paths_never_missing",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "paths": [
+       "path/to/a.py",
+       "/etc/x.py",
+       "~/x/y.py"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [],
+    []
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "unlinked",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "active_empty_anchors_unlinked",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {},
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [],
+    []
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "unlinked",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "ignored_false_active_is_binding",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "ignored": false,
+      "paths": [
+       "README.md"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [],
+    [
+     "README.md"
+    ]
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "linked",
+    "match_by": "file_ref",
+    "code_ids": [],
+    "file_refs": [
+     "README.md"
+    ],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "ignored_true_short_circuits_matches",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "ignored": true,
+      "explicit_links": [
+       "parse_config"
+      ],
+      "paths": [
+       "src/cfg.py"
+      ]
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "hash": "c1c1c1c1c1c1"
+     }
+    ],
+    [
+     "src/cfg.py"
+    ]
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "non_binding:ignored",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "ignored_wins_over_non_active_role",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "ignored": true
+     },
+     "section_role": "reference",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [],
+    []
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "non_binding:ignored",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "snapshot_role_non_binding",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {},
+     "section_role": "snapshot",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [],
+    []
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "non_binding:snapshot",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "reference_role_non_binding_ignores_linkable_anchors",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "symbols": [
+       "parse_config"
+      ],
+      "paths": [
+       "src/cfg.py",
+       "docs/gone.md"
+      ]
+     },
+     "section_role": "reference",
+     "hash": "a1a1a1a1a1a1"
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "hash": "c1c1c1c1c1c1"
+     }
+    ],
+    [
+     "src/cfg.py"
+    ]
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "non_binding:reference",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  }
+ ]
+}

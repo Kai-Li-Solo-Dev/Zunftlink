@@ -1,0 +1,92 @@
+{
+ "函式": "load_store",
+ "題": [
+  {
+   "名字": "missing store file returns None",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "/tmp/zunftlink_store_test_none"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "nonexistent nested dir returns None",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "/tmp/zunftlink_store_test_none/deeper/nowhere"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "root_dir None rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "root_dir must be a non-empty str"
+   }
+  },
+  {
+   "名字": "root_dir empty string rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "root_dir must be a non-empty str"
+   }
+  },
+  {
+   "名字": "root_dir int rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    0
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "root_dir must be a non-empty str"
+   }
+  },
+  {
+   "名字": "root_dir bool rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    false
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "root_dir must be a non-empty str"
+   }
+  },
+  {
+   "名字": "root_dir list rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     "/tmp"
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "root_dir must be a non-empty str"
+   }
+  }
+ ]
+}

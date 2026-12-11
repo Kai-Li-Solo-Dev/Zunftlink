@@ -1,0 +1,399 @@
+{
+ "函式": "check_store_data",
+ "題": [
+  {
+   "名字": "valid minimal store data returns None",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": 1,
+     "links": [],
+     "meta": {}
+    }
+   ],
+   "預期": null
+  },
+  {
+   "名字": "valid with link dicts and populated meta returns None",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": 2,
+     "links": [
+      {
+       "spec_id": "s1"
+      },
+      {}
+     ],
+     "meta": {
+      "a": 1
+     }
+    }
+   ],
+   "預期": null
+  },
+  {
+   "名字": "version zero is a valid int",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": 0,
+     "links": [],
+     "meta": {}
+    }
+   ],
+   "預期": null
+  },
+  {
+   "名字": "extra keys are allowed",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": 1,
+     "links": [],
+     "meta": {},
+     "extra": "x"
+    }
+   ],
+   "預期": null
+  },
+  {
+   "名字": "data None rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data must be a dict"
+   }
+  },
+  {
+   "名字": "data list rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    []
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data must be a dict"
+   }
+  },
+  {
+   "名字": "data string rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "{}"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data must be a dict"
+   }
+  },
+  {
+   "名字": "empty dict rejected for missing version",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.version must be an int"
+   }
+  },
+  {
+   "名字": "version bool true rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": true,
+     "links": [],
+     "meta": {}
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.version must be an int"
+   }
+  },
+  {
+   "名字": "version bool false rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": false,
+     "links": [],
+     "meta": {}
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.version must be an int"
+   }
+  },
+  {
+   "名字": "version missing rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "links": [],
+     "meta": {}
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.version must be an int"
+   }
+  },
+  {
+   "名字": "version string rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": "1",
+     "links": [],
+     "meta": {}
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.version must be an int"
+   }
+  },
+  {
+   "名字": "version float rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": 1.5,
+     "links": [],
+     "meta": {}
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.version must be an int"
+   }
+  },
+  {
+   "名字": "version null rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": null,
+     "links": [],
+     "meta": {}
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.version must be an int"
+   }
+  },
+  {
+   "名字": "links missing rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": 1,
+     "meta": {}
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.links must be a list of dicts"
+   }
+  },
+  {
+   "名字": "links dict rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": 1,
+     "links": {},
+     "meta": {}
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.links must be a list of dicts"
+   }
+  },
+  {
+   "名字": "links containing int rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": 1,
+     "links": [
+      1
+     ],
+     "meta": {}
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.links must be a list of dicts"
+   }
+  },
+  {
+   "名字": "links with one non-dict after dict rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": 1,
+     "links": [
+      {},
+      "x"
+     ],
+     "meta": {}
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.links must be a list of dicts"
+   }
+  },
+  {
+   "名字": "links null rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": 1,
+     "links": null,
+     "meta": {}
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.links must be a list of dicts"
+   }
+  },
+  {
+   "名字": "meta missing rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": 1,
+     "links": [
+      {}
+     ]
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.meta must be a dict"
+   }
+  },
+  {
+   "名字": "meta list rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": 1,
+     "links": [],
+     "meta": []
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.meta must be a dict"
+   }
+  },
+  {
+   "名字": "meta null rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": 1,
+     "links": [],
+     "meta": null
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.meta must be a dict"
+   }
+  },
+  {
+   "名字": "version checked before links",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": true,
+     "links": 5,
+     "meta": 5
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.version must be an int"
+   }
+  },
+  {
+   "名字": "links checked before meta",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "version": 1,
+     "links": [
+      2
+     ],
+     "meta": 5
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "data.links must be a list of dicts"
+   }
+  }
+ ]
+}

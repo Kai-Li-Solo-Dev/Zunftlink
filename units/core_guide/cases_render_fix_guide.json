@@ -1,0 +1,199 @@
+{
+ "函式": "render_fix_guide",
+ "題": [
+  {
+   "名字": "empty items renders header only",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "httpx",
+    42,
+    [],
+    10
+   ],
+   "預期": "# Fix Guide — `httpx`\n\nUnlinked: 42 | High-value: 0 | Shown: 0\n\n- Link: add `<!-- @link: file::symbol -->` above the rule\n- Ignore: add `<!-- @ignore -->` if it is policy/doc-only\n"
+  },
+  {
+   "名字": "single item with candidate, max_items larger than n",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "r",
+    5,
+    [
+     {
+      "uri": "a.md",
+      "start_line": 1,
+      "end_line": 2,
+      "context": "Limits",
+      "reasons": [
+       "numeric_limit"
+      ],
+      "text": "max 3 次",
+      "candidates": [
+       {
+        "score": 4,
+        "fqn": "f",
+        "uri": "a.py",
+        "line": 9
+       }
+      ]
+     }
+    ],
+    10
+   ],
+   "預期": "# Fix Guide — `r`\n\nUnlinked: 5 | High-value: 1 | Shown: 1\n\n- Link: add `<!-- @link: file::symbol -->` above the rule\n- Ignore: add `<!-- @ignore -->` if it is policy/doc-only\n\n### 1. `a.md:L1-L2` — Limits\nReasons: numeric_limit\n> max 3 次\nCandidates:\n- `f` — `a.py:L9` (score 4)\n"
+  },
+  {
+   "名字": "max_items smaller than n truncates shown items",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "r",
+    5,
+    [
+     {
+      "uri": "a.md",
+      "start_line": 1,
+      "end_line": 2,
+      "context": "Limits",
+      "reasons": [
+       "numeric_limit"
+      ],
+      "text": "max 3 次",
+      "candidates": []
+     },
+     {
+      "uri": "b.md",
+      "start_line": 4,
+      "end_line": 4,
+      "context": null,
+      "reasons": [
+       "normative_rule"
+      ],
+      "text": "必須",
+      "candidates": null
+     }
+    ],
+    1
+   ],
+   "預期": "# Fix Guide — `r`\n\nUnlinked: 5 | High-value: 2 | Shown: 1\n\n- Link: add `<!-- @link: file::symbol -->` above the rule\n- Ignore: add `<!-- @ignore -->` if it is policy/doc-only\n\n### 1. `a.md:L1-L2` — Limits\nReasons: numeric_limit\n> max 3 次\nCandidates:\n*(none — likely policy/doc-only -> consider `<!-- @ignore -->`)*\n"
+  },
+  {
+   "名字": "max_items equal to n shows all items numbered sequentially",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "r",
+    5,
+    [
+     {
+      "uri": "a.md",
+      "start_line": 1,
+      "end_line": 2,
+      "context": "Limits",
+      "reasons": [
+       "numeric_limit"
+      ],
+      "text": "max 3 次",
+      "candidates": []
+     },
+     {
+      "uri": "b.md",
+      "start_line": 4,
+      "end_line": 4,
+      "context": null,
+      "reasons": [
+       "normative_rule"
+      ],
+      "text": "必須",
+      "candidates": null
+     }
+    ],
+    2
+   ],
+   "預期": "# Fix Guide — `r`\n\nUnlinked: 5 | High-value: 2 | Shown: 2\n\n- Link: add `<!-- @link: file::symbol -->` above the rule\n- Ignore: add `<!-- @ignore -->` if it is policy/doc-only\n\n### 1. `a.md:L1-L2` — Limits\nReasons: numeric_limit\n> max 3 次\nCandidates:\n*(none — likely policy/doc-only -> consider `<!-- @ignore -->`)*\n\n### 2. `b.md:L4-L4` — \nReasons: normative_rule\n> 必須\nCandidates:\n*(none — likely policy/doc-only -> consider `<!-- @ignore -->`)*\n"
+  },
+  {
+   "名字": "max_items zero raises ValueError",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "r",
+    0,
+    [],
+    0
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "max_items negative raises ValueError",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "r",
+    0,
+    [],
+    -3
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "max_items wrong type raises ValueError",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "r",
+    0,
+    [],
+    "10"
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "items None raises ValueError",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "r",
+    0,
+    null,
+    10
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  },
+  {
+   "名字": "items wrong type (dict) raises ValueError",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "r",
+    0,
+    {
+     "uri": "a.md"
+    },
+    10
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  }
+ ]
+}

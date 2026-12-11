@@ -1,0 +1,117 @@
+{
+ "函式": "is_line_int",
+ "題": [
+  {
+   "名字": "positive int one accepted",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    1
+   ],
+   "預期": true
+  },
+  {
+   "名字": "zero accepted (no range check)",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    0
+   ],
+   "預期": true
+  },
+  {
+   "名字": "negative int accepted (no range check)",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    -5
+   ],
+   "預期": true
+  },
+  {
+   "名字": "large int accepted",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    1000000
+   ],
+   "預期": true
+  },
+  {
+   "名字": "bool True rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    true
+   ],
+   "預期": false
+  },
+  {
+   "名字": "bool False rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    false
+   ],
+   "預期": false
+  },
+  {
+   "名字": "float rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    1.0
+   ],
+   "預期": false
+  },
+  {
+   "名字": "None rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    null
+   ],
+   "預期": false
+  },
+  {
+   "名字": "numeric string rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "1"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "list rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     1
+    ]
+   ],
+   "預期": false
+  },
+  {
+   "名字": "dict rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    {}
+   ],
+   "預期": false
+  }
+ ]
+}

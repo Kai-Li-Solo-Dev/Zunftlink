@@ -1,0 +1,135 @@
+{
+ "函式": "py_is_const_name",
+ "題": [
+  {
+   "名字": "all_upper_with_underscore_true",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "MAX_SIZE"
+   ],
+   "預期": true
+  },
+  {
+   "名字": "single_upper_letter_true",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "X"
+   ],
+   "預期": true
+  },
+  {
+   "名字": "upper_with_digit_true",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "A1"
+   ],
+   "預期": true
+  },
+  {
+   "名字": "default_prefix_mixed_case_true",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "DEFAULT_map"
+   ],
+   "預期": true
+  },
+  {
+   "名字": "valid_prefix_mixed_case_true",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "VALID_kinds"
+   ],
+   "預期": true
+  },
+  {
+   "名字": "factory_prefix_mixed_case_true",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "FACTORY_x"
+   ],
+   "預期": true
+  },
+  {
+   "名字": "lowercase_name_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "helper"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "capitalized_name_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "Max"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "lowercase_prefix_variant_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "default_map"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "title_case_prefix_variant_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "Factory_x"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "prefix_without_underscore_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "VALIDkinds"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "single_underscore_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "_"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "empty_string_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": false
+  }
+ ]
+}

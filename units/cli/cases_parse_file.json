@@ -1,0 +1,290 @@
+{
+ "函式": "parse_file",
+ "題": [
+  {
+   "名字": "txt_file_has_no_parser_returns_none_side",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "notes.txt",
+    "hi"
+   ],
+   "預期": {
+    "side": "none",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "markdown_looking_text_in_txt_dispatches_by_uri_not_content",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "notes.txt",
+    "# Title\n\nSome text.\n"
+   ],
+   "預期": {
+    "side": "none",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "cfg_suffix_not_in_parser_table",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "setup.cfg",
+    "[metadata]\nname = x\n"
+   ],
+   "預期": {
+    "side": "none",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "file_without_suffix_returns_none_side",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "Makefile",
+    "all:\n\techo hi\n"
+   ],
+   "預期": {
+    "side": "none",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "plain_toml_not_config_basename_returns_none_side",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "settings.toml",
+    "a = 1\n"
+   ],
+   "預期": {
+    "side": "none",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "config_toml_literal_basename_is_not_a_dispatch_match",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "config.toml",
+    "a = 1\n"
+   ],
+   "預期": {
+    "side": "none",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "pyproject_backup_suffix_bak_returns_none_side",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "pyproject.toml.bak",
+    "[project]\n"
+   ],
+   "預期": {
+    "side": "none",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "cargo_lock_is_not_cargo_toml",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "Cargo.lock",
+    "# lock\n"
+   ],
+   "預期": {
+    "side": "none",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "uppercase_md_suffix_is_case_sensitive_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "docs/README.MD",
+    "# T\n"
+   ],
+   "預期": {
+    "side": "none",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "bare_example_suffix_without_toml_returns_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "data.example",
+    "a = 1\n"
+   ],
+   "預期": {
+    "side": "none",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "empty_uri_returns_none_side",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "",
+    ""
+   ],
+   "預期": {
+    "side": "none",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "markdown_empty_text_dispatches_to_spec_side",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "README.md",
+    ""
+   ],
+   "預期": {
+    "side": "spec",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "toml_example_empty_text_dispatches_to_spec_side",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "cfg.toml.example",
+    ""
+   ],
+   "預期": {
+    "side": "spec",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "nested_toml_example_dispatches_to_spec_side",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "docs/config.toml.example",
+    ""
+   ],
+   "預期": {
+    "side": "spec",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "python_empty_text_dispatches_to_code_side",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "src/a.py",
+    ""
+   ],
+   "預期": {
+    "side": "code",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "rust_empty_text_dispatches_to_code_side",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "src/lib.rs",
+    ""
+   ],
+   "預期": {
+    "side": "code",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "cargo_toml_empty_text_dispatches_to_code_side",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "Cargo.toml",
+    ""
+   ],
+   "預期": {
+    "side": "code",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "pyproject_toml_empty_text_dispatches_to_code_side",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "pyproject.toml",
+    ""
+   ],
+   "預期": {
+    "side": "code",
+    "parts": [],
+    "duplicates": {}
+   }
+  },
+  {
+   "名字": "nested_cargo_toml_matched_by_basename",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "crates/core/Cargo.toml",
+    ""
+   ],
+   "預期": {
+    "side": "code",
+    "parts": [],
+    "duplicates": {}
+   }
+  }
+ ]
+}

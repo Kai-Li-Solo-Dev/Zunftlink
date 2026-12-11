@@ -1,0 +1,358 @@
+{
+ "函式": "py_make_item",
+ "題": [
+  {
+   "名字": "function_string_multiline_def",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "function",
+    "a.py::f",
+    [
+     "f"
+    ],
+    [
+     "a.py",
+     "f"
+    ],
+    "def f():\n    return 2"
+   ],
+   "預期": {
+    "kind": "function",
+    "base_fqn": "a.py::f",
+    "defs": [
+     "f"
+    ],
+    "context_path": [
+     "a.py",
+     "f"
+    ],
+    "start": 1,
+    "end": 2
+   }
+  },
+  {
+   "名字": "constant_string_single_line",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "constant",
+    "a.py::X",
+    [
+     "X"
+    ],
+    [
+     "a.py",
+     "X"
+    ],
+    "X = 10"
+   ],
+   "預期": {
+    "kind": "constant",
+    "base_fqn": "a.py::X",
+    "defs": [
+     "X"
+    ],
+    "context_path": [
+     "a.py",
+     "X"
+    ],
+    "start": 1,
+    "end": 1
+   }
+  },
+  {
+   "名字": "class_string_with_trailing_newline",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "class",
+    "a.py::E",
+    [
+     "E"
+    ],
+    [
+     "a.py",
+     "E"
+    ],
+    "class E:\n    pass\n"
+   ],
+   "預期": {
+    "kind": "class",
+    "base_fqn": "a.py::E",
+    "defs": [
+     "E"
+    ],
+    "context_path": [
+     "a.py",
+     "E"
+    ],
+    "start": 1,
+    "end": 2
+   }
+  },
+  {
+   "名字": "method_string_one_line_body",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "method",
+    "a.py::A.run",
+    [
+     "A.run",
+     "run"
+    ],
+    [
+     "a.py",
+     "A",
+     "run"
+    ],
+    "def run(self): return 1"
+   ],
+   "預期": {
+    "kind": "method",
+    "base_fqn": "a.py::A.run",
+    "defs": [
+     "A.run",
+     "run"
+    ],
+    "context_path": [
+     "a.py",
+     "A",
+     "run"
+    ],
+    "start": 1,
+    "end": 1
+   }
+  },
+  {
+   "名字": "attribute_string_annassign",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "attribute",
+    "a.py::A.n",
+    [
+     "A.n",
+     "n"
+    ],
+    [
+     "a.py",
+     "A",
+     "n"
+    ],
+    "n: int = 5"
+   ],
+   "預期": {
+    "kind": "attribute",
+    "base_fqn": "a.py::A.n",
+    "defs": [
+     "A.n",
+     "n"
+    ],
+    "context_path": [
+     "a.py",
+     "A",
+     "n"
+    ],
+    "start": 1,
+    "end": 1
+   }
+  },
+  {
+   "名字": "async_function_string",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "function",
+    "a.py::g",
+    [
+     "g"
+    ],
+    [
+     "a.py",
+     "g"
+    ],
+    "async def g():\n    await x\n    return 3"
+   ],
+   "預期": {
+    "kind": "function",
+    "base_fqn": "a.py::g",
+    "defs": [
+     "g"
+    ],
+    "context_path": [
+     "a.py",
+     "g"
+    ],
+    "start": 1,
+    "end": 3
+   }
+  },
+  {
+   "名字": "multiline_constant_dict_end_lineno",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "constant",
+    "a.py::DEFAULT_MAP",
+    [
+     "DEFAULT_MAP",
+     "alpha"
+    ],
+    [
+     "a.py",
+     "DEFAULT_MAP"
+    ],
+    "DEFAULT_MAP = {\n    \"alpha\": 1,\n}"
+   ],
+   "預期": {
+    "kind": "constant",
+    "base_fqn": "a.py::DEFAULT_MAP",
+    "defs": [
+     "DEFAULT_MAP",
+     "alpha"
+    ],
+    "context_path": [
+     "a.py",
+     "DEFAULT_MAP"
+    ],
+    "start": 1,
+    "end": 3
+   }
+  },
+  {
+   "名字": "only_first_statement_used",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "constant",
+    "a.py::X",
+    [
+     "X"
+    ],
+    [
+     "a.py",
+     "X"
+    ],
+    "X = 1\ny = 2\nz = 3"
+   ],
+   "預期": {
+    "kind": "constant",
+    "base_fqn": "a.py::X",
+    "defs": [
+     "X"
+    ],
+    "context_path": [
+     "a.py",
+     "X"
+    ],
+    "start": 1,
+    "end": 1
+   }
+  },
+  {
+   "名字": "defs_not_resorted_passthrough",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "method",
+    "a.py::A.run",
+    [
+     "run",
+     "A.run"
+    ],
+    [
+     "a.py",
+     "A",
+     "run"
+    ],
+    "def run(self): return 1"
+   ],
+   "預期": {
+    "kind": "method",
+    "base_fqn": "a.py::A.run",
+    "defs": [
+     "run",
+     "A.run"
+    ],
+    "context_path": [
+     "a.py",
+     "A",
+     "run"
+    ],
+    "start": 1,
+    "end": 1
+   }
+  },
+  {
+   "名字": "empty_defs_and_context_passthrough",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "function",
+    "",
+    [],
+    [],
+    "def h():\n    pass"
+   ],
+   "預期": {
+    "kind": "function",
+    "base_fqn": "",
+    "defs": [],
+    "context_path": [],
+    "start": 1,
+    "end": 2
+   }
+  },
+  {
+   "名字": "kind_and_fqn_not_validated_passthrough",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "whatever",
+    "x#y::z",
+    [
+     "Z",
+     "a",
+     "A"
+    ],
+    [
+     "u",
+     "v",
+     "w",
+     "x"
+    ],
+    "class C:\n    a = 1\n    b = 2\n    def m(self):\n        return 0"
+   ],
+   "預期": {
+    "kind": "whatever",
+    "base_fqn": "x#y::z",
+    "defs": [
+     "Z",
+     "a",
+     "A"
+    ],
+    "context_path": [
+     "u",
+     "v",
+     "w",
+     "x"
+    ],
+    "start": 1,
+    "end": 5
+   }
+  }
+ ]
+}

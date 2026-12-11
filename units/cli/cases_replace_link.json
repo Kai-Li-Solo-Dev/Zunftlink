@@ -1,0 +1,356 @@
+{
+ "函式": "replace_link",
+ "題": [
+  {
+   "名字": "present id replaced in place at the first position",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "a",
+      "v": 1
+     },
+     {
+      "spec_id": "b"
+     }
+    ],
+    "a",
+    {
+     "spec_id": "a",
+     "v": 2
+    }
+   ],
+   "預期": [
+    {
+     "spec_id": "a",
+     "v": 2
+    },
+    {
+     "spec_id": "b"
+    }
+   ]
+  },
+  {
+   "名字": "present id removed when cur is None",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "a"
+     },
+     {
+      "spec_id": "b"
+     }
+    ],
+    "a",
+    null
+   ],
+   "預期": [
+    {
+     "spec_id": "b"
+    }
+   ]
+  },
+  {
+   "名字": "absent id with cur is appended at the end",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "b"
+     }
+    ],
+    "a",
+    {
+     "spec_id": "a"
+    }
+   ],
+   "預期": [
+    {
+     "spec_id": "b"
+    },
+    {
+     "spec_id": "a"
+    }
+   ]
+  },
+  {
+   "名字": "empty links with cur None stays empty",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [],
+    "a",
+    null
+   ],
+   "預期": []
+  },
+  {
+   "名字": "empty links with cur appends the single link",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [],
+    "a",
+    {
+     "spec_id": "a",
+     "status": "linked"
+    }
+   ],
+   "預期": [
+    {
+     "spec_id": "a",
+     "status": "linked"
+    }
+   ]
+  },
+  {
+   "名字": "absent id with cur None leaves links unchanged",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "b",
+      "status": "unlinked"
+     },
+     {
+      "spec_id": "c",
+      "status": "linked"
+     }
+    ],
+    "a",
+    null
+   ],
+   "預期": [
+    {
+     "spec_id": "b",
+     "status": "unlinked"
+    },
+    {
+     "spec_id": "c",
+     "status": "linked"
+    }
+   ]
+  },
+  {
+   "名字": "middle element replaced and position preserved",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "a"
+     },
+     {
+      "spec_id": "b",
+      "status": "linked"
+     },
+     {
+      "spec_id": "c"
+     }
+    ],
+    "b",
+    {
+     "spec_id": "b",
+     "status": "unlinked"
+    }
+   ],
+   "預期": [
+    {
+     "spec_id": "a"
+    },
+    {
+     "spec_id": "b",
+     "status": "unlinked"
+    },
+    {
+     "spec_id": "c"
+    }
+   ]
+  },
+  {
+   "名字": "last element replaced and position preserved",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "a"
+     },
+     {
+      "spec_id": "b"
+     },
+     {
+      "spec_id": "c",
+      "v": 1
+     }
+    ],
+    "c",
+    {
+     "spec_id": "c",
+     "v": 9
+    }
+   ],
+   "預期": [
+    {
+     "spec_id": "a"
+    },
+    {
+     "spec_id": "b"
+    },
+    {
+     "spec_id": "c",
+     "v": 9
+    }
+   ]
+  },
+  {
+   "名字": "middle element removed when cur is None",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "a"
+     },
+     {
+      "spec_id": "b"
+     },
+     {
+      "spec_id": "c"
+     }
+    ],
+    "b",
+    null
+   ],
+   "預期": [
+    {
+     "spec_id": "a"
+    },
+    {
+     "spec_id": "c"
+    }
+   ]
+  },
+  {
+   "名字": "only element removed leaves an empty list",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "a",
+      "status": "linked"
+     }
+    ],
+    "a",
+    null
+   ],
+   "預期": []
+  },
+  {
+   "名字": "duplicate ids: only the first occurrence is replaced",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "a",
+      "v": 1
+     },
+     {
+      "spec_id": "a",
+      "v": 2
+     }
+    ],
+    "a",
+    {
+     "spec_id": "a",
+     "v": 3
+    }
+   ],
+   "預期": [
+    {
+     "spec_id": "a",
+     "v": 3
+    },
+    {
+     "spec_id": "a",
+     "v": 2
+    }
+   ]
+  },
+  {
+   "名字": "duplicate ids: only the first occurrence is removed",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "a",
+      "v": 1
+     },
+     {
+      "spec_id": "b"
+     },
+     {
+      "spec_id": "a",
+      "v": 2
+     }
+    ],
+    "a",
+    null
+   ],
+   "預期": [
+    {
+     "spec_id": "b"
+    },
+    {
+     "spec_id": "a",
+     "v": 2
+    }
+   ]
+  },
+  {
+   "名字": "spec_id match is exact and case-sensitive, so cur is appended",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "README.md::A"
+     }
+    ],
+    "readme.md::a",
+    {
+     "spec_id": "readme.md::a"
+    }
+   ],
+   "預期": [
+    {
+     "spec_id": "README.md::A"
+    },
+    {
+     "spec_id": "readme.md::a"
+    }
+   ]
+  }
+ ]
+}

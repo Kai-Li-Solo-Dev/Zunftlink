@@ -1,0 +1,322 @@
+{
+ "函式": "check_fqn_items",
+ "題": [
+  {
+   "名字": "empty list returns None",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    []
+   ],
+   "預期": null
+  },
+  {
+   "名字": "single valid item returns None",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "base_fqn": "a.py::f"
+     }
+    ]
+   ],
+   "預期": null
+  },
+  {
+   "名字": "duplicate valid items return None",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "base_fqn": "foo.rs::X<Display>::fmt"
+     },
+     {
+      "base_fqn": "foo.rs::X<Display>::fmt"
+     }
+    ]
+   ],
+   "預期": null
+  },
+  {
+   "名字": "extra keys ignored",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "base_fqn": "a",
+      "line": 3
+     }
+    ]
+   ],
+   "預期": null
+  },
+  {
+   "名字": "None items rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "items must be list"
+   }
+  },
+  {
+   "名字": "dict items rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "base_fqn": "a"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "items must be list"
+   }
+  },
+  {
+   "名字": "string items rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "a"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "items must be list"
+   }
+  },
+  {
+   "名字": "non-dict element rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     1
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid base_fqn"
+   }
+  },
+  {
+   "名字": "None element rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     null
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid base_fqn"
+   }
+  },
+  {
+   "名字": "list element rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     [
+      "a"
+     ]
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid base_fqn"
+   }
+  },
+  {
+   "名字": "missing base_fqn rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {}
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid base_fqn"
+   }
+  },
+  {
+   "名字": "empty base_fqn rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "base_fqn": ""
+     }
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid base_fqn"
+   }
+  },
+  {
+   "名字": "int base_fqn rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "base_fqn": 3
+     }
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid base_fqn"
+   }
+  },
+  {
+   "名字": "None base_fqn rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "base_fqn": null
+     }
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid base_fqn"
+   }
+  },
+  {
+   "名字": "bool base_fqn rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "base_fqn": true
+     }
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid base_fqn"
+   }
+  },
+  {
+   "名字": "hash ordinal suffix rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "base_fqn": "a#2"
+     }
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "base_fqn must not contain #"
+   }
+  },
+  {
+   "名字": "lone hash rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "base_fqn": "#"
+     }
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "base_fqn must not contain #"
+   }
+  },
+  {
+   "名字": "invalid later element after valid one rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "base_fqn": "a"
+     },
+     {
+      "base_fqn": ""
+     }
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid base_fqn"
+   }
+  },
+  {
+   "名字": "loop order: hash item before invalid item raises hash error",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {
+      "base_fqn": "x#1"
+     },
+     {}
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "base_fqn must not contain #"
+   }
+  },
+  {
+   "名字": "loop order: invalid item before hash item raises invalid error",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     {},
+     {
+      "base_fqn": "x#1"
+     }
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid base_fqn"
+   }
+  }
+ ]
+}

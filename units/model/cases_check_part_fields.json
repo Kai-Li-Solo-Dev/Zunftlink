@@ -1,0 +1,535 @@
+{
+ "函式": "check_part_fields",
+ "題": [
+  {
+   "名字": "valid spec heading fields pass",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "spec",
+    "a.md",
+    "a.md::## X",
+    "heading",
+    [],
+    {},
+    "0123456789ab",
+    "active",
+    "active_spec"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "valid code fields with context_path and anchors pass",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "code",
+    "src/a.py",
+    "src/a.py::foo",
+    "function",
+    [
+     "src/a.py",
+     "Cls"
+    ],
+    {
+     "backticks": [
+      "x"
+     ]
+    },
+    "aaaaaaaaaaaa",
+    "reference",
+    "active_code"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "snapshot section_role and config_example file_role pass",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "spec",
+    "c.md",
+    "c.md::## C",
+    "heading",
+    [],
+    {},
+    "ffffffffffff",
+    "snapshot",
+    "config_example"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "excluded file_role passes",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "code",
+    "x.py",
+    "x.py::g",
+    "function",
+    [],
+    {},
+    "000000000000",
+    "active",
+    "excluded"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "invalid side rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "doc",
+    "a.md",
+    "f",
+    "k",
+    [],
+    {},
+    "0123456789ab",
+    "active",
+    "active_spec"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "None side rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    null,
+    "a.md",
+    "f",
+    "k",
+    [],
+    {},
+    "0123456789ab",
+    "active",
+    "active_spec"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "unhashable list side rejected with ValueError",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     "spec"
+    ],
+    "a.md",
+    "f",
+    "k",
+    [],
+    {},
+    "0123456789ab",
+    "active",
+    "active_spec"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "empty uri rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "code",
+    "",
+    "f",
+    "k",
+    [],
+    {},
+    "0123456789ab",
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "non-str uri rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "code",
+    5,
+    "f",
+    "k",
+    [],
+    {},
+    "0123456789ab",
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "empty fqn rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "",
+    "k",
+    [],
+    {},
+    "0123456789ab",
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "None kind rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    null,
+    [],
+    {},
+    "0123456789ab",
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "context_path with non-str element rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    "k",
+    [
+     1
+    ],
+    {},
+    "0123456789ab",
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "context_path None rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    "k",
+    null,
+    {},
+    "0123456789ab",
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "context_path string rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    "k",
+    "a.py",
+    {},
+    "0123456789ab",
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "anchors None rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    "k",
+    [],
+    null,
+    "0123456789ab",
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "anchors list rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    "k",
+    [],
+    [],
+    "0123456789ab",
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "malformed content_hash rejected",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    "k",
+    [],
+    {},
+    "XYZ",
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "uppercase content_hash rejected",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    "k",
+    [],
+    {},
+    "0123456789AB",
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "11-char content_hash rejected",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    "k",
+    [],
+    {},
+    "0123456789a",
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "13-char content_hash rejected",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    "k",
+    [],
+    {},
+    "0123456789abc",
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "content_hash with trailing newline rejected",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    "k",
+    [],
+    {},
+    "0123456789ab\n",
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "None content_hash rejected",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    "k",
+    [],
+    {},
+    null,
+    "active",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "invalid section_role rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    "k",
+    [],
+    {},
+    "0123456789ab",
+    "draft",
+    "active_code"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "invalid file_role rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    "k",
+    [],
+    {},
+    "0123456789ab",
+    "active",
+    "other"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  },
+  {
+   "名字": "None file_role rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "code",
+    "a.py",
+    "f",
+    "k",
+    [],
+    {},
+    "0123456789ab",
+    "active",
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid part fields"
+   }
+  }
+ ]
+}

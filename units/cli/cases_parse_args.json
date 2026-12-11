@@ -1,0 +1,167 @@
+{
+ "函式": "parse_args",
+ "題": [
+  {
+   "名字": "scan defaults dir to '.'",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     "scan"
+    ]
+   ],
+   "預期": {
+    "command": "scan",
+    "dir": "."
+   }
+  },
+  {
+   "名字": "scan with explicit dir",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     "scan",
+     "repo"
+    ]
+   ],
+   "預期": {
+    "command": "scan",
+    "dir": "repo"
+   }
+  },
+  {
+   "名字": "check with dir and --json",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     "check",
+     "repo",
+     "--json"
+    ]
+   ],
+   "預期": {
+    "command": "check",
+    "dir": "repo",
+    "json": true
+   }
+  },
+  {
+   "名字": "check defaults: dir '.', json false",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     "check"
+    ]
+   ],
+   "預期": {
+    "command": "check",
+    "dir": ".",
+    "json": false
+   }
+  },
+  {
+   "名字": "guide with --file, --all, --max parsed as int",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     "guide",
+     "--file",
+     "README.md",
+     "--all",
+     "--max",
+     "3"
+    ]
+   ],
+   "預期": {
+    "command": "guide",
+    "dir": ".",
+    "file": "README.md",
+    "all": true,
+    "max": 3
+   }
+  },
+  {
+   "名字": "guide defaults: file None, all false, max 10",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     "guide"
+    ]
+   ],
+   "預期": {
+    "command": "guide",
+    "dir": ".",
+    "file": null,
+    "all": false,
+    "max": 10
+   }
+  },
+  {
+   "名字": "guide --max 0 boundary",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     "guide",
+     "r",
+     "--max",
+     "0"
+    ]
+   ],
+   "預期": {
+    "command": "guide",
+    "dir": "r",
+    "file": null,
+    "all": false,
+    "max": 0
+   }
+  },
+  {
+   "名字": "clear with dir and --id",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     "clear",
+     "r",
+     "--id",
+     "README.md::A"
+    ]
+   ],
+   "預期": {
+    "command": "clear",
+    "dir": "r",
+    "id": "README.md::A"
+   }
+  },
+  {
+   "名字": "clear defaults: dir '.', id None",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     "clear"
+    ]
+   ],
+   "預期": {
+    "command": "clear",
+    "dir": ".",
+    "id": null
+   }
+  }
+ ]
+}

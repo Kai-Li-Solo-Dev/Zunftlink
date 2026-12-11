@@ -1,0 +1,133 @@
+{
+ "函式": "split_identifier",
+ "題": [
+  {
+   "名字": "snake_case_split",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "max_redirects"
+   ],
+   "預期": [
+    "max",
+    "redirects"
+   ]
+  },
+  {
+   "名字": "acronym_camel_split",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "HTTPClient"
+   ],
+   "預期": [
+    "http",
+    "client"
+   ]
+  },
+  {
+   "名字": "leading_underscore_skipped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "_client"
+   ],
+   "預期": [
+    "client"
+   ]
+  },
+  {
+   "名字": "empty_string",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": []
+  },
+  {
+   "名字": "lower_camel_case",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "maxRedirects"
+   ],
+   "預期": [
+    "max",
+    "redirects"
+   ]
+  },
+  {
+   "名字": "double_underscore_empty_piece_skipped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "a__b"
+   ],
+   "預期": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "名字": "mixed_acronym_middle",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "getHTTPResponseCode"
+   ],
+   "預期": [
+    "get",
+    "http",
+    "response",
+    "code"
+   ]
+  },
+  {
+   "名字": "digits_split_out",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "v2Api"
+   ],
+   "預期": [
+    "v",
+    "2",
+    "api"
+   ]
+  },
+  {
+   "名字": "all_caps_word",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "ABC"
+   ],
+   "預期": [
+    "abc"
+   ]
+  },
+  {
+   "名字": "short_and_stopword_not_filtered",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "to_the"
+   ],
+   "預期": [
+    "to",
+    "the"
+   ]
+  }
+ ]
+}

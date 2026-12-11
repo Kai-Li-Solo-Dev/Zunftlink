@@ -1,0 +1,298 @@
+{
+ "函式": "file_kind",
+ "題": [
+  {
+   "名字": "root_md_matches_star_glob",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "README.md",
+    {
+     "spec_globs": [
+      "*.md"
+     ]
+    }
+   ],
+   "預期": "spec_files"
+  },
+  {
+   "名字": "star_glob_crosses_slash_nested_md",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "docs/guide/a.md",
+    {
+     "spec_globs": [
+      "*.md"
+     ]
+    }
+   ],
+   "預期": "spec_files"
+  },
+  {
+   "名字": "recursive_glob_deep_match",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "docs/guide/a.md",
+    {
+     "spec_globs": [
+      "docs/**/*.md"
+     ]
+    }
+   ],
+   "預期": "spec_files"
+  },
+  {
+   "名字": "recursive_glob_direct_child_match",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "docs/a.md",
+    {
+     "spec_globs": [
+      "docs/**/*.md"
+     ]
+    }
+   ],
+   "預期": "spec_files"
+  },
+  {
+   "名字": "recursive_glob_other_dir_no_match",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "other/a.md",
+    {
+     "spec_globs": [
+      "docs/**/*.md"
+     ]
+    }
+   ],
+   "預期": "other_files"
+  },
+  {
+   "名字": "toml_example_spec",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "config.toml.example",
+    {
+     "spec_globs": [
+      "*.toml.example"
+     ]
+    }
+   ],
+   "預期": "spec_files"
+  },
+  {
+   "名字": "glob_is_case_sensitive",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "README.MD",
+    {
+     "spec_globs": [
+      "*.md"
+     ]
+    }
+   ],
+   "預期": "other_files"
+  },
+  {
+   "名字": "spec_glob_takes_precedence_over_code",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "src/app.py",
+    {
+     "spec_globs": [
+      "*.py"
+     ]
+    }
+   ],
+   "預期": "spec_files"
+  },
+  {
+   "名字": "md_with_empty_globs_is_other",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "README.md",
+    {
+     "spec_globs": []
+    }
+   ],
+   "預期": "other_files"
+  },
+  {
+   "名字": "python_source_is_code",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "src/app.py",
+    {
+     "spec_globs": [
+      "*.md"
+     ]
+    }
+   ],
+   "預期": "code_files"
+  },
+  {
+   "名字": "test_prefix_py_is_other",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "tests/test_app.py",
+    {
+     "spec_globs": [
+      "*.md"
+     ]
+    }
+   ],
+   "預期": "other_files"
+  },
+  {
+   "名字": "test_suffix_py_is_other",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "src/app_test.py",
+    {
+     "spec_globs": []
+    }
+   ],
+   "預期": "other_files"
+  },
+  {
+   "名字": "bare_test_py_is_code",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "test.py",
+    {
+     "spec_globs": []
+    }
+   ],
+   "預期": "code_files"
+  },
+  {
+   "名字": "conftest_py_is_code",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "tests/conftest.py",
+    {
+     "spec_globs": []
+    }
+   ],
+   "預期": "code_files"
+  },
+  {
+   "名字": "latest_prefix_py_is_code",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "src/latest_app.py",
+    {
+     "spec_globs": []
+    }
+   ],
+   "預期": "code_files"
+  },
+  {
+   "名字": "rust_source_is_code",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "src/lib.rs",
+    {
+     "spec_globs": []
+    }
+   ],
+   "預期": "code_files"
+  },
+  {
+   "名字": "rs_backup_is_other",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "src/lib.rs.bak",
+    {
+     "spec_globs": []
+    }
+   ],
+   "預期": "other_files"
+  },
+  {
+   "名字": "cargo_toml_is_code",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "Cargo.toml",
+    {
+     "spec_globs": []
+    }
+   ],
+   "預期": "code_files"
+  },
+  {
+   "名字": "nested_pyproject_toml_is_code",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "sub/pyproject.toml",
+    {
+     "spec_globs": []
+    }
+   ],
+   "預期": "code_files"
+  },
+  {
+   "名字": "other_toml_is_other",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "config.toml",
+    {
+     "spec_globs": []
+    }
+   ],
+   "預期": "other_files"
+  },
+  {
+   "名字": "setup_cfg_is_other",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "setup.cfg",
+    {
+     "spec_globs": []
+    }
+   ],
+   "預期": "other_files"
+  }
+ ]
+}

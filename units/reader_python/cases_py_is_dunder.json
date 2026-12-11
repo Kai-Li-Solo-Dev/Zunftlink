@@ -1,0 +1,105 @@
+{
+ "函式": "py_is_dunder",
+ "題": [
+  {
+   "名字": "dunder_init_true",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "__init__"
+   ],
+   "預期": true
+  },
+  {
+   "名字": "dunder_repr_true",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "__repr__"
+   ],
+   "預期": true
+  },
+  {
+   "名字": "plain_name_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "run"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "leading_double_underscore_only_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "__private"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "trailing_double_underscore_only_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "name__"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "single_underscores_both_sides_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "_x_"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "empty_string_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": false
+  },
+  {
+   "名字": "exactly_two_underscores_true_boundary",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "__"
+   ],
+   "預期": true
+  },
+  {
+   "名字": "four_underscores_true",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "____"
+   ],
+   "預期": true
+  },
+  {
+   "名字": "single_underscore_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "_"
+   ],
+   "預期": false
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "函式": "spec_make_block",
+ "題": [
+  {
+   "名字": "empty_cur_returns_empty",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [],
+    [
+     "# A"
+    ]
+   ],
+   "預期": []
+  },
+  {
+   "名字": "empty_cur_empty_stack",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [],
+    []
+   ],
+   "預期": []
+  },
+  {
+   "名字": "single_line_block",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     [
+      3,
+      "Intro line"
+     ]
+    ],
+    [
+     "# Doc"
+    ]
+   ],
+   "預期": [
+    {
+     "start": 3,
+     "end": 3,
+     "context_path": [
+      "# Doc"
+     ],
+     "body": "Intro line"
+    }
+   ]
+  },
+  {
+   "名字": "multi_line_block_empty_stack",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     [
+      6,
+      "- a"
+     ],
+     [
+      7,
+      "  more"
+     ]
+    ],
+    []
+   ],
+   "預期": [
+    {
+     "start": 6,
+     "end": 7,
+     "context_path": [],
+     "body": "- a\n  more"
+    }
+   ]
+  },
+  {
+   "名字": "three_lines_start_first_end_last",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     [
+      10,
+      "x"
+     ],
+     [
+      11,
+      "y"
+     ],
+     [
+      12,
+      "z"
+     ]
+    ],
+    [
+     "# Doc",
+     "## Config"
+    ]
+   ],
+   "預期": [
+    {
+     "start": 10,
+     "end": 12,
+     "context_path": [
+      "# Doc",
+      "## Config"
+     ],
+     "body": "x\ny\nz"
+    }
+   ]
+  },
+  {
+   "名字": "body_preserves_whitespace",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     [
+      1,
+      "  lead"
+     ],
+     [
+      2,
+      "trail  "
+     ]
+    ],
+    [
+     "### Deep"
+    ]
+   ],
+   "預期": [
+    {
+     "start": 1,
+     "end": 2,
+     "context_path": [
+      "### Deep"
+     ],
+     "body": "  lead\ntrail  "
+    }
+   ]
+  }
+ ]
+}

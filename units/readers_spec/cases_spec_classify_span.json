@@ -1,0 +1,231 @@
+{
+ "函式": "spec_classify_span",
+ "題": [
+  {
+   "名字": "CLI flag returns sorted snake and camel",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--dry-run"
+   ],
+   "預期": {
+    "symbols": [
+     "DryRun",
+     "dry_run"
+    ],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "flag with surrounding whitespace is stripped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    " --verbose "
+   ],
+   "預期": {
+    "symbols": [
+     "Verbose",
+     "verbose"
+    ],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "bare identifier",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "make_part"
+   ],
+   "預期": {
+    "symbols": [
+     "make_part"
+    ],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "identifier with whitespace stripped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    " ab "
+   ],
+   "預期": {
+    "symbols": [
+     "ab"
+    ],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "single-char identifier kept (no length filter on ident branch)",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "x"
+   ],
+   "預期": {
+    "symbols": [
+     "x"
+    ],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "type word as bare identifier kept",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "str"
+   ],
+   "預期": {
+    "symbols": [
+     "str"
+    ],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "whole span is file path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "src/model.py"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "paths": [
+     "src/model.py"
+    ]
+   }
+  },
+  {
+   "名字": "toml.example path not truncated",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "config.toml.example"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "paths": [
+     "config.toml.example"
+    ]
+   }
+  },
+  {
+   "名字": "json path not truncated to js",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "a.json"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "paths": [
+     "a.json"
+    ]
+   }
+  },
+  {
+   "名字": "complex expression delegates to spec_complex_tokens",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "model.norm_hash(x)"
+   ],
+   "預期": {
+    "symbols": [
+     "model",
+     "norm_hash"
+    ],
+    "qualified": [
+     "model.norm_hash"
+    ],
+    "paths": []
+   }
+  },
+  {
+   "名字": "too-short flag falls through to complex tokens",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--x"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "uppercase flag falls through to complex tokens",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--Foo"
+   ],
+   "預期": {
+    "symbols": [
+     "Foo"
+    ],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "two paths not fullmatch go to complex branch",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "a.py b.py"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "paths": [
+     "a.py",
+     "b.py"
+    ]
+   }
+  },
+  {
+   "名字": "complex with only type words yields empty",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "dict[str, int]"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "paths": []
+   }
+  }
+ ]
+}

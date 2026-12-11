@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.zunftlink.json
+dist/
+build/
+
+# Zunft build/audit runtime artifacts (keep spec.md, design.md, import.txt, mode.txt, cases_*.json)
+units/*/送出的/
+units/*/external/
+units/*/場.jsonl
+units/*/usage.jsonl
+units/*/.audit_pass.json
+units/*/設計_送出時.json
+units/*/audit_report.md
+units/*/prompt_*.txt
+units/*/*.py
+units/*/.build_manifest.json

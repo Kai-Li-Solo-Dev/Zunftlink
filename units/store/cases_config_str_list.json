@@ -1,0 +1,202 @@
+{
+ "函式": "config_str_list",
+ "題": [
+  {
+   "名字": "key absent returns null",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {},
+    "spec_globs"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "key absent while other keys present returns null",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "exclude_dirs": [
+      "vendor"
+     ]
+    },
+    "spec_globs"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "valid single-item list returned",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "exclude_dirs": [
+      "vendor"
+     ]
+    },
+    "exclude_dirs"
+   ],
+   "預期": [
+    "vendor"
+   ]
+  },
+  {
+   "名字": "valid multi-item list preserves order",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "spec_globs": [
+      "b/*.md",
+      "a/*.md"
+     ]
+    },
+    "spec_globs"
+   ],
+   "預期": [
+    "b/*.md",
+    "a/*.md"
+   ]
+  },
+  {
+   "名字": "empty list is valid and returns empty list",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "spec_globs": []
+    },
+    "spec_globs"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "string value instead of list rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "exclude_dirs": "vendor"
+    },
+    "exclude_dirs"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "exclude_dirs must be a list of non-empty str"
+   }
+  },
+  {
+   "名字": "empty string item rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "exclude_files": [
+      "",
+      "x"
+     ]
+    },
+    "exclude_files"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "exclude_files must be a list of non-empty str"
+   }
+  },
+  {
+   "名字": "null value rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "spec_globs": null
+    },
+    "spec_globs"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "spec_globs must be a list of non-empty str"
+   }
+  },
+  {
+   "名字": "int item rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "exclude_dirs": [
+      "vendor",
+      3
+     ]
+    },
+    "exclude_dirs"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "exclude_dirs must be a list of non-empty str"
+   }
+  },
+  {
+   "名字": "bool item rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "exclude_files": [
+      true
+     ]
+    },
+    "exclude_files"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "exclude_files must be a list of non-empty str"
+   }
+  },
+  {
+   "名字": "dict value rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "spec_globs": {
+      "a": "b"
+     }
+    },
+    "spec_globs"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "spec_globs must be a list of non-empty str"
+   }
+  },
+  {
+   "名字": "int value rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    {
+     "exclude_dirs": 5
+    },
+    "exclude_dirs"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "exclude_dirs must be a list of non-empty str"
+   }
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "函式": "tokenize",
+ "題": [
+  {
+   "名字": "snake_case_with_stopword_and_number",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "max_redirects defaults to 20"
+   ],
+   "預期": [
+    "max",
+    "redirects"
+   ]
+  },
+  {
+   "名字": "dotted_and_leading_underscore_client_stopword",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "Client.max_redirects _client"
+   ],
+   "預期": [
+    "max",
+    "redirects"
+   ]
+  },
+  {
+   "名字": "camelcase_acronym_split",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "HTTPClient timeout"
+   ],
+   "預期": [
+    "http",
+    "timeout"
+   ]
+  },
+  {
+   "名字": "cjk_overlapping_bigrams_sorted",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "重試次數"
+   ],
+   "預期": [
+    "次數",
+    "試次",
+    "重試"
+   ]
+  },
+  {
+   "名字": "single_cjk_char_no_bigram",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "的"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "none_returns_empty",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    null
+   ],
+   "預期": []
+  },
+  {
+   "名字": "empty_returns_empty",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": []
+  },
+  {
+   "名字": "whitespace_only_returns_empty",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "   "
+   ],
+   "預期": []
+  },
+  {
+   "名字": "all_stopwords_removed",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "the README config file"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "short_words_filtered",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "ab cd"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "digit_subtoken_and_short_parts_filtered",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "v2 api"
+   ],
+   "預期": [
+    "api"
+   ]
+  },
+  {
+   "名字": "mixed_cjk_and_camel_sorted",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "重試 retryCount"
+   ],
+   "預期": [
+    "count",
+    "retry",
+    "重試"
+   ]
+  },
+  {
+   "名字": "chinese_stopword_bigrams_removed",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "如果可以"
+   ],
+   "預期": [
+    "果可"
+   ]
+  },
+  {
+   "名字": "cjk_separated_by_ascii_no_bigram",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "重a試"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "case_variants_deduplicated",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "timeout Timeout TIMEOUT"
+   ],
+   "預期": [
+    "timeout"
+   ]
+  },
+  {
+   "名字": "multi_segment_snake_case_sorted",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "max_retry_count"
+   ],
+   "預期": [
+    "count",
+    "max",
+    "retry"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "函式": "py_assign_name",
+ "題": [
+  {
+   "名字": "annassign_string_returns_name",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "x: int = 1"
+   ],
+   "預期": "x"
+  },
+  {
+   "名字": "annassign_without_value_returns_name",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "x: int"
+   ],
+   "預期": "x"
+  },
+  {
+   "名字": "single_name_assign_returns_name",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "y = 2"
+   ],
+   "預期": "y"
+  },
+  {
+   "名字": "assign_dict_value_returns_name",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "X = {}"
+   ],
+   "預期": "X"
+  },
+  {
+   "名字": "multiline_assign_returns_name",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "x = (\n    1\n)"
+   ],
+   "預期": "x"
+  },
+  {
+   "名字": "only_first_statement_used",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "x = 1\ny = 2"
+   ],
+   "預期": "x"
+  },
+  {
+   "名字": "chained_assign_two_targets_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a = b = 3"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "tuple_target_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a, b = 1, 2"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "attribute_target_assign_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "self.z = 1"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "attribute_target_annassign_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "self.z: int = 1"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "subscript_target_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a[0] = 1"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "augassign_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "x += 1"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "delete_statement_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "del x"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "pass_statement_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "pass"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "expression_statement_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "1 + 2"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "function_def_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "def f(): pass"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "empty_string_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": null
+  },
+  {
+   "名字": "syntax_error_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "x = ("
+   ],
+   "預期": null
+  },
+  {
+   "名字": "none_input_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    null
+   ],
+   "預期": null
+  }
+ ]
+}

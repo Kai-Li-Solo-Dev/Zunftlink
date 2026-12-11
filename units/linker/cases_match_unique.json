@@ -1,0 +1,479 @@
+{
+ "函式": "match_unique",
+ "題": [
+  {
+   "名字": "single distinctive snake_case hit",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "parse_config"
+     ]
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "c1c1c1c1c1c1"
+     }
+    ]
+   ],
+   "預期": [
+    "src/cfg.py::parse_config"
+   ]
+  },
+  {
+   "名字": "stopword symbol run skipped",
+   "reqs": [
+    1,
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "run"
+     ]
+    },
+    [
+     {
+      "id": "src/app.py::run",
+      "uri": "src/app.py",
+      "logical": {
+       "fqn": "run"
+      },
+      "anchors": {
+       "defs": [
+        "run"
+       ]
+      },
+      "content_hash": "r1"
+     }
+    ]
+   ],
+   "預期": []
+  },
+  {
+   "名字": "stopword case-insensitive Config skipped",
+   "reqs": [
+    1,
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "Config"
+     ]
+    },
+    [
+     {
+      "id": "src/c.py::Config",
+      "uri": "src/c.py",
+      "logical": {
+       "fqn": "Config"
+      },
+      "anchors": {
+       "defs": [
+        "Config"
+       ]
+      },
+      "content_hash": "h"
+     }
+    ]
+   ],
+   "預期": []
+  },
+  {
+   "名字": "short symbol under 4 chars skipped",
+   "reqs": [
+    1,
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "a_b"
+     ]
+    },
+    [
+     {
+      "id": "src/x.py::a_b",
+      "uri": "src/x.py",
+      "logical": {
+       "fqn": "a_b"
+      },
+      "anchors": {
+       "defs": [
+        "a_b"
+       ]
+      },
+      "content_hash": "h"
+     }
+    ]
+   ],
+   "預期": []
+  },
+  {
+   "名字": "plain lowercase word not distinctive",
+   "reqs": [
+    1,
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "hello"
+     ]
+    },
+    [
+     {
+      "id": "src/x.py::hello",
+      "uri": "src/x.py",
+      "logical": {
+       "fqn": "hello"
+      },
+      "anchors": {
+       "defs": [
+        "hello"
+       ]
+      },
+      "content_hash": "h"
+     }
+    ]
+   ],
+   "預期": []
+  },
+  {
+   "名字": "UPPER_CONST of length 5+ matches",
+   "reqs": [
+    1,
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "MAXLEN"
+     ]
+    },
+    [
+     {
+      "id": "src/k.py::MAXLEN",
+      "uri": "src/k.py",
+      "logical": {
+       "fqn": "MAXLEN"
+      },
+      "anchors": {
+       "defs": [
+        "MAXLEN"
+       ]
+      },
+      "content_hash": "h"
+     }
+    ]
+   ],
+   "預期": [
+    "src/k.py::MAXLEN"
+   ]
+  },
+  {
+   "名字": "CamelCase matches",
+   "reqs": [
+    1,
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "LinkMap"
+     ]
+    },
+    [
+     {
+      "id": "src/m.py::LinkMap",
+      "uri": "src/m.py",
+      "logical": {
+       "fqn": "LinkMap"
+      },
+      "anchors": {
+       "defs": [
+        "LinkMap"
+       ]
+      },
+      "content_hash": "h"
+     }
+    ]
+   ],
+   "預期": [
+    "src/m.py::LinkMap"
+   ]
+  },
+  {
+   "名字": "exactly 3 hits boundary accepted and sorted",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "parse_config"
+     ]
+    },
+    [
+     {
+      "id": "c.py::parse_config",
+      "uri": "c.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "h3"
+     },
+     {
+      "id": "a.py::parse_config",
+      "uri": "a.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "h1"
+     },
+     {
+      "id": "b.py::parse_config",
+      "uri": "b.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "h2"
+     }
+    ]
+   ],
+   "預期": [
+    "a.py::parse_config",
+    "b.py::parse_config",
+    "c.py::parse_config"
+   ]
+  },
+  {
+   "名字": "4 hits exceeds limit rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "parse_config"
+     ]
+    },
+    [
+     {
+      "id": "a.py::parse_config",
+      "uri": "a.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "h1"
+     },
+     {
+      "id": "b.py::parse_config",
+      "uri": "b.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "h2"
+     },
+     {
+      "id": "c.py::parse_config",
+      "uri": "c.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "h3"
+     },
+     {
+      "id": "d.py::parse_config",
+      "uri": "d.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "h4"
+     }
+    ]
+   ],
+   "預期": []
+  },
+  {
+   "名字": "zero hits distinctive symbol",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "parse_config"
+     ]
+    },
+    [
+     {
+      "id": "src/o.py::other_fn",
+      "uri": "src/o.py",
+      "logical": {
+       "fqn": "other_fn"
+      },
+      "anchors": {
+       "defs": [
+        "other_fn"
+       ]
+      },
+      "content_hash": "h"
+     }
+    ]
+   ],
+   "預期": []
+  },
+  {
+   "名字": "code part without defs key treated as empty",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "parse_config"
+     ]
+    },
+    [
+     {
+      "id": "src/o.py::x",
+      "uri": "src/o.py",
+      "logical": {
+       "fqn": "x"
+      },
+      "anchors": {},
+      "content_hash": "h"
+     }
+    ]
+   ],
+   "預期": []
+  },
+  {
+   "名字": "multiple symbols union sorted, non-distinctive skipped",
+   "reqs": [
+    1,
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "parse_config",
+      "run",
+      "LinkMap"
+     ]
+    },
+    [
+     {
+      "id": "src/z.py::parse_config",
+      "uri": "src/z.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config",
+        "run"
+       ]
+      },
+      "content_hash": "h1"
+     },
+     {
+      "id": "src/a.py::LinkMap",
+      "uri": "src/a.py",
+      "logical": {
+       "fqn": "LinkMap"
+      },
+      "anchors": {
+       "defs": [
+        "LinkMap"
+       ]
+      },
+      "content_hash": "h2"
+     }
+    ]
+   ],
+   "預期": [
+    "src/a.py::LinkMap",
+    "src/z.py::parse_config"
+   ]
+  },
+  {
+   "名字": "empty anchors and code parts",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {},
+    []
+   ],
+   "預期": []
+  },
+  {
+   "名字": "non-str symbol delegates to is_distinctive_symbol and raises",
+   "reqs": [
+    1,
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      123
+     ]
+    },
+    []
+   ],
+   "預期": {
+    "丟出": "ValueError"
+   }
+  }
+ ]
+}

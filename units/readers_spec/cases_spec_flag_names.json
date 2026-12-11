@@ -1,0 +1,199 @@
+{
+ "函式": "spec_flag_names",
+ "題": [
+  {
+   "名字": "dry_run_snake_then_camel",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--dry-run"
+   ],
+   "預期": [
+    "dry_run",
+    "DryRun"
+   ]
+  },
+  {
+   "名字": "single_word_flag",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--verbose"
+   ],
+   "預期": [
+    "verbose",
+    "Verbose"
+   ]
+  },
+  {
+   "名字": "multi_word_flag",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--multi-word-flag"
+   ],
+   "預期": [
+    "multi_word_flag",
+    "MultiWordFlag"
+   ]
+  },
+  {
+   "名字": "name_too_short_one_char",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--x"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "name_too_short_two_chars",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--ab"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "name_min_length_three",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--abc"
+   ],
+   "預期": [
+    "abc",
+    "Abc"
+   ]
+  },
+  {
+   "名字": "uppercase_rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--Foo"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "missing_double_dash_rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "dry-run"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "single_dash_rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "-dry-run"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "leading_digit_rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--2fa"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "underscore_rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--dry_run"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "trailing_space_rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--dry-run "
+   ],
+   "預期": []
+  },
+  {
+   "名字": "empty_string_rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": []
+  },
+  {
+   "名字": "digit_inside_name",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--x1y"
+   ],
+   "預期": [
+    "x1y",
+    "X1y"
+   ]
+  },
+  {
+   "名字": "single_letter_parts",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--a-b"
+   ],
+   "預期": [
+    "a_b",
+    "AB"
+   ]
+  },
+  {
+   "名字": "double_hyphen_inside_skips_empty_part",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--foo--bar"
+   ],
+   "預期": [
+    "foo__bar",
+    "FooBar"
+   ]
+  },
+  {
+   "名字": "trailing_hyphen_skips_empty_part",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "--foo-"
+   ],
+   "預期": [
+    "foo_",
+    "Foo"
+   ]
+  }
+ ]
+}

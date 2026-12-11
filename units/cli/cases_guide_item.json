@@ -1,0 +1,99 @@
+{
+ "函式": "guide_item",
+ "題": [
+  {
+   "名字": "missing_file_returns_none_when_not_include_all",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "/nonexistent/zunftlink_guide_dir",
+    {
+     "id": "spec:README.md::Intro",
+     "side": "spec",
+     "file_role": "active_spec",
+     "section_role": "active",
+     "granularity": "fine",
+     "physical": {
+      "uri": "README.md",
+      "range": {
+       "start": 1,
+       "end": 1
+      },
+      "enclosing_range": {
+       "start": 1,
+       "end": 1
+      }
+     },
+     "logical": {
+      "fqn": "README.md::Intro",
+      "kind": "paragraph",
+      "context_path": [
+       "README.md",
+       "Intro"
+      ]
+     },
+     "anchors": {
+      "literals": []
+     },
+     "hash": "2cf24dba5fb0"
+    },
+    false,
+    []
+   ],
+   "預期": null
+  },
+  {
+   "名字": "missing_file_include_all_returns_item",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "/nonexistent/zunftlink_guide_dir",
+    {
+     "id": "spec:README.md::Intro",
+     "side": "spec",
+     "file_role": "active_spec",
+     "section_role": "active",
+     "granularity": "fine",
+     "physical": {
+      "uri": "README.md",
+      "range": {
+       "start": 1,
+       "end": 1
+      },
+      "enclosing_range": {
+       "start": 1,
+       "end": 1
+      }
+     },
+     "logical": {
+      "fqn": "README.md::Intro",
+      "kind": "paragraph",
+      "context_path": [
+       "README.md",
+       "Intro"
+      ]
+     },
+     "anchors": {
+      "literals": []
+     },
+     "hash": "2cf24dba5fb0"
+    },
+    true,
+    []
+   ],
+   "預期": {
+    "uri": "README.md",
+    "start_line": 1,
+    "end_line": 1,
+    "context": "README.md > Intro",
+    "reasons": [
+     "unlinked"
+    ],
+    "text": "",
+    "candidates": []
+   }
+  }
+ ]
+}

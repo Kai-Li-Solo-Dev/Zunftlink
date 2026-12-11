@@ -1,0 +1,17 @@
+import re
+
+from model import norm_hash, disambiguate_fqns, make_part
+
+# [section] or [[section]]; group(1) = section name (inner whitespace trimmed)
+TOML_SECTION_RE = re.compile(r"^\[{1,2}\s*([^\[\]]+?)\s*\]{1,2}$")
+
+# key = value; group(1) = key, group(2) = raw value
+TOML_KEY_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_-]*)\s*=\s*(.*)$")
+
+# Tokens for comment stripping: double-quoted string (with \" escapes), single-quoted string, or a # comment to end of line
+TOML_COMMENT_RE = re.compile(r'"(?:\\.|[^"\\])*"' + r"|'[^']*'" + r"|#.*")
+
+# Numeric literals inside a value, e.g. "10", "0.1.0", "3.5"
+TOML_NUMBER_RE = re.compile(r"\d+(?:\.\d+)*")
+
+TOML_DEFAULT_SECTION = "root"

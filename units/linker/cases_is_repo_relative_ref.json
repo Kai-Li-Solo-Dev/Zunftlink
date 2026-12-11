@@ -1,0 +1,105 @@
+{
+ "函式": "is_repo_relative_ref",
+ "題": [
+  {
+   "名字": "repo-relative path with slash",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "docs/missing/x.md"
+   ],
+   "預期": true
+  },
+  {
+   "名字": "bare filename has no slash",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "README.md"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "absolute path rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "/etc/hosts"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "home tilde path rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "~/x/y"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "placeholder path/to/ rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "path/to/file.py"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "exact path/to/ prefix only rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "path/to/"
+   ],
+   "預期": false
+  },
+  {
+   "名字": "similar but different prefix path/too/ accepted",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "path/too/x.py"
+   ],
+   "預期": true
+  },
+  {
+   "名字": "dot-relative path accepted",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "./docs/a.md"
+   ],
+   "預期": true
+  },
+  {
+   "名字": "empty string has no slash",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": false
+  },
+  {
+   "名字": "minimal a/b accepted",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "a/b"
+   ],
+   "預期": true
+  }
+ ]
+}

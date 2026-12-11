@@ -1,0 +1,214 @@
+{
+ "函式": "non_binding_link",
+ "題": [
+  {
+   "名字": "ignored_active_role",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "ignored": true
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    }
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "non_binding:ignored",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "ignored_wins_over_reference_role",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "ignored": true
+     },
+     "section_role": "reference",
+     "hash": "a1a1a1a1a1a1"
+    }
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "non_binding:ignored",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "reference_role_non_binding",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {},
+     "section_role": "reference",
+     "hash": "a1a1a1a1a1a1"
+    }
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "non_binding:reference",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "snapshot_role_non_binding",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {},
+     "section_role": "snapshot",
+     "hash": "a1a1a1a1a1a1"
+    }
+   ],
+   "預期": {
+    "spec_id": "d.md::## A",
+    "spec_fqn": "## A",
+    "status": "non_binding:snapshot",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a1a1a1a1a1a1",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "non_active_role_ignores_anchor_targets",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## B",
+     "logical": {
+      "fqn": "## B"
+     },
+     "anchors": {
+      "explicit_links": [
+       "parse_config"
+      ],
+      "paths": [
+       "docs/gone.md"
+      ]
+     },
+     "section_role": "reference",
+     "hash": "a2a2a2a2a2a2"
+    }
+   ],
+   "預期": {
+    "spec_id": "d.md::## B",
+    "spec_fqn": "## B",
+    "status": "non_binding:reference",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "a2a2a2a2a2a2",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "ignored_false_active_returns_none",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "ignored": false
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    }
+   ],
+   "預期": null
+  },
+  {
+   "名字": "empty_anchors_active_returns_none",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {},
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    }
+   ],
+   "預期": null
+  },
+  {
+   "名字": "ignored_truthy_non_bool_not_ignored",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "id": "d.md::## A",
+     "logical": {
+      "fqn": "## A"
+     },
+     "anchors": {
+      "ignored": 1
+     },
+     "section_role": "active",
+     "hash": "a1a1a1a1a1a1"
+    }
+   ],
+   "預期": null
+  }
+ ]
+}

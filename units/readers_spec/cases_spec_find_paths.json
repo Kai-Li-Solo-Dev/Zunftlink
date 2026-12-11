@@ -1,0 +1,150 @@
+{
+ "函式": "spec_find_paths",
+ "題": [
+  {
+   "名字": "toml.example and md paths extracted and sorted",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "Read config.toml.example and docs/spec.md"
+   ],
+   "預期": [
+    "config.toml.example",
+    "docs/spec.md"
+   ]
+  },
+  {
+   "名字": "json never truncated to js",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "see data.json, a.js"
+   ],
+   "預期": [
+    "a.js",
+    "data.json"
+   ]
+  },
+  {
+   "名字": "x.com is not a .c path (non-word boundary)",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "visit x.com"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "empty string yields empty list",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": []
+  },
+  {
+   "名字": "duplicate paths deduplicated",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "a.py then a.py again"
+   ],
+   "預期": [
+    "a.py"
+   ]
+  },
+  {
+   "名字": "jsonl preferred over json",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "log at out/events.jsonl"
+   ],
+   "預期": [
+    "out/events.jsonl"
+   ]
+  },
+  {
+   "名字": "tsx not truncated to ts",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "component App.tsx"
+   ],
+   "預期": [
+    "App.tsx"
+   ]
+  },
+  {
+   "名字": "hpp not truncated to h, plain .h kept",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "util.hpp and util.h"
+   ],
+   "預期": [
+    "util.h",
+    "util.hpp"
+   ]
+  },
+  {
+   "名字": "trailing sentence period not part of path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "See README.md."
+   ],
+   "預期": [
+    "README.md"
+   ]
+  },
+  {
+   "名字": "unsupported extension ignored",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "notes.txt and image.png"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "relative path with dot-slash prefix",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "run ./scripts/build.sh now"
+   ],
+   "預期": [
+    "./scripts/build.sh"
+   ]
+  },
+  {
+   "名字": "multiple extensions sorted",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "main.go lib.rs Cargo.toml cfg.yaml x.yml"
+   ],
+   "預期": [
+    "Cargo.toml",
+    "cfg.yaml",
+    "lib.rs",
+    "main.go",
+    "x.yml"
+   ]
+  }
+ ]
+}

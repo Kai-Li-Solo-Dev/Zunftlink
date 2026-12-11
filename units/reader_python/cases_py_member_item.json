@@ -1,0 +1,447 @@
+{
+ "函式": "py_member_item",
+ "題": [
+  {
+   "名字": "method_multiline",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "def run(self):\n    return 1"
+   ],
+   "預期": {
+    "kind": "method",
+    "base_fqn": "a.py::A.run",
+    "defs": [
+     "A.run",
+     "run"
+    ],
+    "context_path": [
+     "a.py",
+     "A",
+     "run"
+    ],
+    "start": 1,
+    "end": 2
+   }
+  },
+  {
+   "名字": "async_method",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "async def go(self): pass"
+   ],
+   "預期": {
+    "kind": "method",
+    "base_fqn": "a.py::A.go",
+    "defs": [
+     "A.go",
+     "go"
+    ],
+    "context_path": [
+     "a.py",
+     "A",
+     "go"
+    ],
+    "start": 1,
+    "end": 1
+   }
+  },
+  {
+   "名字": "method_defs_sorted_lowercase_class",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "m.py",
+    "foo",
+    "def bar(self): pass"
+   ],
+   "預期": {
+    "kind": "method",
+    "base_fqn": "m.py::foo.bar",
+    "defs": [
+     "bar",
+     "foo.bar"
+    ],
+    "context_path": [
+     "m.py",
+     "foo",
+     "bar"
+    ],
+    "start": 1,
+    "end": 1
+   }
+  },
+  {
+   "名字": "private_single_underscore_method_kept",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "def _priv(self): pass"
+   ],
+   "預期": {
+    "kind": "method",
+    "base_fqn": "a.py::A._priv",
+    "defs": [
+     "A._priv",
+     "_priv"
+    ],
+    "context_path": [
+     "a.py",
+     "A",
+     "_priv"
+    ],
+    "start": 1,
+    "end": 1
+   }
+  },
+  {
+   "名字": "name_mangled_method_not_dunder_kept",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "def __x(self): pass"
+   ],
+   "預期": {
+    "kind": "method",
+    "base_fqn": "a.py::A.__x",
+    "defs": [
+     "A.__x",
+     "__x"
+    ],
+    "context_path": [
+     "a.py",
+     "A",
+     "__x"
+    ],
+    "start": 1,
+    "end": 1
+   }
+  },
+  {
+   "名字": "dunder_init_skipped",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "def __init__(self): pass"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "dunder_call_skipped",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "def __call__(self): pass"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "async_dunder_skipped",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "async def __aenter__(self): pass"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "only_first_statement_used",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "def a(self): pass\ndef b(self): pass"
+   ],
+   "預期": {
+    "kind": "method",
+    "base_fqn": "a.py::A.a",
+    "defs": [
+     "A.a",
+     "a"
+    ],
+    "context_path": [
+     "a.py",
+     "A",
+     "a"
+    ],
+    "start": 1,
+    "end": 1
+   }
+  },
+  {
+   "名字": "annassign_attribute",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "n: int = 5"
+   ],
+   "預期": {
+    "kind": "attribute",
+    "base_fqn": "a.py::A.n",
+    "defs": [
+     "A.n",
+     "n"
+    ],
+    "context_path": [
+     "a.py",
+     "A",
+     "n"
+    ],
+    "start": 1,
+    "end": 1
+   }
+  },
+  {
+   "名字": "annassign_without_value_attribute",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "x: int"
+   ],
+   "預期": {
+    "kind": "attribute",
+    "base_fqn": "a.py::A.x",
+    "defs": [
+     "A.x",
+     "x"
+    ],
+    "context_path": [
+     "a.py",
+     "A",
+     "x"
+    ],
+    "start": 1,
+    "end": 1
+   }
+  },
+  {
+   "名字": "plain_assign_attribute_lowercase_class",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "m.py",
+    "foo",
+    "y = 2"
+   ],
+   "預期": {
+    "kind": "attribute",
+    "base_fqn": "m.py::foo.y",
+    "defs": [
+     "foo.y",
+     "y"
+    ],
+    "context_path": [
+     "m.py",
+     "foo",
+     "y"
+    ],
+    "start": 1,
+    "end": 1
+   }
+  },
+  {
+   "名字": "dunder_attribute_not_skipped",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "__slots__ = ()"
+   ],
+   "預期": {
+    "kind": "attribute",
+    "base_fqn": "a.py::A.__slots__",
+    "defs": [
+     "A.__slots__",
+     "__slots__"
+    ],
+    "context_path": [
+     "a.py",
+     "A",
+     "__slots__"
+    ],
+    "start": 1,
+    "end": 1
+   }
+  },
+  {
+   "名字": "multiline_attribute_end_line",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "z = (\n    1\n)"
+   ],
+   "預期": {
+    "kind": "attribute",
+    "base_fqn": "a.py::A.z",
+    "defs": [
+     "A.z",
+     "z"
+    ],
+    "context_path": [
+     "a.py",
+     "A",
+     "z"
+    ],
+    "start": 1,
+    "end": 3
+   }
+  },
+  {
+   "名字": "chained_assign_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "x = y = 1"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "tuple_assign_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "a, b = 1, 2"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "self_attribute_assign_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "self.x = 1"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "augassign_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "x += 1"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "nested_class_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "class B: pass"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "docstring_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "\"\"\"docstring\"\"\""
+   ],
+   "預期": null
+  },
+  {
+   "名字": "pass_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "pass"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "empty_string_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    ""
+   ],
+   "預期": null
+  },
+  {
+   "名字": "syntax_error_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    "def (:"
+   ],
+   "預期": null
+  },
+  {
+   "名字": "none_child_none",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.py",
+    "A",
+    null
+   ],
+   "預期": null
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "函式": "format_check_text",
+ "題": [
+  {
+   "名字": "clean_only_header_line",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "clean": [
+      "a"
+     ],
+     "added": [],
+     "suspects": [],
+     "orphans": []
+    },
+    []
+   ],
+   "預期": "clean=1 added=0 suspect=0 orphan=0\n"
+  },
+  {
+   "名字": "all_empty_zero_counts",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "clean": [],
+     "added": [],
+     "suspects": [],
+     "orphans": []
+    },
+    []
+   ],
+   "預期": "clean=0 added=0 suspect=0 orphan=0\n"
+  },
+  {
+   "名字": "multi_counts_clean_and_added",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "clean": [
+      "a",
+      "b"
+     ],
+     "added": [
+      "c",
+      "d",
+      "e"
+     ],
+     "suspects": [],
+     "orphans": []
+    },
+    []
+   ],
+   "預期": "clean=2 added=3 suspect=0 orphan=0\n"
+  },
+  {
+   "名字": "suspect_packet_and_orphan_with_missing_codes",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "clean": [],
+     "added": [],
+     "suspects": [
+      {
+       "spec_id": "R::A"
+      }
+     ],
+     "orphans": [
+      {
+       "spec_id": "R::B",
+       "reason": "orphan_code",
+       "missing_codes": [
+        "src/a.py::f",
+        "src/a.py::g"
+       ]
+      }
+     ]
+    },
+    [
+     {
+      "id": "R::A",
+      "reason": "suspect_code"
+     }
+    ]
+   ],
+   "預期": "clean=0 added=0 suspect=1 orphan=1\n[suspect] R::A reason=suspect_code\n{\n  \"id\": \"R::A\",\n  \"reason\": \"suspect_code\"\n}\n[orphan] R::B reason=orphan_code missing=src/a.py::f, src/a.py::g\n"
+  },
+  {
+   "名字": "orphan_without_missing_codes_key",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "clean": [],
+     "added": [],
+     "suspects": [],
+     "orphans": [
+      {
+       "spec_id": "R::C",
+       "reason": "orphan_code"
+      }
+     ]
+    },
+    []
+   ],
+   "預期": "clean=0 added=0 suspect=0 orphan=1\n[orphan] R::C reason=orphan_code missing=\n"
+  },
+  {
+   "名字": "orphan_with_empty_missing_codes",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "clean": [],
+     "added": [],
+     "suspects": [],
+     "orphans": [
+      {
+       "spec_id": "R::D",
+       "reason": "orphan_code",
+       "missing_codes": []
+      }
+     ]
+    },
+    []
+   ],
+   "預期": "clean=0 added=0 suspect=0 orphan=1\n[orphan] R::D reason=orphan_code missing=\n"
+  },
+  {
+   "名字": "orphan_single_missing_code",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "clean": [],
+     "added": [],
+     "suspects": [],
+     "orphans": [
+      {
+       "spec_id": "R::E",
+       "reason": "gone",
+       "missing_codes": [
+        "src/b.py::h"
+       ]
+      }
+     ]
+    },
+    []
+   ],
+   "預期": "clean=0 added=0 suspect=0 orphan=1\n[orphan] R::E reason=gone missing=src/b.py::h\n"
+  },
+  {
+   "名字": "packet_missing_id_and_reason_defaults_empty",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "clean": [],
+     "added": [],
+     "suspects": [
+      {
+       "spec_id": "X"
+      }
+     ],
+     "orphans": []
+    },
+    [
+     {}
+    ]
+   ],
+   "預期": "clean=0 added=0 suspect=1 orphan=0\n[suspect]  reason=\n{}\n"
+  },
+  {
+   "名字": "packet_json_sorted_keys_nested_non_ascii",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "clean": [],
+     "added": [],
+     "suspects": [
+      {
+       "spec_id": "Z"
+      }
+     ],
+     "orphans": []
+    },
+    [
+     {
+      "spec": {
+       "text": "é"
+      },
+      "reason": "r",
+      "id": "Z"
+     }
+    ]
+   ],
+   "預期": "clean=0 added=0 suspect=1 orphan=0\n[suspect] Z reason=r\n{\n  \"id\": \"Z\",\n  \"reason\": \"r\",\n  \"spec\": {\n    \"text\": \"é\"\n  }\n}\n"
+  },
+  {
+   "名字": "packet_with_code_slices_list",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "clean": [],
+     "added": [],
+     "suspects": [
+      {
+       "spec_id": "A"
+      }
+     ],
+     "orphans": []
+    },
+    [
+     {
+      "id": "A",
+      "reason": "r1",
+      "code": [
+       {
+        "uri": "a.py"
+       }
+      ]
+     }
+    ]
+   ],
+   "預期": "clean=0 added=0 suspect=1 orphan=0\n[suspect] A reason=r1\n{\n  \"code\": [\n    {\n      \"uri\": \"a.py\"\n    }\n  ],\n  \"id\": \"A\",\n  \"reason\": \"r1\"\n}\n"
+  },
+  {
+   "名字": "suspect_count_from_diff_not_packets",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "clean": [],
+     "added": [],
+     "suspects": [
+      {
+       "spec_id": "A"
+      },
+      {
+       "spec_id": "B"
+      }
+     ],
+     "orphans": []
+    },
+    []
+   ],
+   "預期": "clean=0 added=0 suspect=2 orphan=0\n"
+  },
+  {
+   "名字": "multiple_packets_and_orphans_in_order",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "clean": [
+      "c"
+     ],
+     "added": [
+      "n"
+     ],
+     "suspects": [
+      {
+       "spec_id": "A"
+      },
+      {
+       "spec_id": "B"
+      }
+     ],
+     "orphans": [
+      {
+       "spec_id": "O1",
+       "reason": "x",
+       "missing_codes": [
+        "m1"
+       ]
+      },
+      {
+       "spec_id": "O2",
+       "reason": "y",
+       "missing_codes": [
+        "m2",
+        "m3"
+       ]
+      }
+     ]
+    },
+    [
+     {
+      "id": "A",
+      "reason": "r"
+     },
+     {
+      "id": "B",
+      "reason": "s"
+     }
+    ]
+   ],
+   "預期": "clean=1 added=1 suspect=2 orphan=2\n[suspect] A reason=r\n{\n  \"id\": \"A\",\n  \"reason\": \"r\"\n}\n[suspect] B reason=s\n{\n  \"id\": \"B\",\n  \"reason\": \"s\"\n}\n[orphan] O1 reason=x missing=m1\n[orphan] O2 reason=y missing=m2, m3\n"
+  }
+ ]
+}

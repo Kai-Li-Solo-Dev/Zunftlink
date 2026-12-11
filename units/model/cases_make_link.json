@@ -1,0 +1,566 @@
+{
+ "函式": "make_link",
+ "題": [
+  {
+   "名字": "linked_qualified_dedupes_and_sorts_code_ids_and_hashes",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "linked",
+    "qualified",
+    [
+     "code:b",
+     "code:a",
+     "code:b"
+    ],
+    [],
+    [],
+    "0123456789ab",
+    {
+     "code:b": "bbbbbbbbbbbb",
+     "code:a": "aaaaaaaaaaaa"
+    }
+   ],
+   "預期": {
+    "spec_id": "spec:a",
+    "spec_fqn": "a",
+    "status": "linked",
+    "match_by": "qualified",
+    "code_ids": [
+     "code:a",
+     "code:b"
+    ],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "0123456789ab",
+    "code_hashes": {
+     "code:a": "aaaaaaaaaaaa",
+     "code:b": "bbbbbbbbbbbb"
+    }
+   }
+  },
+  {
+   "名字": "missing_ref_dedupes_and_sorts_missing_files",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "missing_ref",
+    null,
+    [],
+    [],
+    [
+     "z.py",
+     "y.py",
+     "z.py"
+    ],
+    "0123456789ab",
+    {}
+   ],
+   "預期": {
+    "spec_id": "spec:a",
+    "spec_fqn": "a",
+    "status": "missing_ref",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [
+     "y.py",
+     "z.py"
+    ],
+    "spec_hash": "0123456789ab",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "linked_via_file_refs_only_dedupes_and_sorts_file_refs",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "linked",
+    "file_ref",
+    [],
+    [
+     "b.py",
+     "a.py",
+     "b.py"
+    ],
+    [],
+    "0123456789ab",
+    {}
+   ],
+   "預期": {
+    "spec_id": "spec:a",
+    "spec_fqn": "a",
+    "status": "linked",
+    "match_by": "file_ref",
+    "code_ids": [],
+    "file_refs": [
+     "a.py",
+     "b.py"
+    ],
+    "missing_files": [],
+    "spec_hash": "0123456789ab",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "non_binding_reference_with_no_targets_is_valid",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:r",
+    "r",
+    "non_binding:reference",
+    null,
+    [],
+    [],
+    [],
+    "aaaaaaaaaaaa",
+    {}
+   ],
+   "預期": {
+    "spec_id": "spec:r",
+    "spec_fqn": "r",
+    "status": "non_binding:reference",
+    "match_by": null,
+    "code_ids": [],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "aaaaaaaaaaaa",
+    "code_hashes": {}
+   }
+  },
+  {
+   "名字": "duplicate_code_ids_match_single_hash_key",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "linked",
+    "@link",
+    [
+     "code:f",
+     "code:f"
+    ],
+    [],
+    [],
+    "0123456789ab",
+    {
+     "code:f": "0123456789ab"
+    }
+   ],
+   "預期": {
+    "spec_id": "spec:a",
+    "spec_fqn": "a",
+    "status": "linked",
+    "match_by": "@link",
+    "code_ids": [
+     "code:f"
+    ],
+    "file_refs": [],
+    "missing_files": [],
+    "spec_hash": "0123456789ab",
+    "code_hashes": {
+     "code:f": "0123456789ab"
+    }
+   }
+  },
+  {
+   "名字": "linked_with_none_match_by_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "linked",
+    null,
+    [
+     "code:f"
+    ],
+    [],
+    [],
+    "0123456789ab",
+    {
+     "code:f": "0123456789ab"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "linked requires targets and match_by"
+   }
+  },
+  {
+   "名字": "linked_with_no_targets_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "linked",
+    "qualified",
+    [],
+    [],
+    [],
+    "0123456789ab",
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "linked requires targets and match_by"
+   }
+  },
+  {
+   "名字": "non_linked_with_code_ids_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "unlinked",
+    null,
+    [
+     "code:f"
+    ],
+    [],
+    [],
+    "0123456789ab",
+    {
+     "code:f": "0123456789ab"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "non-linked must have no code_ids"
+   }
+  },
+  {
+   "名字": "code_hashes_missing_key_for_code_id_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "linked",
+    "unique",
+    [
+     "code:f"
+    ],
+    [],
+    [],
+    "0123456789ab",
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "code_hashes keys must equal code_ids"
+   }
+  },
+  {
+   "名字": "code_hashes_extra_key_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "unlinked",
+    null,
+    [],
+    [],
+    [],
+    "0123456789ab",
+    {
+     "code:x": "0123456789ab"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "code_hashes keys must equal code_ids"
+   }
+  },
+  {
+   "名字": "invalid_spec_hash_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "linked",
+    "qualified",
+    [
+     "code:f"
+    ],
+    [],
+    [],
+    "bad",
+    {
+     "code:f": "0123456789ab"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid link fields"
+   }
+  },
+  {
+   "名字": "uppercase_spec_hash_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "unlinked",
+    null,
+    [],
+    [],
+    [],
+    "0123456789AB",
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid link fields"
+   }
+  },
+  {
+   "名字": "invalid_code_hash_value_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "linked",
+    "qualified",
+    [
+     "code:f"
+    ],
+    [],
+    [],
+    "0123456789ab",
+    {
+     "code:f": "BAD"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid link fields"
+   }
+  },
+  {
+   "名字": "empty_spec_id_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "",
+    "a",
+    "unlinked",
+    null,
+    [],
+    [],
+    [],
+    "0123456789ab",
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid link fields"
+   }
+  },
+  {
+   "名字": "non_str_spec_fqn_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    5,
+    "unlinked",
+    null,
+    [],
+    [],
+    [],
+    "0123456789ab",
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid link fields"
+   }
+  },
+  {
+   "名字": "unknown_status_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "broken",
+    null,
+    [],
+    [],
+    [],
+    "0123456789ab",
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid link fields"
+   }
+  },
+  {
+   "名字": "unknown_match_by_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "linked",
+    "guess",
+    [
+     "code:f"
+    ],
+    [],
+    [],
+    "0123456789ab",
+    {
+     "code:f": "0123456789ab"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid link fields"
+   }
+  },
+  {
+   "名字": "code_ids_none_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "unlinked",
+    null,
+    null,
+    [],
+    [],
+    "0123456789ab",
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid link fields"
+   }
+  },
+  {
+   "名字": "code_ids_with_non_str_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "linked",
+    "qualified",
+    [
+     1
+    ],
+    [],
+    [],
+    "0123456789ab",
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid link fields"
+   }
+  },
+  {
+   "名字": "file_refs_with_non_str_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "linked",
+    "file_ref",
+    [],
+    [
+     null
+    ],
+    [],
+    "0123456789ab",
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid link fields"
+   }
+  },
+  {
+   "名字": "missing_files_not_list_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "missing_ref",
+    null,
+    [],
+    [],
+    "x.py",
+    "0123456789ab",
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid link fields"
+   }
+  },
+  {
+   "名字": "code_hashes_none_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "spec:a",
+    "a",
+    "unlinked",
+    null,
+    [],
+    [],
+    [],
+    "0123456789ab",
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "invalid link fields"
+   }
+  }
+ ]
+}

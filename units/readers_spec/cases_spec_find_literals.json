@@ -1,0 +1,147 @@
+{
+ "函式": "spec_find_literals",
+ "題": [
+  {
+   "名字": "dedup and decimal literal",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "limit 12 and 3.5 and 12"
+   ],
+   "預期": [
+    "12",
+    "3.5"
+   ]
+  },
+  {
+   "名字": "digits glued to letters are not literals",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "sha256 v2"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "capped at 12 with string sort",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "1 2 3 4 5 6 7 8 9 10 11 12 13"
+   ],
+   "預期": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ]
+  },
+  {
+   "名字": "exactly 12 unique literals all kept",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "1 2 3 4 5 6 7 8 9 10 11 12"
+   ],
+   "預期": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ]
+  },
+  {
+   "名字": "empty string yields empty list",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": []
+  },
+  {
+   "名字": "string (not numeric) sort order",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "100 9 20"
+   ],
+   "預期": [
+    "100",
+    "20",
+    "9"
+   ]
+  },
+  {
+   "名字": "date split into separate numbers",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "on 2026-12-11"
+   ],
+   "預期": [
+    "11",
+    "12",
+    "2026"
+   ]
+  },
+  {
+   "名字": "dotted version splits after one decimal",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "v 1.2.3"
+   ],
+   "預期": [
+    "1.2",
+    "3"
+   ]
+  },
+  {
+   "名字": "scientific notation not matched",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "1e5"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "zero literal kept",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "retries = 0"
+   ],
+   "預期": [
+    "0"
+   ]
+  }
+ ]
+}

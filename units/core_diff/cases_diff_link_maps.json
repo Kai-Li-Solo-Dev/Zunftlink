@@ -1,0 +1,1169 @@
+{
+ "函式": "diff_link_maps",
+ "題": [
+  {
+   "名字": "all_empty_inputs",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [],
+    [],
+    []
+   ],
+   "預期": {
+    "clean": [],
+    "suspects": [],
+    "orphans": [],
+    "added": []
+   }
+  },
+  {
+   "名字": "baseline_none_rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    null,
+    [],
+    []
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "baseline_links must be a list"
+   }
+  },
+  {
+   "名字": "current_links_string_rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [],
+    "x",
+    []
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "current_links must be a list"
+   }
+  },
+  {
+   "名字": "current_code_ids_none_rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [],
+    [],
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "current_code_ids must be a list"
+   }
+  },
+  {
+   "名字": "all_invalid_first_reported",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    null,
+    null,
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "baseline_links must be a list"
+   }
+  },
+  {
+   "名字": "second_and_third_invalid_second_reported",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [],
+    {},
+    "y"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "current_links must be a list"
+   }
+  },
+  {
+   "名字": "baseline_bool_rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    true,
+    [],
+    []
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "baseline_links must be a list"
+   }
+  },
+  {
+   "名字": "current_links_dict_rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [],
+    {
+     "spec_id": "s#A"
+    },
+    []
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "current_links must be a list"
+   }
+  },
+  {
+   "名字": "current_code_ids_string_rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [],
+    [],
+    "c1"
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "current_code_ids must be a list"
+   }
+  },
+  {
+   "名字": "current_code_ids_bool_rejected",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [],
+    [],
+    false
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "current_code_ids must be a list"
+   }
+  },
+  {
+   "名字": "full_design_example",
+   "reqs": [
+    1,
+    2,
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     },
+     {
+      "spec_id": "s#B",
+      "status": "linked",
+      "code_ids": [
+       "c2"
+      ],
+      "spec_hash": "bbbbbbbbbbbb",
+      "code_hashes": {
+       "c2": "222222222222"
+      }
+     },
+     {
+      "spec_id": "s#U",
+      "status": "unlinked",
+      "code_ids": [],
+      "spec_hash": "cccccccccccc",
+      "code_hashes": {}
+     }
+    ],
+    [
+     {
+      "spec_id": "s#B",
+      "status": "linked",
+      "code_ids": [
+       "c2"
+      ],
+      "spec_hash": "dddddddddddd",
+      "code_hashes": {
+       "c2": "222222222222"
+      }
+     },
+     {
+      "spec_id": "s#N",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "eeeeeeeeeeee",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     "c1",
+     "c2"
+    ]
+   ],
+   "預期": {
+    "clean": [],
+    "suspects": [
+     {
+      "spec_id": "s#B",
+      "reason": "suspect_spec",
+      "changed_codes": [],
+      "link": {
+       "spec_id": "s#B",
+       "status": "linked",
+       "code_ids": [
+        "c2"
+       ],
+       "spec_hash": "dddddddddddd",
+       "code_hashes": {
+        "c2": "222222222222"
+       }
+      }
+     }
+    ],
+    "orphans": [
+     {
+      "spec_id": "s#A",
+      "reason": "orphan_spec",
+      "missing_codes": [],
+      "old_link": {
+       "spec_id": "s#A",
+       "status": "linked",
+       "code_ids": [
+        "c1"
+       ],
+       "spec_hash": "aaaaaaaaaaaa",
+       "code_hashes": {
+        "c1": "111111111111"
+       }
+      }
+     }
+    ],
+    "added": [
+     "s#N"
+    ]
+   }
+  },
+  {
+   "名字": "unchanged_link_is_clean",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     "c1"
+    ]
+   ],
+   "預期": {
+    "clean": [
+     "s#A"
+    ],
+    "suspects": [],
+    "orphans": [],
+    "added": []
+   }
+  },
+  {
+   "名字": "orphan_both_spec_and_code_gone",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [],
+    []
+   ],
+   "預期": {
+    "clean": [],
+    "suspects": [],
+    "orphans": [
+     {
+      "spec_id": "s#A",
+      "reason": "orphan_both",
+      "missing_codes": [
+       "c1"
+      ],
+      "old_link": {
+       "spec_id": "s#A",
+       "status": "linked",
+       "code_ids": [
+        "c1"
+       ],
+       "spec_hash": "aaaaaaaaaaaa",
+       "code_hashes": {
+        "c1": "111111111111"
+       }
+      }
+     }
+    ],
+    "added": []
+   }
+  },
+  {
+   "名字": "orphan_code_code_deleted",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     "c2"
+    ]
+   ],
+   "預期": {
+    "clean": [],
+    "suspects": [],
+    "orphans": [
+     {
+      "spec_id": "s#A",
+      "reason": "orphan_code",
+      "missing_codes": [
+       "c1"
+      ],
+      "old_link": {
+       "spec_id": "s#A",
+       "status": "linked",
+       "code_ids": [
+        "c1"
+       ],
+       "spec_hash": "aaaaaaaaaaaa",
+       "code_hashes": {
+        "c1": "111111111111"
+       }
+      }
+     }
+    ],
+    "added": []
+   }
+  },
+  {
+   "名字": "orphan_checked_before_suspect",
+   "reqs": [
+    1,
+    2,
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "ffffffffffff",
+      "code_hashes": {
+       "c1": "999999999999"
+      }
+     }
+    ],
+    []
+   ],
+   "預期": {
+    "clean": [],
+    "suspects": [],
+    "orphans": [
+     {
+      "spec_id": "s#A",
+      "reason": "orphan_code",
+      "missing_codes": [
+       "c1"
+      ],
+      "old_link": {
+       "spec_id": "s#A",
+       "status": "linked",
+       "code_ids": [
+        "c1"
+       ],
+       "spec_hash": "aaaaaaaaaaaa",
+       "code_hashes": {
+        "c1": "111111111111"
+       }
+      }
+     }
+    ],
+    "added": []
+   }
+  },
+  {
+   "名字": "suspect_code_only",
+   "reqs": [
+    2,
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "999999999999"
+      }
+     }
+    ],
+    [
+     "c1"
+    ]
+   ],
+   "預期": {
+    "clean": [],
+    "suspects": [
+     {
+      "spec_id": "s#A",
+      "reason": "suspect_code",
+      "changed_codes": [
+       "c1"
+      ],
+      "link": {
+       "spec_id": "s#A",
+       "status": "linked",
+       "code_ids": [
+        "c1"
+       ],
+       "spec_hash": "aaaaaaaaaaaa",
+       "code_hashes": {
+        "c1": "999999999999"
+       }
+      }
+     }
+    ],
+    "orphans": [],
+    "added": []
+   }
+  },
+  {
+   "名字": "suspect_both_changed",
+   "reqs": [
+    2,
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "ffffffffffff",
+      "code_hashes": {
+       "c1": "999999999999"
+      }
+     }
+    ],
+    [
+     "c1"
+    ]
+   ],
+   "預期": {
+    "clean": [],
+    "suspects": [
+     {
+      "spec_id": "s#A",
+      "reason": "suspect_both",
+      "changed_codes": [
+       "c1"
+      ],
+      "link": {
+       "spec_id": "s#A",
+       "status": "linked",
+       "code_ids": [
+        "c1"
+       ],
+       "spec_hash": "ffffffffffff",
+       "code_hashes": {
+        "c1": "999999999999"
+       }
+      }
+     }
+    ],
+    "orphans": [],
+    "added": []
+   }
+  },
+  {
+   "名字": "current_lookup_any_status_unlinked_still_matches",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     {
+      "spec_id": "s#A",
+      "status": "unlinked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     "c1"
+    ]
+   ],
+   "預期": {
+    "clean": [
+     "s#A"
+    ],
+    "suspects": [],
+    "orphans": [],
+    "added": []
+   }
+  },
+  {
+   "名字": "duplicate_current_spec_id_last_wins_clean",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "ffffffffffff",
+      "code_hashes": {
+       "c1": "999999999999"
+      }
+     },
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     "c1"
+    ]
+   ],
+   "預期": {
+    "clean": [
+     "s#A"
+    ],
+    "suspects": [],
+    "orphans": [],
+    "added": []
+   }
+  },
+  {
+   "名字": "duplicate_current_spec_id_last_wins_suspect",
+   "reqs": [
+    2,
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     },
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "ffffffffffff",
+      "code_hashes": {
+       "c1": "999999999999"
+      }
+     }
+    ],
+    [
+     "c1"
+    ]
+   ],
+   "預期": {
+    "clean": [],
+    "suspects": [
+     {
+      "spec_id": "s#A",
+      "reason": "suspect_both",
+      "changed_codes": [
+       "c1"
+      ],
+      "link": {
+       "spec_id": "s#A",
+       "status": "linked",
+       "code_ids": [
+        "c1"
+       ],
+       "spec_hash": "ffffffffffff",
+       "code_hashes": {
+        "c1": "999999999999"
+       }
+      }
+     }
+    ],
+    "orphans": [],
+    "added": []
+   }
+  },
+  {
+   "名字": "clean_sorted_by_spec_id",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#Z",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     },
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     {
+      "spec_id": "s#Z",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     },
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     "c1"
+    ]
+   ],
+   "預期": {
+    "clean": [
+     "s#A",
+     "s#Z"
+    ],
+    "suspects": [],
+    "orphans": [],
+    "added": []
+   }
+  },
+  {
+   "名字": "orphans_sorted_by_spec_id",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#Z",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     },
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [],
+    [
+     "c1"
+    ]
+   ],
+   "預期": {
+    "clean": [],
+    "suspects": [],
+    "orphans": [
+     {
+      "spec_id": "s#A",
+      "reason": "orphan_spec",
+      "missing_codes": [],
+      "old_link": {
+       "spec_id": "s#A",
+       "status": "linked",
+       "code_ids": [
+        "c1"
+       ],
+       "spec_hash": "aaaaaaaaaaaa",
+       "code_hashes": {
+        "c1": "111111111111"
+       }
+      }
+     },
+     {
+      "spec_id": "s#Z",
+      "reason": "orphan_spec",
+      "missing_codes": [],
+      "old_link": {
+       "spec_id": "s#Z",
+       "status": "linked",
+       "code_ids": [
+        "c1"
+       ],
+       "spec_hash": "aaaaaaaaaaaa",
+       "code_hashes": {
+        "c1": "111111111111"
+       }
+      }
+     }
+    ],
+    "added": []
+   }
+  },
+  {
+   "名字": "suspects_sorted_by_spec_id",
+   "reqs": [
+    2,
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#Z",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     },
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "aaaaaaaaaaaa",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     {
+      "spec_id": "s#Z",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "bbbbbbbbbbbb",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     },
+     {
+      "spec_id": "s#A",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "bbbbbbbbbbbb",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     "c1"
+    ]
+   ],
+   "預期": {
+    "clean": [],
+    "suspects": [
+     {
+      "spec_id": "s#A",
+      "reason": "suspect_spec",
+      "changed_codes": [],
+      "link": {
+       "spec_id": "s#A",
+       "status": "linked",
+       "code_ids": [
+        "c1"
+       ],
+       "spec_hash": "bbbbbbbbbbbb",
+       "code_hashes": {
+        "c1": "111111111111"
+       }
+      }
+     },
+     {
+      "spec_id": "s#Z",
+      "reason": "suspect_spec",
+      "changed_codes": [],
+      "link": {
+       "spec_id": "s#Z",
+       "status": "linked",
+       "code_ids": [
+        "c1"
+       ],
+       "spec_hash": "bbbbbbbbbbbb",
+       "code_hashes": {
+        "c1": "111111111111"
+       }
+      }
+     }
+    ],
+    "orphans": [],
+    "added": []
+   }
+  },
+  {
+   "名字": "baseline_non_linked_skipped",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#U",
+      "status": "unlinked",
+      "code_ids": [],
+      "spec_hash": "cccccccccccc",
+      "code_hashes": {}
+     }
+    ],
+    [],
+    []
+   ],
+   "預期": {
+    "clean": [],
+    "suspects": [],
+    "orphans": [],
+    "added": []
+   }
+  },
+  {
+   "名字": "baseline_missing_status_skipped",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#X"
+     }
+    ],
+    [],
+    []
+   ],
+   "預期": {
+    "clean": [],
+    "suspects": [],
+    "orphans": [],
+    "added": []
+   }
+  },
+  {
+   "名字": "added_when_previously_unlinked_now_linked",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [
+     {
+      "spec_id": "s#U",
+      "status": "unlinked",
+      "code_ids": [],
+      "spec_hash": "cccccccccccc",
+      "code_hashes": {}
+     }
+    ],
+    [
+     {
+      "spec_id": "s#U",
+      "status": "linked",
+      "code_ids": [
+       "c1"
+      ],
+      "spec_hash": "cccccccccccc",
+      "code_hashes": {
+       "c1": "111111111111"
+      }
+     }
+    ],
+    [
+     "c1"
+    ]
+   ],
+   "預期": {
+    "clean": [],
+    "suspects": [],
+    "orphans": [],
+    "added": [
+     "s#U"
+    ]
+   }
+  },
+  {
+   "名字": "added_deduplicated_sorted_and_ignores_unlinked",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    [],
+    [
+     {
+      "spec_id": "s#N",
+      "status": "linked",
+      "code_ids": [],
+      "spec_hash": "eeeeeeeeeeee",
+      "code_hashes": {}
+     },
+     {
+      "spec_id": "s#M",
+      "status": "linked",
+      "code_ids": [],
+      "spec_hash": "eeeeeeeeeeee",
+      "code_hashes": {}
+     },
+     {
+      "spec_id": "s#N",
+      "status": "linked",
+      "code_ids": [],
+      "spec_hash": "eeeeeeeeeeee",
+      "code_hashes": {}
+     },
+     {
+      "spec_id": "s#Q",
+      "status": "unlinked",
+      "code_ids": [],
+      "spec_hash": "eeeeeeeeeeee",
+      "code_hashes": {}
+     }
+    ],
+    []
+   ],
+   "預期": {
+    "clean": [],
+    "suspects": [],
+    "orphans": [],
+    "added": [
+     "s#M",
+     "s#N"
+    ]
+   }
+  }
+ ]
+}

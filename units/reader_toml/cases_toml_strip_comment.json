@@ -1,0 +1,155 @@
+{
+ "函式": "toml_strip_comment",
+ "題": [
+  {
+   "名字": "inline comment after value is stripped",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a = 1 # c"
+   ],
+   "預期": "a = 1"
+  },
+  {
+   "名字": "hash inside double quotes is kept, trailing comment stripped",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "url = \"x#y\" # c"
+   ],
+   "預期": "url = \"x#y\""
+  },
+  {
+   "名字": "escaped double quote inside string keeps following hash",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "s = \"a\\\"#b\" # c"
+   ],
+   "預期": "s = \"a\\\"#b\""
+  },
+  {
+   "名字": "hash inside single quotes is kept",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "t = 'p#q'"
+   ],
+   "預期": "t = 'p#q'"
+  },
+  {
+   "名字": "single-quoted value followed by comment",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "t = 'p' # c"
+   ],
+   "預期": "t = 'p'"
+  },
+  {
+   "名字": "comment-only line returns empty",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "# only comment"
+   ],
+   "預期": ""
+  },
+  {
+   "名字": "whitespace-only line returns empty",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "   "
+   ],
+   "預期": ""
+  },
+  {
+   "名字": "empty line returns empty",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": ""
+  },
+  {
+   "名字": "indented comment-only line returns empty",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "    # indented comment"
+   ],
+   "預期": ""
+  },
+  {
+   "名字": "line without comment is only trimmed",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "  a = 1  "
+   ],
+   "預期": "a = 1"
+  },
+  {
+   "名字": "comment with no preceding space",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a=1#x"
+   ],
+   "預期": "a=1"
+  },
+  {
+   "名字": "unclosed double quote: later hash still treated as comment",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "x = \"abc # c"
+   ],
+   "預期": "x = \"abc"
+  },
+  {
+   "名字": "unclosed single quote: later hash still treated as comment",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "t = 'p # c"
+   ],
+   "預期": "t = 'p"
+  },
+  {
+   "名字": "section header with trailing comment",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "[tool.x] # section"
+   ],
+   "預期": "[tool.x]"
+  },
+  {
+   "名字": "multiple quoted strings with hashes then comment",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a = [\"#1\", '#2'] # tail"
+   ],
+   "預期": "a = [\"#1\", '#2']"
+  }
+ ]
+}

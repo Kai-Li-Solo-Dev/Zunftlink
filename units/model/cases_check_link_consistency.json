@@ -1,0 +1,375 @@
+{
+ "函式": "check_link_consistency",
+ "題": [
+  {
+   "名字": "linked with code_ids, match_by and matching hashes passes",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "linked",
+    "qualified",
+    [
+     "code:f"
+    ],
+    [],
+    {
+     "code:f": "0123456789ab"
+    }
+   ],
+   "預期": null
+  },
+  {
+   "名字": "linked with file_refs only and empty hashes passes",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "linked",
+    "file_ref",
+    [],
+    [
+     "src/a.py"
+    ],
+    {}
+   ],
+   "預期": null
+  },
+  {
+   "名字": "unlinked with no targets and no hashes passes",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "unlinked",
+    null,
+    [],
+    [],
+    {}
+   ],
+   "預期": null
+  },
+  {
+   "名字": "linked with code_ids and file_refs, multiple matching hashes passes",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "linked",
+    "@link",
+    [
+     "code:a",
+     "code:b"
+    ],
+    [
+     "src/x.py"
+    ],
+    {
+     "code:b": "bbbbbbbbbbbb",
+     "code:a": "aaaaaaaaaaaa"
+    }
+   ],
+   "預期": null
+  },
+  {
+   "名字": "linked with duplicate code_ids compares as set and passes",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "linked",
+    "unique",
+    [
+     "code:f",
+     "code:f"
+    ],
+    [],
+    {
+     "code:f": "0123456789ab"
+    }
+   ],
+   "預期": null
+  },
+  {
+   "名字": "non-linked status may keep file_refs when code_ids empty",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "non_binding:reference",
+    null,
+    [],
+    [
+     "docs/a.md"
+    ],
+    {}
+   ],
+   "預期": null
+  },
+  {
+   "名字": "non-linked status ignores non-None match_by",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "non_binding:snapshot",
+    "unique",
+    [],
+    [],
+    {}
+   ],
+   "預期": null
+  },
+  {
+   "名字": "missing_ref with empty code_ids passes",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "missing_ref",
+    null,
+    [],
+    [
+     "z.py"
+    ],
+    {}
+   ],
+   "預期": null
+  },
+  {
+   "名字": "linked with no targets rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "linked",
+    "qualified",
+    [],
+    [],
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "linked requires targets and match_by"
+   }
+  },
+  {
+   "名字": "linked with None match_by rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "linked",
+    null,
+    [
+     "code:f"
+    ],
+    [],
+    {
+     "code:f": "0123456789ab"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "linked requires targets and match_by"
+   }
+  },
+  {
+   "名字": "linked with file_refs but None match_by rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "linked",
+    null,
+    [],
+    [
+     "src/a.py"
+    ],
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "linked requires targets and match_by"
+   }
+  },
+  {
+   "名字": "linked with no targets and None match_by rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "linked",
+    null,
+    [],
+    [],
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "linked requires targets and match_by"
+   }
+  },
+  {
+   "名字": "missing_ref with code_ids rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "missing_ref",
+    null,
+    [
+     "code:f"
+    ],
+    [],
+    {
+     "code:f": "0123456789ab"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "non-linked must have no code_ids"
+   }
+  },
+  {
+   "名字": "unlinked with code_ids rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "unlinked",
+    null,
+    [
+     "code:g"
+    ],
+    [],
+    {
+     "code:g": "0123456789ab"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "non-linked must have no code_ids"
+   }
+  },
+  {
+   "名字": "linked with code_hashes missing key rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "linked",
+    "unique",
+    [
+     "code:f"
+    ],
+    [],
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "code_hashes keys must equal code_ids"
+   }
+  },
+  {
+   "名字": "linked with code_hashes subset of code_ids rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "linked",
+    "qualified",
+    [
+     "code:a",
+     "code:b"
+    ],
+    [],
+    {
+     "code:a": "aaaaaaaaaaaa"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "code_hashes keys must equal code_ids"
+   }
+  },
+  {
+   "名字": "linked via file_refs with extra code_hashes key rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "linked",
+    "file_ref",
+    [],
+    [
+     "src/a.py"
+    ],
+    {
+     "code:x": "0123456789ab"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "code_hashes keys must equal code_ids"
+   }
+  },
+  {
+   "名字": "unlinked with stray code_hashes key rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "unlinked",
+    null,
+    [],
+    [],
+    {
+     "code:x": "0123456789ab"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "code_hashes keys must equal code_ids"
+   }
+  },
+  {
+   "名字": "rule order: linked rule wins over key-equality rule",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "linked",
+    null,
+    [],
+    [],
+    {
+     "code:x": "0123456789ab"
+    }
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "linked requires targets and match_by"
+   }
+  },
+  {
+   "名字": "rule order: non-linked rule wins over key-equality rule",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "non_binding:ignored",
+    null,
+    [
+     "code:f"
+    ],
+    [],
+    {}
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "non-linked must have no code_ids"
+   }
+  }
+ ]
+}

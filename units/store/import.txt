@@ -1,0 +1,20 @@
+import json
+import os
+import tomllib
+from pathlib import Path
+
+from model import is_nonempty_str, make_packet
+
+# Shared constants (data only, no functions). Tuples so callers must copy into fresh lists.
+CONFIG_FILENAME = "zunftlink.toml"
+STORE_FILENAME = ".zunftlink.json"
+
+DEFAULT_SPEC_GLOBS = ("*.md", "docs/**/*.md", "*.toml.example", "docs/**/*.toml.example")
+DEFAULT_EXCLUDE_DIRS = (
+    ".git", "node_modules", "target", "dist", "build", "__pycache__", ".venv", "venv",
+    "tests", "test", "archive", "research", "examples", "benches",
+)
+DEFAULT_EXCLUDE_FILES = (
+    "LICENSE", "LICENSE.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md",
+)
+DEFAULT_MAX_DEPTH = 6

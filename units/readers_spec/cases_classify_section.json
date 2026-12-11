@@ -1,0 +1,297 @@
+{
+ "函式": "classify_section",
+ "題": [
+  {
+   "名字": "h1_with_space_domain_word_ignored",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "# Product References"
+    ]
+   ],
+   "預期": "active"
+  },
+  {
+   "名字": "h1_with_tab_domain_word_ignored",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "#\tProduct References"
+    ]
+   ],
+   "預期": "active"
+  },
+  {
+   "名字": "h1_tab_changelog_ignored_sub_config_active",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    [
+     "#\tProduct Changelog",
+     "## Config"
+    ]
+   ],
+   "預期": "active"
+  },
+  {
+   "名字": "h1_only_with_date_and_changelog_ignored",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "# Changelog 2024-01-01"
+    ]
+   ],
+   "預期": "active"
+  },
+  {
+   "名字": "h2_reference_singular",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    [
+     "# Doc",
+     "## 1. Reference Structure"
+    ]
+   ],
+   "預期": "reference"
+  },
+  {
+   "名字": "h2_tab_references_plural",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "#\tDoc",
+     "##\tReferences"
+    ]
+   ],
+   "預期": "reference"
+  },
+  {
+   "名字": "h2_cross_references_word_boundary",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "# Doc",
+     "## Cross-References"
+    ]
+   ],
+   "預期": "reference"
+  },
+  {
+   "名字": "h2_chinese_reference_object",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "# Doc",
+     "## 參考對象"
+    ]
+   ],
+   "預期": "reference"
+  },
+  {
+   "名字": "h3_chinese_reference_structure",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "# Doc",
+     "### 參考的結構"
+    ]
+   ],
+   "預期": "reference"
+  },
+  {
+   "名字": "reference_is_case_sensitive_lowercase_not_matched",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "# Doc",
+     "## references"
+    ]
+   ],
+   "預期": "active"
+  },
+  {
+   "名字": "preferences_not_reference_word_boundary",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "# Doc",
+     "## Preferences"
+    ]
+   ],
+   "預期": "active"
+  },
+  {
+   "名字": "reference_takes_priority_over_snapshot",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "## 現在的結構",
+     "### References"
+    ]
+   ],
+   "預期": "reference"
+  },
+  {
+   "名字": "h2_changelog_lowercase_ignorecase",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    [
+     "# Doc",
+     "## changelog"
+    ]
+   ],
+   "預期": "snapshot"
+  },
+  {
+   "名字": "h3_date_snapshot",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "# Doc",
+     "### 2024-05-01 notes"
+    ]
+   ],
+   "預期": "snapshot"
+  },
+  {
+   "名字": "date_not_20xx_is_active",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "# Doc",
+     "## 1999-01-01"
+    ]
+   ],
+   "預期": "active"
+  },
+  {
+   "名字": "h4_migration_history_snapshot",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "# Doc",
+     "#### Migration History"
+    ]
+   ],
+   "預期": "snapshot"
+  },
+  {
+   "名字": "migration_history_multiple_spaces",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "# Doc",
+     "## migration   history"
+    ]
+   ],
+   "預期": "snapshot"
+  },
+  {
+   "名字": "chinese_current_structure_snapshot",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "## 現在的結構"
+    ]
+   ],
+   "預期": "snapshot"
+  },
+  {
+   "名字": "chinese_old_snapshot",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "# Doc",
+     "## 舊版快照"
+    ]
+   ],
+   "預期": "snapshot"
+  },
+  {
+   "名字": "hash_without_whitespace_is_not_h1",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    [
+     "#Product References"
+    ]
+   ],
+   "預期": "reference"
+  },
+  {
+   "名字": "plain_config_active",
+   "reqs": [
+    1,
+    3
+   ],
+   "參數": [
+    [
+     "# Doc",
+     "## Config"
+    ]
+   ],
+   "預期": "active"
+  },
+  {
+   "名字": "empty_list_active",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    []
+   ],
+   "預期": "active"
+  },
+  {
+   "名字": "none_treated_as_empty_active",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    null
+   ],
+   "預期": "active"
+  }
+ ]
+}

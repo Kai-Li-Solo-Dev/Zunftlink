@@ -1,0 +1,78 @@
+{
+ "函式": "collect_repo_files",
+ "題": [
+  {
+   "名字": "nonexistent_root_yields_empty_buckets",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "/nonexistent_zunftlink_root_a1b2c3",
+    {
+     "exclude_dirs": [
+      ".git"
+     ],
+     "exclude_files": [],
+     "max_depth": 6,
+     "spec_globs": [
+      "*.md"
+     ]
+    }
+   ],
+   "預期": {
+    "spec_files": [],
+    "code_files": [],
+    "all_files": []
+   }
+  },
+  {
+   "名字": "nonexistent_root_with_empty_config_lists",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "/nonexistent_zunftlink_root_d4e5f6",
+    {
+     "exclude_dirs": [],
+     "exclude_files": [],
+     "max_depth": 0,
+     "spec_globs": []
+    }
+   ],
+   "預期": {
+    "spec_files": [],
+    "code_files": [],
+    "all_files": []
+   }
+  },
+  {
+   "名字": "nonexistent_root_with_recursive_globs_and_excludes",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "/nonexistent_zunftlink_root_g7h8i9",
+    {
+     "exclude_dirs": [
+      ".git",
+      "node_modules",
+      "target"
+     ],
+     "exclude_files": [
+      "NOTES.txt"
+     ],
+     "max_depth": 3,
+     "spec_globs": [
+      "docs/**/*.md",
+      "*.toml.example"
+     ]
+    }
+   ],
+   "預期": {
+    "spec_files": [],
+    "code_files": [],
+    "all_files": []
+   }
+  }
+ ]
+}

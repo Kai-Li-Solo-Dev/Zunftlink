@@ -1,0 +1,317 @@
+{
+ "函式": "collect_code_matches",
+ "題": [
+  {
+   "名字": "colocated is highest matching strategy (dry run)",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "parse_config"
+     ],
+     "paths": [
+      "src/cfg.py"
+     ]
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "c1c1c1c1c1c1"
+     }
+    ]
+   ],
+   "預期": [
+    [
+     "src/cfg.py::parse_config"
+    ],
+    "colocated"
+   ]
+  },
+  {
+   "名字": "@link outranks unique",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "explicit_links": [
+      "parse_config"
+     ],
+     "symbols": [
+      "parse_config"
+     ]
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "c1"
+     }
+    ]
+   ],
+   "預期": [
+    [
+     "src/cfg.py::parse_config"
+    ],
+    "@link"
+   ]
+  },
+  {
+   "名字": "qualified only",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "qualified": [
+      "cfg.parse_config"
+     ]
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "c1"
+     }
+    ]
+   ],
+   "預期": [
+    [
+     "src/cfg.py::parse_config"
+    ],
+    "qualified"
+   ]
+  },
+  {
+   "名字": "unique only (no stems for colocated)",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "parse_config"
+     ]
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "c1"
+     }
+    ]
+   ],
+   "預期": [
+    [
+     "src/cfg.py::parse_config"
+    ],
+    "unique"
+   ]
+  },
+  {
+   "名字": "unmatched explicit link falls through to qualified",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "explicit_links": [
+      "nope"
+     ],
+     "qualified": [
+      "cfg.parse_config"
+     ]
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "c1"
+     }
+    ]
+   ],
+   "預期": [
+    [
+     "src/cfg.py::parse_config"
+    ],
+    "qualified"
+   ]
+  },
+  {
+   "名字": "union across strategies, match_by is highest priority",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "explicit_links": [
+      "helper"
+     ],
+     "symbols": [
+      "parse_config"
+     ]
+    },
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "c1"
+     },
+     {
+      "id": "src/util.py::helper",
+      "uri": "src/util.py",
+      "logical": {
+       "fqn": "helper"
+      },
+      "anchors": {
+       "defs": [
+        "helper"
+       ]
+      },
+      "content_hash": "u1"
+     }
+    ]
+   ],
+   "預期": [
+    [
+     "src/cfg.py::parse_config",
+     "src/util.py::helper"
+    ],
+    "@link"
+   ]
+  },
+  {
+   "名字": "stopword symbol only yields no match",
+   "reqs": [
+    1,
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "run"
+     ]
+    },
+    [
+     {
+      "id": "src/app.py::run",
+      "uri": "src/app.py",
+      "logical": {
+       "fqn": "run"
+      },
+      "anchors": {
+       "defs": [
+        "run"
+       ]
+      },
+      "content_hash": "r1"
+     }
+    ]
+   ],
+   "預期": [
+    [],
+    null
+   ]
+  },
+  {
+   "名字": "empty anchors",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {},
+    [
+     {
+      "id": "src/cfg.py::parse_config",
+      "uri": "src/cfg.py",
+      "logical": {
+       "fqn": "parse_config"
+      },
+      "anchors": {
+       "defs": [
+        "parse_config"
+       ]
+      },
+      "content_hash": "c1"
+     }
+    ]
+   ],
+   "預期": [
+    [],
+    null
+   ]
+  },
+  {
+   "名字": "empty code parts",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    {
+     "symbols": [
+      "parse_config"
+     ],
+     "explicit_links": [
+      "parse_config"
+     ]
+    },
+    []
+   ],
+   "預期": [
+    [],
+    null
+   ]
+  }
+ ]
+}

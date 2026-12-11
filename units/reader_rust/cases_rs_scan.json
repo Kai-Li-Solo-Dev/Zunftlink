@@ -1,0 +1,127 @@
+{
+ "函式": "rs_scan",
+ "題": [
+  {
+   "名字": "empty text: while loop runs zero iterations, returns empty list",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    ""
+   ],
+   "預期": []
+  },
+  {
+   "名字": "whitespace-only lines produce no records",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "\n\n   \n"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "lone closing brace: no impl, no decl, advance by one",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "non-declaration lines (let/use/comment with number) are ignored",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "let x = 5;\nuse std::fmt;\n// comment 42"
+   ],
+   "預期": []
+  },
+  {
+   "name_note": "",
+   "名字": "fn test_* skipped then cfg(test) block skipped (multi-step advance)",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "fn test_x() {}\n#[cfg(test)]\nmod t {\n}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "cfg(test) block containing struct and fn declarations is skipped entirely",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "#[cfg(test)]\nmod tests {\n    struct Hidden;\n    fn helper() { 1 }\n}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "indented cfg(test) block (strip before startswith) hides const inside",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "    #[cfg(test)]\n    mod t {\n        const K: u8 = 3;\n    }"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "unbalanced cfg(test) block runs to end of text",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "#[cfg(test)]\nmod t {\n    fn x() {}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "impl header tracked but its only member is fn test_* so no records",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "impl Foo {\n    fn test_a() {}\n}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "multi-line fn test_* body skipped so nested struct/fn are not re-scanned",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "pub fn test_big() {\n    struct Inner;\n    fn inner() {}\n}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "pub(crate) async fn test_* modifiers still recognized and skipped",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a.rs",
+    "    pub(crate) async fn test_load() {\n    let n = 7;\n}"
+   ],
+   "預期": []
+  }
+ ]
+}

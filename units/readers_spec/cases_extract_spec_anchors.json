@@ -1,0 +1,384 @@
+{
+ "函式": "extract_spec_anchors",
+ "題": [
+  {
+   "名字": "full mixed example",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "Use `--dry-run` with `make_part` and `model.norm_hash(x)` in `src/model.py`; limit 12 <!-- @link: model.make_part, b -->"
+   ],
+   "預期": {
+    "symbols": [
+     "DryRun",
+     "dry_run",
+     "make_part",
+     "model",
+     "norm_hash"
+    ],
+    "qualified": [
+     "model.norm_hash"
+    ],
+    "explicit_links": [
+     "b",
+     "model.make_part"
+    ],
+    "paths": [
+     "src/model.py"
+    ],
+    "literals": [
+     "12"
+    ],
+    "ignored": false
+   }
+  },
+  {
+   "名字": "ignore marker sets ignored true",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "plain <!-- @ignore -->"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "explicit_links": [],
+    "paths": [],
+    "literals": [],
+    "ignored": true
+   }
+  },
+  {
+   "名字": "empty text all empty",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "explicit_links": [],
+    "paths": [],
+    "literals": [],
+    "ignored": false
+   }
+  },
+  {
+   "名字": "None rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    null
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "text must be a str"
+   }
+  },
+  {
+   "名字": "int rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    123
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "text must be a str"
+   }
+  },
+  {
+   "名字": "bool rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    true
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "text must be a str"
+   }
+  },
+  {
+   "名字": "list rejected",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    [
+     "a"
+    ]
+   ],
+   "預期": {
+    "丟出": "ValueError",
+    "訊息": "text must be a str"
+   }
+  },
+  {
+   "名字": "flag span produces snake and camel",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "`--dry-run`"
+   ],
+   "預期": {
+    "symbols": [
+     "DryRun",
+     "dry_run"
+    ],
+    "qualified": [],
+    "explicit_links": [],
+    "paths": [],
+    "literals": [],
+    "ignored": false
+   }
+  },
+  {
+   "名字": "length-1 span skipped, length-2 span kept",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "`x` b `ab`"
+   ],
+   "預期": {
+    "symbols": [
+     "ab"
+    ],
+    "qualified": [],
+    "explicit_links": [],
+    "paths": [],
+    "literals": [],
+    "ignored": false
+   }
+  },
+  {
+   "名字": "80-char span kept (max boundary)",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "`abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij`"
+   ],
+   "預期": {
+    "symbols": [
+     "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij"
+    ],
+    "qualified": [],
+    "explicit_links": [],
+    "paths": [],
+    "literals": [],
+    "ignored": false
+   }
+  },
+  {
+   "名字": "81-char span skipped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "`abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijk`"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "explicit_links": [],
+    "paths": [],
+    "literals": [],
+    "ignored": false
+   }
+  },
+  {
+   "名字": "backtick span does not cross newline",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "`foo\nbar`"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "explicit_links": [],
+    "paths": [],
+    "literals": [],
+    "ignored": false
+   }
+  },
+  {
+   "名字": "paths scanned from full text outside backticks",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "see docs/spec.md and data.json"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "explicit_links": [],
+    "paths": [
+     "data.json",
+     "docs/spec.md"
+    ],
+    "literals": [],
+    "ignored": false
+   }
+  },
+  {
+   "名字": "complex span with embedded path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "`cfg.load(\"a.toml\")`"
+   ],
+   "預期": {
+    "symbols": [
+     "cfg",
+     "load"
+    ],
+    "qualified": [
+     "cfg.load"
+    ],
+    "explicit_links": [],
+    "paths": [
+     "a.toml"
+    ],
+    "literals": [],
+    "ignored": false
+   }
+  },
+  {
+   "名字": "duplicate spans deduplicated",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "`foo` and `foo`"
+   ],
+   "預期": {
+    "symbols": [
+     "foo"
+    ],
+    "qualified": [],
+    "explicit_links": [],
+    "paths": [],
+    "literals": [],
+    "ignored": false
+   }
+  },
+  {
+   "名字": "literals deduplicated and string-sorted",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "port 8080 and 8080 and 3.5"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "explicit_links": [],
+    "paths": [],
+    "literals": [
+     "3.5",
+     "8080"
+    ],
+    "ignored": false
+   }
+  },
+  {
+   "名字": "literals capped at 12",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "1 2 3 4 5 6 7 8 9 10 11 12 13"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "explicit_links": [],
+    "paths": [],
+    "literals": [
+     "1",
+     "10",
+     "11",
+     "12",
+     "13",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "ignored": false
+   }
+  },
+  {
+   "名字": "digits embedded in words are not literals",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "sha256 v2"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "explicit_links": [],
+    "paths": [],
+    "literals": [],
+    "ignored": false
+   }
+  },
+  {
+   "名字": "multiple link comments merged and deduplicated",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "<!--@link:x--> <!-- @link: y, x -->"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "explicit_links": [
+     "x",
+     "y"
+    ],
+    "paths": [],
+    "literals": [],
+    "ignored": false
+   }
+  },
+  {
+   "名字": "empty link entries dropped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "<!-- @link: , -->"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "explicit_links": [],
+    "paths": [],
+    "literals": [],
+    "ignored": false
+   }
+  }
+ ]
+}

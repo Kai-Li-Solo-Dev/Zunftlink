@@ -1,0 +1,45 @@
+{
+ "函式": "scan_repo",
+ "題": [
+  {
+   "名字": "nonexistent_absolute_root_yields_empty_scan",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "/nonexistent_zunftlink_cases/empty_repo"
+   ],
+   "預期": {
+    "spec_parts": [],
+    "code_parts": [],
+    "links": [],
+    "duplicates": {},
+    "files": {
+     "spec_files": [],
+     "code_files": [],
+     "all_files": []
+    }
+   }
+  },
+  {
+   "名字": "nonexistent_relative_root_yields_empty_scan",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "__zunftlink_missing_repo__/nested"
+   ],
+   "預期": {
+    "spec_parts": [],
+    "code_parts": [],
+    "links": [],
+    "duplicates": {},
+    "files": {
+     "spec_files": [],
+     "code_files": [],
+     "all_files": []
+    }
+   }
+  }
+ ]
+}

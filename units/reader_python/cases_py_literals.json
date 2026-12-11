@@ -1,0 +1,210 @@
+{
+ "函式": "py_literals",
+ "題": [
+  {
+   "名字": "dedup_and_lexicographic_sort",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "x = 10\ny = 2\nz = 10"
+   ],
+   "預期": [
+    "10",
+    "2"
+   ]
+  },
+  {
+   "名字": "decimal_literal_kept_whole",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "rate = 2.5"
+   ],
+   "預期": [
+    "2.5"
+   ]
+  },
+  {
+   "名字": "digit_inside_identifier_not_word_bounded",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "v1 = abc"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "empty_snippet_returns_empty",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": []
+  },
+  {
+   "名字": "no_numbers_returns_empty",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "def f():\n    return x"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "truncated_to_max_12_after_string_sort",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "0 1 2 3 4 5 6 7 8 9 10 11 12 13"
+   ],
+   "預期": [
+    "0",
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "名字": "exactly_12_distinct_boundary_not_truncated",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "0 1 2 3 4 5 6 7 8 9 10 11"
+   ],
+   "預期": [
+    "0",
+    "1",
+    "10",
+    "11",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ]
+  },
+  {
+   "名字": "thirteen_distinct_drops_last_sorted",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "1 2 3 4 5 6 7 8 9 10 11 12 13"
+   ],
+   "預期": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ]
+  },
+  {
+   "名字": "repeated_same_number_deduplicated",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a = 5\nb = 5\nc = 5"
+   ],
+   "預期": [
+    "5"
+   ]
+  },
+  {
+   "名字": "negative_sign_not_captured",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "x = -3"
+   ],
+   "預期": [
+    "3"
+   ]
+  },
+  {
+   "名字": "underscore_prefixed_digit_not_word_bounded",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "a_1 = b"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "scientific_notation_not_matched",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "x = 1e5"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "leading_zeros_preserved_as_string",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "x = 007"
+   ],
+   "預期": [
+    "007"
+   ]
+  },
+  {
+   "名字": "dotted_version_splits_into_decimal_and_int",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "v = 3.14.15"
+   ],
+   "預期": [
+    "15",
+    "3.14"
+   ]
+  },
+  {
+   "名字": "multiline_function_snippet",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "def f():\n    return 2"
+   ],
+   "預期": [
+    "2"
+   ]
+  }
+ ]
+}

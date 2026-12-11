@@ -1,0 +1,306 @@
+{
+ "函式": "spec_complex_tokens",
+ "題": [
+  {
+   "名字": "qualified_call",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "model.norm_hash(x)"
+   ],
+   "預期": {
+    "symbols": [
+     "model",
+     "norm_hash"
+    ],
+    "qualified": [
+     "model.norm_hash"
+    ],
+    "paths": []
+   }
+  },
+  {
+   "名字": "embedded_path_delegates_find_paths",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "cfg.load(\"a.toml\")"
+   ],
+   "預期": {
+    "symbols": [
+     "cfg",
+     "load"
+    ],
+    "qualified": [
+     "cfg.load"
+    ],
+    "paths": [
+     "a.toml"
+    ]
+   }
+  },
+  {
+   "名字": "short_call_name_kept_short_token_dropped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "f(x) + abc"
+   ],
+   "預期": {
+    "symbols": [
+     "abc",
+     "f"
+    ],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "multi_dot_qualified",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "self.cfg.get_value(key)"
+   ],
+   "預期": {
+    "symbols": [
+     "cfg",
+     "get_value",
+     "key",
+     "self"
+    ],
+    "qualified": [
+     "self.cfg.get_value"
+    ],
+    "paths": []
+   }
+  },
+  {
+   "名字": "type_words_excluded",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "Vec<String>"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "type_words_option_u64_excluded",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "Option<u64>"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "type_word_call_excluded",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "str(x)"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "short_tokens_only_empty",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "x = 5"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "two_char_tokens_dropped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "ab cd"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "empty_span",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "call_with_space_before_paren",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "foo (x)"
+   ],
+   "預期": {
+    "symbols": [
+     "foo"
+    ],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "duplicates_deduplicated",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "a.b(1) + a.b(2)"
+   ],
+   "預期": {
+    "symbols": [
+     "b"
+    ],
+    "qualified": [
+     "a.b"
+    ],
+    "paths": []
+   }
+  },
+  {
+   "名字": "json_path_not_truncated_and_removed_before_tokens",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "read(data.json)"
+   ],
+   "預期": {
+    "symbols": [
+     "read"
+    ],
+    "qualified": [],
+    "paths": [
+     "data.json"
+    ]
+   }
+  },
+  {
+   "名字": "dir_path_removed_from_tokens",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "load src/model.py now"
+   ],
+   "預期": {
+    "symbols": [
+     "load",
+     "now"
+    ],
+    "qualified": [],
+    "paths": [
+     "src/model.py"
+    ]
+   }
+  },
+  {
+   "名字": "single_letter_c_ext_path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "a.c"
+   ],
+   "預期": {
+    "symbols": [],
+    "qualified": [],
+    "paths": [
+     "a.c"
+    ]
+   }
+  },
+  {
+   "名字": "dot_com_not_path_is_qualified",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "x.com"
+   ],
+   "預期": {
+    "symbols": [
+     "com"
+    ],
+    "qualified": [
+     "x.com"
+    ],
+    "paths": []
+   }
+  },
+  {
+   "名字": "qualified_ending_in_ext_word_excluded",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "cfg.example"
+   ],
+   "預期": {
+    "symbols": [
+     "cfg",
+     "example"
+    ],
+    "qualified": [],
+    "paths": []
+   }
+  },
+  {
+   "名字": "uppercase_ext_excluded_via_lower",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "data.JSON"
+   ],
+   "預期": {
+    "symbols": [
+     "JSON",
+     "data"
+    ],
+    "qualified": [],
+    "paths": []
+   }
+  }
+ ]
+}

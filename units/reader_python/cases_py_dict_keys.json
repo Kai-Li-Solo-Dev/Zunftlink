@@ -1,0 +1,197 @@
+{
+ "函式": "py_dict_keys",
+ "題": [
+  {
+   "名字": "mixed_keys_filtered_and_sorted",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "{\"beta\": 1, \"alpha\": 2, \"b-c\": 3, 4: 5, **other}"
+   ],
+   "預期": [
+    "alpha",
+    "beta"
+   ]
+  },
+  {
+   "名字": "duplicate_keys_unique",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "{\"a\": 1, \"a\": 2}"
+   ],
+   "預期": [
+    "a"
+   ]
+  },
+  {
+   "名字": "uppercase_sorts_before_lowercase",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "{\"b\": 1, \"Z\": 2, \"a\": 3}"
+   ],
+   "預期": [
+    "Z",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "名字": "underscore_and_keyword_keys_are_identifiers",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "{\"class\": 1, \"_a\": 2}"
+   ],
+   "預期": [
+    "_a",
+    "class"
+   ]
+  },
+  {
+   "名字": "name_key_rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "{k: 1}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "numeric_key_rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "{1: \"x\"}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "bytes_key_rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "{b\"x\": 1}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "empty_string_key_not_identifier",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "{\"\": 1}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "digit_leading_key_not_identifier",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "{\"1a\": 1}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "only_spread_rejected",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "{**a}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "list_value_not_dict",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "[1, 2]"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "set_literal_not_dict",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "{\"a\", \"b\"}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "dict_call_not_dict_literal",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "dict(a=1)"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "empty_dict",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "{}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "empty_string_syntax_error",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    ""
+   ],
+   "預期": []
+  },
+  {
+   "名字": "unclosed_brace_syntax_error",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "{"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "statement_in_eval_mode_syntax_error",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "X = {}"
+   ],
+   "預期": []
+  },
+  {
+   "名字": "none_input",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    null
+   ],
+   "預期": []
+  }
+ ]
+}

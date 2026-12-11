@@ -1,0 +1,62 @@
+import re
+from pathlib import PurePosixPath
+
+# ---------------------------------------------------------------------------
+# core_guide shared constants (no functions are defined here).
+#
+# Return-type contract: tokenize / prefix_stems / code_part_tokens return
+# SORTED list[str], not set. Callers that do set math (score_part,
+# rank_candidates) must wrap these return values, and any token params that
+# arrive as list, in set(...) before using & / | / -.
+# ---------------------------------------------------------------------------
+
+# Requirement 1: strip URLs before matching.
+URL_RE = re.compile(r"https?://\S+")
+
+# Requirement 1: Chinese normative keywords.
+CN_NORMATIVE_RE = re.compile(r"必須|禁止|不可|不得|一律|超過|上限|下限|預設|0\s*處|零\s*處")
+
+# Requirement 1: strong English rule patterns (case-insensitive).
+# Same sentence = no "." or newline between keyword and digit/backtick token,
+# within 40 chars.
+EN_NORMATIVE_RES = (
+    re.compile(r"\bmust not\b[^.\n]*`[^`\n]+`", re.IGNORECASE),
+    re.compile(r"\bforbidden\b", re.IGNORECASE),
+    re.compile(
+        r"\b(?:defaults?|limit|max|maximum|min|minimum|timeout|at most|at least|up to)\b"
+        r"[^.\n]{0,40}?(?:\d|`[^`\n]+`)",
+        re.IGNORECASE,
+    ),
+    re.compile(r"\brequires (?:Python|Rust) \d", re.IGNORECASE),
+)
+
+# Requirement 1: number followed by a concrete unit.
+# ASCII units need a trailing word boundary, so "5 sessions" does not match "s".
+NUMERIC_LIMIT_RE = re.compile(
+    r"\d+(?:\.\d+)?\s*(?:分鐘|小時|行|次|秒|分|天|處|個|站|類|關|%|"
+    r"(?:ms|seconds?|sec|minutes?|min|hours?|days?|MiB|MB|KB|GB|bytes|"
+    r"redirects?|retries|connections?|s|L)\b)"
+)
+
+# Requirement 2: tokenization.
+ASCII_WORD_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+CAMEL_PART_RE = re.compile(r"[A-Z]+(?![a-z])|[A-Z][a-z]*|[a-z]+|\d+")
+CJK_RUN_RE = re.compile(r"[\u4e00-\u9fff]+")
+# Overlapping CJK 2-char bigrams via lookahead capture: findall("重試次數") -> ["重試", "試次", "次數"].
+CJK_BIGRAM_RE = re.compile(r"(?=([\u4e00-\u9fff]{2}))")
+
+GUIDE_STOPWORDS = frozenset({
+    "readme", "default", "defaults", "response", "request", "client", "config",
+    "value", "file", "path", "text", "data", "true", "false", "none", "return",
+    "class", "method", "function", "option", "docs", "guide",
+    "the", "and", "for", "with", "this", "that", "from", "are", "not", "will",
+    "can", "you", "your", "use", "used", "when", "into", "than", "then", "its",
+    "has", "have", "also", "all", "any", "each", "see", "via",
+    "可以", "我們", "這個", "如果", "因為", "所以",
+})
+
+IGNORED_LITERALS = frozenset({"0", "1", "2"})
+
+# Requirement 3: rendering.
+PREVIEW_LIMIT = 160
+NONE_CANDIDATES_LINE = "*(none — likely policy/doc-only -> consider `<!-- @ignore -->`)*"
