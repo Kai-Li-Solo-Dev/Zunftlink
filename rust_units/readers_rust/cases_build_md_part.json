@@ -31,7 +31,7 @@
     "\"<!-- @ignore -->\\nhello\"",
     "&[]"
    ],
-   "預期": "Part { id: \"a.md::H\".into(), uri: \"a.md\".into(), side: PartSide::Spec, start_line: 1, end_line: 2, norm_hash: \"7502614a300f\".into(), section_role: SectionRole::Ignored, symbols: vec![], literals: vec![], paths: vec![], explicit_links: vec![] }"
+   "預期": "Part { id: \"a.md::H\".into(), uri: \"a.md\".into(), side: PartSide::Spec, start_line: 1, end_line: 2, norm_hash: \"f88a42b2e2ee\".into(), section_role: SectionRole::Ignored, symbols: vec![], literals: vec![], paths: vec![], explicit_links: vec![] }"
   }
  ]
 }

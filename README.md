@@ -9,7 +9,7 @@ Specs and code inevitably drift apart: code changes while the spec stays stale, 
 - **Single static Rust binary, zero LLM in the core** — deterministic output, millisecond scans (`15 ms`–`285 ms` on real repositories).
 - **Fail-closed `Clean` (proven, never defaulted)** — `core_verdict` emits `Clean` only when both ends exist, neither endpoint is unreadable, `missing_refs` and `unresolved_refs` are empty, target sets match, and every 12-hex fingerprint matches.
 - **Closed file coverage** — every walked file lands in exactly one bucket (`scanned_files`, `ignored_other_files`, `excluded_files`, `unreadable_files`); broken symlinks, oversized files, and disguised binaries produce `Undecided`, never crashes or false `Orphan`s.
-- **Immune to formatting & line shifts** — identity is keyed strictly by logical FQN (never line numbers), and hashes collapse whitespace (`norm_hash`).
+- **Immune to line shifts & editor noise** — identity is keyed strictly by logical FQN (never line numbers), and `norm_hash` performs line-normalized hashing (ignoring UTF-8 BOM, CRLF/LF differences, and trailing spaces/tabs per line, while preserving indentation and inline whitespace). *Boundary note*: built-in lightweight text readers do not parse full language ASTs, so trailing spaces inside multiline string literals are treated like ordinary trailing whitespace; plug in an external AST reader via `zunftlink.toml` if you need string-literal-level sensitivity.
 - **Day-0 onboarding with Fix Guides** — `zunftlink guide` surfaces high-value unlinked rules (normative & numeric-limit, English + Chinese) with Top-K candidate symbols so you or your AI can progressively add `<!-- @link: file::symbol -->` or `<!-- @ignore -->`.
 
 ## Installation

@@ -82,54 +82,6 @@ pub struct CheckOutput {
     pub findings: Vec<Verdict>,
 }
 
-use std::path::Path;
-
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct ScopeConfig {
-    pub spec_globs: Vec<String>,
-    pub exclude_dirs: Vec<String>,
-    pub exclude_globs: Vec<String>,
-    pub exclude_files: Vec<String>,
-    pub placeholder_prefixes: Vec<String>,
-    pub max_depth: usize,
-    pub max_file_bytes: u64,
-    pub extra_code_extensions: Vec<String>,
-    pub config_hash: String,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum FileKind {
-    Spec,
-    Code,
-    Other,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct FileEntry {
-    pub uri: String,
-    pub reason: String,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct ScopeLedger {
-    pub scanned_files: Vec<String>,
-    pub spec_files: Vec<String>,
-    pub code_files: Vec<String>,
-    pub ignored_other_files: Vec<String>,
-    pub excluded_files: Vec<FileEntry>,
-    pub unreadable_files: Vec<FileEntry>,
-    pub excluded_dirs: Vec<String>,
-    pub total_walked_files: usize,
-    pub rule_provenance: String,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct AdapterProvenance {
-    pub name: String,
-    pub version: String,
-    pub exec_sha12: String,
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum PartSide {
     #[default]
@@ -190,15 +142,18 @@ pub fn norm_hash(text: &str) -> String {
 pub fn disambiguate_fqns(raw_fqns: &[String]) -> Vec<String> {
     let mut counts: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
     let mut result: Vec<String> = Vec::new();
+
     for fqn in raw_fqns {
         let count = counts.get(fqn).copied().unwrap_or(0) + 1;
         counts.insert(fqn.clone(), count);
+
         if count == 1 {
             result.push(fqn.clone());
         } else {
             result.push(format!("{}#{}", fqn, count));
         }
     }
+
     result
 }
 
@@ -210,16 +165,9 @@ pub fn classify_heading_role(heading: &str) -> SectionRole {
     {
         return SectionRole::Snapshot;
     }
-    if [
-        "reference",
-        "appendix",
-        "glossary",
-        "credits",
-        "acknowledgements",
-        "license",
-    ]
-    .iter()
-    .any(|k| h.contains(k))
+    if ["reference", "appendix", "glossary", "credits", "acknowledgements", "license"]
+        .iter()
+        .any(|k| h.contains(k))
     {
         return SectionRole::Reference;
     }
@@ -237,18 +185,18 @@ pub fn classify_backtick_token(tok: &str) -> Option<&'static str> {
     if tok.starts_with("--") {
         return Some("literal");
     }
-    if tok.chars().all(|c| "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_".contains(c))
+    if tok
+        .chars()
+        .all(|c| "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_".contains(c))
         && tok.chars().any(|c| c.is_ascii_uppercase())
     {
         return Some("literal");
     }
-    let Some(first) = tok.chars().next() else {
-        return None;
-    };
+    let first = tok.chars().next()?;
     if "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_".contains(first)
-        && tok.chars().all(|c| {
-            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.:".contains(c)
-        })
+        && tok
+            .chars()
+            .all(|c| "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.:".contains(c))
         && tok.chars().any(|c| c.is_ascii_alphanumeric())
     {
         return Some("symbol");
@@ -257,22 +205,18 @@ pub fn classify_backtick_token(tok: &str) -> Option<&'static str> {
 }
 
 pub fn strip_fenced_blocks(text: &str) -> Vec<String> {
-    let mut result = Vec::new();
+    let mut result: Vec<String> = Vec::new();
     let mut in_fence = false;
-
     for line in text.lines() {
         let trimmed = line.trim_start();
-
         if trimmed.starts_with("```") || trimmed.starts_with("~~~") {
             in_fence = !in_fence;
             continue;
         }
-
         if !in_fence {
             result.push(line.to_string());
         }
     }
-
     result
 }
 
@@ -280,7 +224,6 @@ pub fn extract_inline_links(line: &str, ref_defs: &[(String, String)]) -> Vec<St
     let mut out: Vec<String> = Vec::new();
     let skip = ["http://", "https://", "mailto:", "#"];
     let parts: Vec<&str> = line.split(']').collect();
-
     for w in parts.windows(2) {
         if !w[0].contains('[') {
             continue;
@@ -295,9 +238,7 @@ pub fn extract_inline_links(line: &str, ref_defs: &[(String, String)]) -> Vec<St
         } else {
             None
         };
-        let Some(raw) = target else {
-            continue;
-        };
+        let Some(raw) = target else { continue };
         if raw.is_empty() || skip.iter().any(|p| raw.starts_with(p)) {
             continue;
         }
@@ -306,7 +247,6 @@ pub fn extract_inline_links(line: &str, ref_defs: &[(String, String)]) -> Vec<St
             out.push(stripped.to_string());
         }
     }
-
     out
 }
 
@@ -335,14 +275,11 @@ pub fn extract_md_anchors(body: &str, ref_defs: &[(String, String)]) -> MdAnchor
     let mut explicit_links: Vec<String> = Vec::new();
     let mut is_ignored = false;
 
-    for line in &lines {
+    for line in lines.iter() {
         if line.contains("<!-- @ignore -->") {
             is_ignored = true;
         }
-        if let Some(t) = line
-            .split_once("<!-- @link:")
-            .and_then(|(_, r)| r.split_once("-->"))
-        {
+        if let Some(t) = line.split_once("<!-- @link:").and_then(|(_, r)| r.split_once("-->")) {
             explicit_links.push(t.0.trim().to_string());
         }
         paths.extend(extract_inline_links(line, ref_defs));
@@ -369,9 +306,12 @@ pub fn extract_md_anchors(body: &str, ref_defs: &[(String, String)]) -> MdAnchor
 pub fn parse_heading(line: &str) -> Option<(usize, String)> {
     let trimmed = line.trim_start();
     let mut n = 0usize;
-    for c in trimmed.chars() {
-        if c == '#' {
+    for b in trimmed.as_bytes() {
+        if *b == b'#' {
             n += 1;
+            if n > 4 {
+                break;
+            }
         } else {
             break;
         }
@@ -379,14 +319,10 @@ pub fn parse_heading(line: &str) -> Option<(usize, String)> {
     if n == 0 || n > 4 {
         return None;
     }
-    let mut chars = trimmed.chars();
-    for _ in 0..n {
-        chars.next();
-    }
-    if chars.next() != Some(' ') {
+    if trimmed.as_bytes().get(n) != Some(&b' ') {
         return None;
     }
-    let text = chars.as_str().trim().to_string();
+    let text = trimmed[n + 1..].trim().to_string();
     Some((n, text))
 }
 
@@ -405,11 +341,7 @@ pub fn collect_ref_defs(lines: &[String]) -> Vec<(String, String)> {
 
 pub fn build_md_part(uri: &str, id: String, start_line: usize, end_line: usize, base_role: SectionRole, body: &str, ref_defs: &[(String, String)]) -> Part {
     let anchors = extract_md_anchors(body, ref_defs);
-    let section_role = if anchors.is_ignored {
-        SectionRole::Ignored
-    } else {
-        base_role
-    };
+    let section_role = if anchors.is_ignored { SectionRole::Ignored } else { base_role };
     Part {
         id,
         uri: uri.to_string(),
@@ -426,39 +358,24 @@ pub fn build_md_part(uri: &str, id: String, start_line: usize, end_line: usize, 
 }
 
 pub fn parse_markdown(uri: &str, text: &str) -> Vec<Part> {
-    let lines: Vec<String> = text.lines().map(String::from).collect();
+    let lines: Vec<String> = text.strip_prefix('\u{feff}').unwrap_or(text).lines().map(String::from).collect();
     let ref_defs = collect_ref_defs(&lines);
-    let (mut in_fence, mut stack) = (false, Vec::<(usize, String, SectionRole)>::new());
-    let mut raw = vec![(
-        format!("{}::_root", uri),
-        1usize,
-        0usize,
-        SectionRole::Active,
-        Vec::<String>::new(),
-    )];
+    let mut in_fence = false;
+    let mut stack = Vec::<(usize, String, SectionRole)>::new();
+    let mut raw = vec![(format!("{}::_root", uri), 1usize, 0usize, SectionRole::Active, Vec::<String>::new())];
     for (idx, line) in lines.iter().enumerate() {
         let ln = idx + 1;
         let t = line.trim_start();
-        if ["```", "~~~"].iter().any(|f| t.starts_with(*f)) {
+        if ["```", "~~~"].iter().any(|f| t.starts_with(f)) {
             in_fence = !in_fence;
         }
         let hdr = if in_fence { None } else { parse_heading(line) };
         if let Some((lvl, title)) = hdr {
             stack.retain(|(l, _, _)| *l < lvl);
-            let role = stack
-                .last()
-                .map(|(_, _, r)| *r)
-                .filter(|r| *r != SectionRole::Active)
-                .unwrap_or_else(|| classify_heading_role(&title));
+            let role = stack.last().map(|(_, _, r)| *r).filter(|r| *r != SectionRole::Active).unwrap_or_else(|| classify_heading_role(&title));
             stack.push((lvl, title, role));
             let bc: Vec<&str> = stack.iter().map(|(_, s, _)| s.as_str()).collect();
-            raw.push((
-                format!("{}::{}", uri, bc.join(" > ")),
-                ln,
-                ln,
-                role,
-                vec![line.clone()],
-            ));
+            raw.push((format!("{}::{}", uri, bc.join(" > ")), ln, ln, role, vec![line.clone()]));
             continue;
         }
         if let Some(c) = raw.last_mut() {
@@ -476,7 +393,7 @@ pub fn parse_markdown(uri: &str, text: &str) -> Vec<Part> {
 
 pub fn parse_toml_file(uri: &str, text: &str, side: PartSide) -> Vec<Part> {
     let mut secs = vec![("_root".to_string(), 0usize, 0usize, Vec::<String>::new(), Vec::<String>::new())];
-    for (idx, line) in text.lines().enumerate() {
+    for (idx, line) in text.strip_prefix('\u{feff}').unwrap_or(text).lines().enumerate() {
         let ln = idx + 1;
         let t = line.trim();
         if t.is_empty() || t.starts_with('#') {
@@ -496,38 +413,41 @@ pub fn parse_toml_file(uri: &str, text: &str, side: PartSide) -> Vec<Part> {
     }
     secs.retain(|s| !s.3.is_empty());
     let ids = disambiguate_fqns(&secs.iter().map(|s| format!("{}::{}", uri, s.0)).collect::<Vec<_>>());
-    secs.into_iter().zip(ids.into_iter()).map(|((_, s, e, b, k), id)| {
-        let ks = sorted_unique(&k);
-        Part {
-            id,
-            uri: uri.into(),
-            side,
-            start_line: s,
-            end_line: e,
-            norm_hash: norm_hash(&b.join("\n")),
-            symbols: ks.clone(),
-            literals: ks,
-            ..Default::default()
-        }
-    }).collect()
+    secs.into_iter()
+        .zip(ids)
+        .map(|((_, s, e, b, k), id)| {
+            let ks = sorted_unique(&k);
+            Part {
+                id,
+                uri: uri.into(),
+                side,
+                start_line: s,
+                end_line: e,
+                norm_hash: norm_hash(&b.join("\n")),
+                symbols: ks.clone(),
+                literals: ks,
+                ..Default::default()
+            }
+        })
+        .collect()
 }
 
 pub fn py_item_header(trimmed: &str, indent: usize) -> Option<(&'static str, String)> {
     let id_ok = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_";
-    let hit = [("class ", "class"), ("async def ", "def"), ("def ", "def")]
+    if let Some(r) = [("class ", "class"), ("async def ", "def"), ("def ", "def")]
         .iter()
         .find_map(|(pre, kind)| {
             trimmed
-                .strip_prefix(pre)
+                .strip_prefix(*pre)
                 .map(|r| r.chars().take_while(|c| id_ok.contains(*c)).collect::<String>())
                 .filter(|n| !n.is_empty())
                 .map(|n| (*kind, n))
-        });
-    if hit.is_some() {
-        return hit;
+        })
+    {
+        return Some(r);
     }
     if indent == 0 && !trimmed.contains("==") {
-        return trimmed
+        if let Some(k) = trimmed
             .split_once('=')
             .map(|(l, _)| l.trim())
             .filter(|k| {
@@ -535,13 +455,16 @@ pub fn py_item_header(trimmed: &str, indent: usize) -> Option<(&'static str, Str
                     && k.chars().all(|c| "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_".contains(c))
                     && k.chars().any(|c| c.is_ascii_uppercase())
             })
-            .map(|k| ("const", k.to_string()));
+            .map(|k| ("const", k.to_string()))
+        {
+            return Some(k);
+        }
     }
     None
 }
 
 pub fn parse_python(uri: &str, text: &str) -> Vec<Part> {
-    let lines: Vec<&str> = text.lines().collect();
+    let lines: Vec<&str> = text.strip_prefix('\u{feff}').unwrap_or(text).lines().collect();
     let mut open: Vec<(usize, usize, bool, String)> = Vec::new();
     let mut parts: Vec<Part> = Vec::new();
     for (i, line) in lines.iter().enumerate() {
@@ -591,23 +514,37 @@ pub fn rs_item_header(trimmed: &str) -> Option<(&'static str, String)> {
     }
     s = s.strip_prefix("const fn ").map_or(s, |_| &s[6..]);
     let id_ok = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_";
-    [("fn ", "fn"), ("struct ", "struct"), ("enum ", "enum"), ("trait ", "trait"), ("impl ", "impl"), ("const ", "const"), ("static ", "static"), ("mod ", "mod")]
-        .iter()
-        .find_map(|&(prefix, kind)| {
-            let r = s.strip_prefix(prefix)?;
-            let r = if kind == "impl" {
-                let r = r.split_once(" for ").map_or(r, |(_, rhs)| rhs);
-                r.strip_prefix('<').and_then(|x| x.split_once('>')).map_or(r, |(_, y)| y).trim_start()
-            } else {
-                r
-            };
-            let n: String = r.chars().take_while(|c| id_ok.contains(*c)).collect();
-            if n.is_empty() { None } else { Some((kind, n)) }
-        })
+    let (kind, r) = [
+        ("fn ", "fn"),
+        ("struct ", "struct"),
+        ("enum ", "enum"),
+        ("trait ", "trait"),
+        ("impl ", "impl"),
+        ("const ", "const"),
+        ("static ", "static"),
+        ("mod ", "mod"),
+    ]
+    .iter()
+    .find_map(|(prefix, kind)| s.strip_prefix(prefix).map(|r| (*kind, r)))?;
+    let r = if kind == "impl" {
+        let r = r.split_once(" for ").map_or(r, |(_, rhs)| rhs);
+        r.strip_prefix('<')
+            .and_then(|x| x.split_once('>'))
+            .map_or(r, |(_, y)| y)
+            .trim_start()
+    } else {
+        r
+    };
+    let n: String = r.chars().take_while(|c| id_ok.contains(*c)).collect();
+    if n.is_empty() {
+        None
+    } else {
+        Some((kind, n))
+    }
 }
 
 pub fn parse_rust(uri: &str, text: &str) -> Vec<Part> {
-    let lines: Vec<&str> = text.lines().collect();
+    let lines: Vec<&str> = text.strip_prefix('\u{feff}').unwrap_or(text).lines().collect();
     let (mut depth, mut impl_ctx, mut raw) = (0usize, None::<(usize, String)>, Vec::new());
     for (i, line) in lines.iter().enumerate() {
         let t = line.trim_start();
@@ -618,10 +555,9 @@ pub fn parse_rust(uri: &str, text: &str) -> Vec<Part> {
             } else {
                 let mut bal: i32 = 0;
                 let mut seen_brace = false;
-                let mut end = i + 1;
+                let mut end = lines.len();
                 for j in i..lines.len() {
-                    let lj = lines[j];
-                    for ch in lj.chars() {
+                    for ch in lines[j].chars() {
                         if ch == '{' {
                             bal += 1;
                             seen_brace = true;
@@ -633,15 +569,13 @@ pub fn parse_rust(uri: &str, text: &str) -> Vec<Part> {
                         end = j + 1;
                         break;
                     }
-                    if !seen_brace && lj.contains(';') {
+                    if !seen_brace && lines[j].contains(';') {
                         end = j + 1;
                         break;
                     }
                 }
                 let qual = if kind == "fn" {
-                    impl_ctx
-                        .as_ref()
-                        .map_or(name.clone(), |(_, ty)| format!("{}::{}", ty, name))
+                    impl_ctx.as_ref().map_or(name.clone(), |(_, ty)| format!("{}::{}", ty, name))
                 } else {
                     name.clone()
                 };
@@ -654,13 +588,10 @@ pub fn parse_rust(uri: &str, text: &str) -> Vec<Part> {
                 ));
             }
         }
-        depth = depth
-            .saturating_add(line.matches('{').count())
-            .saturating_sub(line.matches('}').count());
+        depth = depth.saturating_add(line.matches('{').count()).saturating_sub(line.matches('}').count());
         impl_ctx = impl_ctx.filter(|(d, _)| depth > *d);
     }
     let raws: Vec<String> = raw.iter().map(|x| x.0.clone()).collect();
-    let _ = raws;
     raw.into_iter()
         .map(|(id, s, e, nh, syms)| Part {
             id,
@@ -680,15 +611,30 @@ pub fn parse_external_json_parts(uri: &str, side: PartSide, raw_json: &str) -> R
     let err = || "adapter_error".to_string();
     let val: serde_json::Value = serde_json::from_str(raw_json).map_err(|_| err())?;
     let arr = val["parts"].as_array().or_else(|| val.as_array()).ok_or_else(err)?;
-    let svec = |o: &serde_json::Value, k: &str| o[k].as_array().map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect()).unwrap_or_default();
-    let roles = [("reference", SectionRole::Reference), ("snapshot", SectionRole::Snapshot), ("ignored", SectionRole::Ignored)];
+    let svec = |o: &serde_json::Value, k: &str| -> Vec<String> {
+        o[k].as_array()
+            .map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect())
+            .unwrap_or_default()
+    };
+    let roles = [
+        ("reference", SectionRole::Reference),
+        ("snapshot", SectionRole::Snapshot),
+        ("ignored", SectionRole::Ignored),
+    ];
     let mut out: Vec<Part> = Vec::new();
     for o in arr {
         let id: String = o["id"].as_str().filter(|s| !s.is_empty()).ok_or_else(err)?.into();
         let sl = o["start_line"].as_u64().filter(|&n| n >= 1).ok_or_else(err)? as usize;
         let el = o["end_line"].as_u64().filter(|&n| n as usize >= sl).ok_or_else(err)? as usize;
-        let nh: String = o["norm_hash"].as_str().filter(|s| is_valid_fingerprint(Some(*s))).ok_or_else(err)?.into();
-        let role = roles.iter().find(|(k, _)| Some(*k) == o["section_role"].as_str()).map_or(SectionRole::Active, |(_, r)| *r);
+        let nh: String = o["norm_hash"]
+            .as_str()
+            .filter(|s| is_valid_fingerprint(Some(*s)))
+            .ok_or_else(err)?
+            .into();
+        let role = roles
+            .iter()
+            .find(|(k, _)| Some(*k) == o["section_role"].as_str())
+            .map_or(SectionRole::Active, |(_, r)| *r);
         out.push(Part {
             id,
             uri: uri.to_string(),
