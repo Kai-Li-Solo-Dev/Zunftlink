@@ -1,0 +1,70 @@
+{
+ "函式": "rank_candidates",
+ "題": [
+  {
+   "名字": "基本排序與字面值加分",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"foo\".to_string(), uri: \"a.md\".to_string(), literals: vec![\"42\".to_string()], ..Default::default() }",
+    "\"foo must\"",
+    "&[Part { id: \"foo_bar\".to_string(), uri: \"b.rs\".to_string(), start_line: 5, symbols: vec![\"baz\".to_string()], literals: vec![\"42\".to_string()], ..Default::default() }, Part { id: \"foo\".to_string(), uri: \"c.rs\".to_string(), start_line: 9, ..Default::default() }, Part { id: \"zzz\".to_string(), uri: \"d.rs\".to_string(), start_line: 1, ..Default::default() }]",
+    "5"
+   ],
+   "預期": "vec![GuideCandidate { fqn: \"foo_bar\".to_string(), uri: \"b.rs\".to_string(), line: 5, score: 11 }, GuideCandidate { fqn: \"foo\".to_string(), uri: \"c.rs\".to_string(), line: 9, score: 9 }]"
+  },
+  {
+   "名字": "top_k截斷與同分依fqn排序",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"alpha\".to_string(), uri: \"a.md\".to_string(), ..Default::default() }",
+    "\"alpha\"",
+    "&[Part { id: \"alpha_one\".to_string(), uri: \"x.rs\".to_string(), start_line: 1, ..Default::default() }, Part { id: \"alpha_two\".to_string(), uri: \"y.rs\".to_string(), start_line: 2, ..Default::default() }, Part { id: \"alpha_three\".to_string(), uri: \"z.rs\".to_string(), start_line: 3, ..Default::default() }]",
+    "2"
+   ],
+   "預期": "vec![GuideCandidate { fqn: \"alpha_one\".to_string(), uri: \"x.rs\".to_string(), line: 1, score: 12 }, GuideCandidate { fqn: \"alpha_three\".to_string(), uri: \"z.rs\".to_string(), line: 3, score: 12 }]"
+  },
+  {
+   "名字": "top_k為零仍取一筆",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"foo\".to_string(), uri: \"a.md\".to_string(), ..Default::default() }",
+    "\"foo\"",
+    "&[Part { id: \"foo\".to_string(), uri: \"b.rs\".to_string(), start_line: 5, ..Default::default() }, Part { id: \"foo_bar\".to_string(), uri: \"c.rs\".to_string(), start_line: 6, ..Default::default() }]",
+    "0"
+   ],
+   "預期": "vec![GuideCandidate { fqn: \"foo\".to_string(), uri: \"b.rs\".to_string(), line: 5, score: 9 }]"
+  },
+  {
+   "名字": "零分候選被過濾",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"a.md\".to_string(), ..Default::default() }",
+    "\"hello\"",
+    "&[Part { id: \"zzz\".to_string(), uri: \"b.rs\".to_string(), start_line: 1, ..Default::default() }]",
+    "5"
+   ],
+   "預期": "Vec::<GuideCandidate>::new()"
+  },
+  {
+   "名字": "字面值過濾與加分",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"a.md\".to_string(), literals: vec![\"0\".to_string(), \"1\".to_string(), \"2\".to_string(), \"42\".to_string()], ..Default::default() }",
+    "\"hello\"",
+    "&[Part { id: \"zzz\".to_string(), uri: \"b.rs\".to_string(), start_line: 1, literals: vec![\"42\".to_string(), \"0\".to_string()], ..Default::default() }]",
+    "5"
+   ],
+   "預期": "vec![GuideCandidate { fqn: \"zzz\".to_string(), uri: \"b.rs\".to_string(), line: 1, score: 2 }]"
+  }
+ ]
+}

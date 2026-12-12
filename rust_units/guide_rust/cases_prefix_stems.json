@@ -1,0 +1,45 @@
+{
+ "函式": "prefix_stems",
+ "題": [
+  {
+   "名字": "ascii_len_at_least_four",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"hello\".to_string(), \"hi\".to_string(), \"abcd\".to_string()]"
+   ],
+   "預期": "vec![\"abcd\".to_string(), \"hell\".to_string()]"
+  },
+  {
+   "名字": "empty_tokens",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Vec::<String>::new()"
+   ],
+   "預期": "Vec::<String>::new()"
+  },
+  {
+   "名字": "non_ascii_and_short_skipped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"必須\".to_string(), \"abcd\".to_string(), \"abc\".to_string()]"
+   ],
+   "預期": "vec![\"abcd\".to_string()]"
+  },
+  {
+   "名字": "duplicate_prefix_deduped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"hello\".to_string(), \"hellish\".to_string()]"
+   ],
+   "預期": "vec![\"hell\".to_string()]"
+  }
+ ]
+}

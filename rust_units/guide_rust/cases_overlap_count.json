@@ -1,0 +1,49 @@
+{
+ "函式": "overlap_count",
+ "題": [
+  {
+   "名字": "one_common_token",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&[\"a\".to_string(), \"b\".to_string()]",
+    "&[\"b\".to_string(), \"c\".to_string()]"
+   ],
+   "預期": "1"
+  },
+  {
+   "名字": "empty_left",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Vec::<String>::new()",
+    "&[\"x\".to_string()]"
+   ],
+   "預期": "0"
+  },
+  {
+   "名字": "duplicate_in_right_counted",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&[\"x\".to_string()]",
+    "&[\"x\".to_string(), \"x\".to_string()]"
+   ],
+   "預期": "2"
+  },
+  {
+   "名字": "no_overlap",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&[\"a\".to_string()]",
+    "&[\"b\".to_string()]"
+   ],
+   "預期": "0"
+  }
+ ]
+}

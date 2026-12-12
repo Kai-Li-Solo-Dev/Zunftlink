@@ -1,0 +1,75 @@
+{
+ "函式": "score_code_part",
+ "題": [
+  {
+   "名字": "設計範例_基本加權",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&[\"foo\".to_string()]",
+    "&[\"foo\".to_string()]",
+    "&[\"foo\".to_string()]",
+    "&[\"42\".to_string()]",
+    "&Part { id: \"foo_bar\".to_string(), uri: \"src/x.rs\".to_string(), symbols: vec![\"baz\".to_string()], literals: vec![\"42\".to_string()], ..Default::default() }"
+   ],
+   "預期": "11"
+  },
+  {
+   "名字": "前綴與字面值過濾",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Vec::<String>::new()",
+    "&Vec::<String>::new()",
+    "&[\"hell\".to_string()]",
+    "&[\"0\".to_string(), \"1\".to_string(), \"2\".to_string(), \"42\".to_string()]",
+    "&Part { id: \"hello_world\".to_string(), uri: \"x\".to_string(), literals: vec![\"42\".to_string(), \"0\".to_string()], ..Default::default() }"
+   ],
+   "預期": "5"
+  },
+  {
+   "名字": "無重疊回傳零",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&[\"zzz\".to_string()]",
+    "&[\"yyy\".to_string()]",
+    "&[\"qqqq\".to_string()]",
+    "&[\"9\".to_string()]",
+    "&Part { id: \"abc\".to_string(), uri: \"def\".to_string(), ..Default::default() }"
+   ],
+   "預期": "0"
+  },
+  {
+   "名字": "多重重疊與駝峰分割",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&[\"foo\".to_string(), \"bar\".to_string(), \"baz\".to_string()]",
+    "&[\"foo\".to_string(), \"qux\".to_string()]",
+    "&[\"hell\".to_string(), \"worl\".to_string()]",
+    "&[\"42\".to_string(), \"7\".to_string()]",
+    "&Part { id: \"fooBar_baz\".to_string(), uri: \"hello/world\".to_string(), symbols: vec![\"qux\".to_string()], literals: vec![\"42\".to_string(), \"7\".to_string(), \"0\".to_string()], ..Default::default() }"
+   ],
+   "預期": "32"
+  },
+  {
+   "名字": "空輸入",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Vec::<String>::new()",
+    "&Vec::<String>::new()",
+    "&Vec::<String>::new()",
+    "&Vec::<String>::new()",
+    "&Part { ..Default::default() }"
+   ],
+   "預期": "0"
+  }
+ ]
+}

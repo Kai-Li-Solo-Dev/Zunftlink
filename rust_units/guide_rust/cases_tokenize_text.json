@@ -1,0 +1,55 @@
+{
+ "函式": "tokenize_text",
+ "題": [
+  {
+   "名字": "camel_and_snake_split",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"fooBar_baz\""
+   ],
+   "預期": "vec![\"bar\".to_string(), \"baz\".to_string(), \"foo\".to_string()]"
+  },
+  {
+   "名字": "cjk_bigram_and_ascii",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"必須foo\""
+   ],
+   "預期": "vec![\"foo\".to_string(), \"必須\".to_string()]"
+  },
+  {
+   "名字": "stopwords_only",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"the and\""
+   ],
+   "預期": "Vec::<String>::new()"
+  },
+  {
+   "名字": "empty_text",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"\""
+   ],
+   "預期": "Vec::<String>::new()"
+  },
+  {
+   "名字": "stopword_camel_parts_removed",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"readmeFile\""
+   ],
+   "預期": "Vec::<String>::new()"
+  }
+ ]
+}

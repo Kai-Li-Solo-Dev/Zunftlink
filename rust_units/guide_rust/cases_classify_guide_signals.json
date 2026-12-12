@@ -1,0 +1,159 @@
+{
+ "函式": "classify_guide_signals",
+ "題": [
+  {
+   "名字": "中文規範關鍵字_必須",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"必須\"",
+    "false"
+   ],
+   "預期": "vec![\"normative_rule\".to_string()]"
+  },
+  {
+   "名字": "英文規範關鍵字_大寫MUST",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"MUST\"",
+    "false"
+   ],
+   "預期": "vec![\"normative_rule\".to_string()]"
+  },
+  {
+   "名字": "複合關鍵字_must_not",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"users must not delete data\"",
+    "false"
+   ],
+   "預期": "vec![\"normative_rule\".to_string()]"
+  },
+  {
+   "名字": "數值限制_中文單位_分鐘",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"5 分鐘\"",
+    "false"
+   ],
+   "預期": "vec![\"numeric_limit\".to_string()]"
+  },
+  {
+   "名字": "數值限制_英文單位_ms",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10ms\"",
+    "false"
+   ],
+   "預期": "vec![\"numeric_limit\".to_string()]"
+  },
+  {
+   "名字": "數值限制_英文單位_有空白",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 ms\"",
+    "false"
+   ],
+   "預期": "vec![\"numeric_limit\".to_string()]"
+  },
+  {
+   "名字": "數值限制_單位後接字母_不匹配",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10msx\"",
+    "false"
+   ],
+   "預期": "Vec::<String>::new()"
+  },
+  {
+   "名字": "同時符合規範與數值",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"必須在 5 分鐘內完成\"",
+    "false"
+   ],
+   "預期": "vec![\"normative_rule\".to_string(), \"numeric_limit\".to_string()]"
+  },
+  {
+   "名字": "無匹配_include_all_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"hello world\"",
+    "false"
+   ],
+   "預期": "Vec::<String>::new()"
+  },
+  {
+   "名字": "無匹配_include_all_true_回傳unlinked",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"hello world\"",
+    "true"
+   ],
+   "預期": "vec![\"unlinked\".to_string()]"
+  },
+  {
+   "名字": "URL被剝除後無訊號",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"https://x.com/must\"",
+    "false"
+   ],
+   "預期": "Vec::<String>::new()"
+  },
+  {
+   "名字": "URL剝除後保留關鍵字",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"see https://x.com must\"",
+    "false"
+   ],
+   "預期": "vec![\"normative_rule\".to_string()]"
+  },
+  {
+   "名字": "空字串_include_all_true",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"\"",
+    "true"
+   ],
+   "預期": "vec![\"unlinked\".to_string()]"
+  },
+  {
+   "名字": "空字串_include_all_false",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"\"",
+    "false"
+   ],
+   "預期": "Vec::<String>::new()"
+  }
+ ]
+}

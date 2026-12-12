@@ -1,0 +1,275 @@
+{
+ "函式": "has_normative_signal",
+ "題": [
+  {
+   "名字": "chinese_keyword_must",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"必須\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_uppercase_must",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"MUST\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "no_keyword",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"hello\""
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "url_only_containing_must",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"https://x.com/must\""
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "english_must_not",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"must not\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_forbidden",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"forbidden\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_default",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"default\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_limit",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"limit\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_timeout",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"timeout\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_at_most",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"at most\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_at_least",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"at least\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_up_to",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"up to\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_required",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"required\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_shall",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"shall\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_never",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"never\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_always",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"always\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_forbidden",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"禁止\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_cannot",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"不可\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_must_not",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"不得\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_uniformly",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"一律\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_exceed",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"超過\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_upper_bound",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"上限\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_lower_bound",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"下限\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_default",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"預設\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "substring_must_in_mustard",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"mustard\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "url_stripped_leaves_must",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"https://x.com must\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "url_stripped_leaves_hello",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"https://x.com/must hello\""
+   ],
+   "預期": "false"
+  }
+ ]
+}
