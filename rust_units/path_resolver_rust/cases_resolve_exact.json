@@ -1,0 +1,82 @@
+{
+ "函式": "resolve_exact",
+ "題": [
+  {
+   "名字": "scanned_exact_hit",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"a.rs\"",
+    "&PathIndex { scanned_set: std::collections::HashSet::from([\"a.rs\".to_string()]), excluded_files_set: std::collections::HashSet::from([\"vendor/x\".to_string()]), excluded_dirs: vec![\"vendor\".to_string()], ..Default::default() }"
+   ],
+   "預期": "Some(PathClass::Resolved(\"a.rs\".to_string()))"
+  },
+  {
+   "名字": "excluded_file_hit",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"vendor/x\"",
+    "&PathIndex { scanned_set: std::collections::HashSet::from([\"a.rs\".to_string()]), excluded_files_set: std::collections::HashSet::from([\"vendor/x\".to_string()]), excluded_dirs: vec![\"vendor\".to_string()], ..Default::default() }"
+   ],
+   "預期": "Some(PathClass::Excluded)"
+  },
+  {
+   "名字": "excluded_dir_under_hit",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"vendor/sub/file.rs\"",
+    "&PathIndex { scanned_set: std::collections::HashSet::from([\"a.rs\".to_string()]), excluded_files_set: std::collections::HashSet::new(), excluded_dirs: vec![\"vendor\".to_string()], ..Default::default() }"
+   ],
+   "預期": "Some(PathClass::Excluded)"
+  },
+  {
+   "名字": "no_match_returns_none",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"nope\"",
+    "&PathIndex { scanned_set: std::collections::HashSet::from([\"a.rs\".to_string()]), excluded_files_set: std::collections::HashSet::from([\"vendor/x\".to_string()]), excluded_dirs: vec![\"vendor\".to_string()], ..Default::default() }"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "empty_norm_returns_none",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"\"",
+    "&PathIndex { scanned_set: std::collections::HashSet::from([\"a.rs\".to_string()]), excluded_files_set: std::collections::HashSet::from([\"vendor/x\".to_string()]), excluded_dirs: vec![\"vendor\".to_string()], ..Default::default() }"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "scanned_wins_over_excluded",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"a.rs\"",
+    "&PathIndex { scanned_set: std::collections::HashSet::from([\"a.rs\".to_string()]), excluded_files_set: std::collections::HashSet::from([\"a.rs\".to_string()]), ..Default::default() }"
+   ],
+   "預期": "Some(PathClass::Resolved(\"a.rs\".to_string()))"
+  },
+  {
+   "名字": "empty_index_returns_none",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"a.rs\"",
+    "&PathIndex::default()"
+   ],
+   "預期": "None"
+  }
+ ]
+}

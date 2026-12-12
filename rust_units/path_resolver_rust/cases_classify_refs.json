@@ -1,0 +1,57 @@
+{
+ "函式": "classify_refs",
+ "題": [
+  {
+   "名字": "empty raw_refs returns empty RefBuckets",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"spec.md\"",
+    "&[]",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "RefBuckets::default()"
+  },
+  {
+   "名字": "classifies all five buckets and sorts dedups",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"docs/spec.md\"",
+    "&[\"<x>/a\".to_string(), \"guide.md\".to_string(), \"src/lib.rs\".to_string(), \"src/lib.rs\".to_string(), \"vendor/x\".to_string(), \"SRC/lib.rs\".to_string(), \"ghost.rs\".to_string()]",
+    "&PathIndex { scanned_set: std::collections::HashSet::from([\"docs/guide.md\".to_string(), \"src/lib.rs\".to_string()]), excluded_files_set: std::collections::HashSet::new(), excluded_dirs: vec![\"vendor\".to_string()], lower_map: std::collections::HashMap::from([(\"docs/guide.md\".to_string(), \"docs/guide.md\".to_string()), (\"src/lib.rs\".to_string(), \"src/lib.rs\".to_string())]), basename_map: std::collections::HashMap::from([(\"guide.md\".to_string(), vec![\"docs/guide.md\".to_string()]), (\"lib.rs\".to_string(), vec![\"src/lib.rs\".to_string()])]), scanned_sorted: vec![\"docs/guide.md\".to_string(), \"src/lib.rs\".to_string()] }",
+    "&[]"
+   ],
+   "預期": "RefBuckets { resolved: vec![\"docs/guide.md\".to_string(), \"src/lib.rs\".to_string()], excluded: vec![\"vendor/x\".to_string()], placeholder: vec![\"<x>/a\".to_string()], unresolved: vec![\"SRC/lib.rs\".to_string()], missing: vec![\"ghost.rs\".to_string()] }"
+  },
+  {
+   "名字": "ambiguous and shorthand land in unresolved",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"spec.md\"",
+    "&[\"mod.rs\".to_string(), \"util/h.rs\".to_string()]",
+    "&PathIndex { scanned_set: std::collections::HashSet::from([\"a/mod.rs\".to_string(), \"b/mod.rs\".to_string(), \"src/util/h.rs\".to_string()]), excluded_files_set: std::collections::HashSet::new(), excluded_dirs: vec![], lower_map: std::collections::HashMap::new(), basename_map: std::collections::HashMap::from([(\"mod.rs\".to_string(), vec![\"a/mod.rs\".to_string(), \"b/mod.rs\".to_string()]), (\"h.rs\".to_string(), vec![\"src/util/h.rs\".to_string()])]), scanned_sorted: vec![\"a/mod.rs\".to_string(), \"b/mod.rs\".to_string(), \"src/util/h.rs\".to_string()] }",
+    "&[]"
+   ],
+   "預期": "RefBuckets { resolved: vec![], excluded: vec![], placeholder: vec![], unresolved: vec![\"mod.rs\".to_string(), \"util/h.rs\".to_string()], missing: vec![] }"
+  },
+  {
+   "名字": "custom placeholder prefix routes to placeholder",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"spec.md\"",
+    "&[\"example/foo.rs\".to_string()]",
+    "&PathIndex::default()",
+    "&[\"example/\".to_string()]"
+   ],
+   "預期": "RefBuckets { resolved: vec![], excluded: vec![], placeholder: vec![\"example/foo.rs\".to_string()], unresolved: vec![], missing: vec![] }"
+  }
+ ]
+}

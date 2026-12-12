@@ -1,0 +1,122 @@
+{
+ "函式": "resolve_one_ref",
+ "題": [
+  {
+   "名字": "case_1",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"docs/spec.md\"",
+    "\"<x>\"",
+    "&PathIndex { scanned_set: [\"src/lib.rs\", \"src/util/helpers.rs\", \"docs/guide.md\"].iter().map(|s| s.to_string()).collect(), scanned_sorted: vec![\"docs/guide.md\".to_string(), \"src/lib.rs\".to_string(), \"src/util/helpers.rs\".to_string()], basename_map: [(\"lib.rs\".to_string(), vec![\"src/lib.rs\".to_string()]), (\"helpers.rs\".to_string(), vec![\"src/util/helpers.rs\".to_string()]), (\"guide.md\".to_string(), vec![\"docs/guide.md\".to_string()])].iter().cloned().collect(), lower_map: [(\"src/lib.rs\".to_string(), \"src/lib.rs\".to_string()), (\"src/util/helpers.rs\".to_string(), \"src/util/helpers.rs\".to_string()), (\"docs/guide.md\".to_string(), \"docs/guide.md\".to_string())].iter().cloned().collect(), excluded_files_set: std::collections::HashSet::new(), excluded_dirs: vec![\"vendor\".to_string()] }",
+    "&[]"
+   ],
+   "預期": "PathClass::Placeholder"
+  },
+  {
+   "名字": "case_2",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"docs/spec.md\"",
+    "\"guide.md\"",
+    "&PathIndex { scanned_set: [\"src/lib.rs\", \"src/util/helpers.rs\", \"docs/guide.md\"].iter().map(|s| s.to_string()).collect(), scanned_sorted: vec![\"docs/guide.md\".to_string(), \"src/lib.rs\".to_string(), \"src/util/helpers.rs\".to_string()], basename_map: [(\"lib.rs\".to_string(), vec![\"src/lib.rs\".to_string()]), (\"helpers.rs\".to_string(), vec![\"src/util/helpers.rs\".to_string()]), (\"guide.md\".to_string(), vec![\"docs/guide.md\".to_string()])].iter().cloned().collect(), lower_map: [(\"src/lib.rs\".to_string(), \"src/lib.rs\".to_string()), (\"src/util/helpers.rs\".to_string(), \"src/util/helpers.rs\".to_string()), (\"docs/guide.md\".to_string(), \"docs/guide.md\".to_string())].iter().cloned().collect(), excluded_files_set: std::collections::HashSet::new(), excluded_dirs: vec![\"vendor\".to_string()] }",
+    "&[]"
+   ],
+   "預期": "PathClass::Resolved(\"docs/guide.md\".to_string())"
+  },
+  {
+   "名字": "case_3",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"docs/spec.md\"",
+    "\"src/lib.rs\"",
+    "&PathIndex { scanned_set: [\"src/lib.rs\", \"src/util/helpers.rs\", \"docs/guide.md\"].iter().map(|s| s.to_string()).collect(), scanned_sorted: vec![\"docs/guide.md\".to_string(), \"src/lib.rs\".to_string(), \"src/util/helpers.rs\".to_string()], basename_map: [(\"lib.rs\".to_string(), vec![\"src/lib.rs\".to_string()]), (\"helpers.rs\".to_string(), vec![\"src/util/helpers.rs\".to_string()]), (\"guide.md\".to_string(), vec![\"docs/guide.md\".to_string()])].iter().cloned().collect(), lower_map: [(\"src/lib.rs\".to_string(), \"src/lib.rs\".to_string()), (\"src/util/helpers.rs\".to_string(), \"src/util/helpers.rs\".to_string()), (\"docs/guide.md\".to_string(), \"docs/guide.md\".to_string())].iter().cloned().collect(), excluded_files_set: std::collections::HashSet::new(), excluded_dirs: vec![\"vendor\".to_string()] }",
+    "&[]"
+   ],
+   "預期": "PathClass::Resolved(\"src/lib.rs\".to_string())"
+  },
+  {
+   "名字": "case_4",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"spec.md\"",
+    "\"vendor/x\"",
+    "&PathIndex { scanned_set: [\"src/lib.rs\", \"src/util/helpers.rs\", \"docs/guide.md\"].iter().map(|s| s.to_string()).collect(), scanned_sorted: vec![\"docs/guide.md\".to_string(), \"src/lib.rs\".to_string(), \"src/util/helpers.rs\".to_string()], basename_map: [(\"lib.rs\".to_string(), vec![\"src/lib.rs\".to_string()]), (\"helpers.rs\".to_string(), vec![\"src/util/helpers.rs\".to_string()]), (\"guide.md\".to_string(), vec![\"docs/guide.md\".to_string()])].iter().cloned().collect(), lower_map: [(\"src/lib.rs\".to_string(), \"src/lib.rs\".to_string()), (\"src/util/helpers.rs\".to_string(), \"src/util/helpers.rs\".to_string()), (\"docs/guide.md\".to_string(), \"docs/guide.md\".to_string())].iter().cloned().collect(), excluded_files_set: std::collections::HashSet::new(), excluded_dirs: vec![\"vendor\".to_string()] }",
+    "&[]"
+   ],
+   "預期": "PathClass::Excluded"
+  },
+  {
+   "名字": "case_5",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"spec.md\"",
+    "\"SRC/lib.rs\"",
+    "&PathIndex { scanned_set: [\"src/lib.rs\", \"src/util/helpers.rs\", \"docs/guide.md\"].iter().map(|s| s.to_string()).collect(), scanned_sorted: vec![\"docs/guide.md\".to_string(), \"src/lib.rs\".to_string(), \"src/util/helpers.rs\".to_string()], basename_map: [(\"lib.rs\".to_string(), vec![\"src/lib.rs\".to_string()]), (\"helpers.rs\".to_string(), vec![\"src/util/helpers.rs\".to_string()]), (\"guide.md\".to_string(), vec![\"docs/guide.md\".to_string()])].iter().cloned().collect(), lower_map: [(\"src/lib.rs\".to_string(), \"src/lib.rs\".to_string()), (\"src/util/helpers.rs\".to_string(), \"src/util/helpers.rs\".to_string()), (\"docs/guide.md\".to_string(), \"docs/guide.md\".to_string())].iter().cloned().collect(), excluded_files_set: std::collections::HashSet::new(), excluded_dirs: vec![\"vendor\".to_string()] }",
+    "&[]"
+   ],
+   "預期": "PathClass::CaseMismatch"
+  },
+  {
+   "名字": "case_6",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"docs/spec.md\"",
+    "\"lib.rs\"",
+    "&PathIndex { scanned_set: [\"src/lib.rs\", \"src/util/helpers.rs\", \"docs/guide.md\"].iter().map(|s| s.to_string()).collect(), scanned_sorted: vec![\"docs/guide.md\".to_string(), \"src/lib.rs\".to_string(), \"src/util/helpers.rs\".to_string()], basename_map: [(\"lib.rs\".to_string(), vec![\"src/lib.rs\".to_string()]), (\"helpers.rs\".to_string(), vec![\"src/util/helpers.rs\".to_string()]), (\"guide.md\".to_string(), vec![\"docs/guide.md\".to_string()])].iter().cloned().collect(), lower_map: [(\"src/lib.rs\".to_string(), \"src/lib.rs\".to_string()), (\"src/util/helpers.rs\".to_string(), \"src/util/helpers.rs\".to_string()), (\"docs/guide.md\".to_string(), \"docs/guide.md\".to_string())].iter().cloned().collect(), excluded_files_set: std::collections::HashSet::new(), excluded_dirs: vec![\"vendor\".to_string()] }",
+    "&[]"
+   ],
+   "預期": "PathClass::Resolved(\"src/lib.rs\".to_string())"
+  },
+  {
+   "名字": "case_7",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"docs/spec.md\"",
+    "\"util/helpers.rs\"",
+    "&PathIndex { scanned_set: [\"src/lib.rs\", \"src/util/helpers.rs\", \"docs/guide.md\"].iter().map(|s| s.to_string()).collect(), scanned_sorted: vec![\"docs/guide.md\".to_string(), \"src/lib.rs\".to_string(), \"src/util/helpers.rs\".to_string()], basename_map: [(\"lib.rs\".to_string(), vec![\"src/lib.rs\".to_string()]), (\"helpers.rs\".to_string(), vec![\"src/util/helpers.rs\".to_string()]), (\"guide.md\".to_string(), vec![\"docs/guide.md\".to_string()])].iter().cloned().collect(), lower_map: [(\"src/lib.rs\".to_string(), \"src/lib.rs\".to_string()), (\"src/util/helpers.rs\".to_string(), \"src/util/helpers.rs\".to_string()), (\"docs/guide.md\".to_string(), \"docs/guide.md\".to_string())].iter().cloned().collect(), excluded_files_set: std::collections::HashSet::new(), excluded_dirs: vec![\"vendor\".to_string()] }",
+    "&[]"
+   ],
+   "預期": "PathClass::Shorthand"
+  },
+  {
+   "名字": "case_8",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"docs/spec.md\"",
+    "\"lib\"",
+    "&PathIndex { scanned_set: [\"src/lib.rs\", \"src/util/helpers.rs\", \"docs/guide.md\"].iter().map(|s| s.to_string()).collect(), scanned_sorted: vec![\"docs/guide.md\".to_string(), \"src/lib.rs\".to_string(), \"src/util/helpers.rs\".to_string()], basename_map: [(\"lib.rs\".to_string(), vec![\"src/lib.rs\".to_string()]), (\"helpers.rs\".to_string(), vec![\"src/util/helpers.rs\".to_string()]), (\"guide.md\".to_string(), vec![\"docs/guide.md\".to_string()])].iter().cloned().collect(), lower_map: [(\"src/lib.rs\".to_string(), \"src/lib.rs\".to_string()), (\"src/util/helpers.rs\".to_string(), \"src/util/helpers.rs\".to_string()), (\"docs/guide.md\".to_string(), \"docs/guide.md\".to_string())].iter().cloned().collect(), excluded_files_set: std::collections::HashSet::new(), excluded_dirs: vec![\"vendor\".to_string()] }",
+    "&[]"
+   ],
+   "預期": "PathClass::Missing"
+  },
+  {
+   "名字": "case_9",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"docs/spec.md\"",
+    "\"lib.rs\"",
+    "&PathIndex { scanned_set: [\"a/lib.rs\", \"b/lib.rs\"].iter().map(|s| s.to_string()).collect(), scanned_sorted: vec![\"a/lib.rs\".to_string(), \"b/lib.rs\".to_string()], basename_map: [(\"lib.rs\".to_string(), vec![\"a/lib.rs\".to_string(), \"b/lib.rs\".to_string()])].iter().cloned().collect(), lower_map: [(\"a/lib.rs\".to_string(), \"a/lib.rs\".to_string()), (\"b/lib.rs\".to_string(), \"b/lib.rs\".to_string())].iter().cloned().collect(), excluded_files_set: std::collections::HashSet::new(), excluded_dirs: vec![] }",
+    "&[]"
+   ],
+   "預期": "PathClass::Ambiguous"
+  }
+ ]
+}
