@@ -1,0 +1,17 @@
+{
+ "函式": "collect_repo_snapshot",
+ "題": [
+  {
+   "名字": "nonexistent_repo_invalid_root",
+   "reqs": [3],
+   "參數": ["\"/nonexistent_zunftlink_test_repo_12345\""],
+   "預期": "Err(\"invalid_root\".to_string())"
+  },
+  {
+   "名字": "repo_is_file_not_directory",
+   "reqs": [3],
+   "參數": ["\"/dev/null\""],
+   "預期": "Err(\"invalid_root\".to_string())"
+  }
+ ]
+}

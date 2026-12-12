@@ -1,0 +1,49 @@
+{
+ "函式": "format_check_text",
+ "題": [
+  {
+   "名字": "empty_findings_exit_zero",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\".\"",
+    "&CheckOutput { exit_code: 0, summary: Summary { clean: 0, suspect: 0, orphan: 0, lost: 0, undecided: 0, added: 0, unlinked_specs: 0 }, added: vec![], findings: vec![] }"
+   ],
+   "預期": "\"repo: .\\nexit_code: 0\\nclean=0 suspect=0 orphan=0 lost=0 undecided=0 added=0 unlinked_specs=0\""
+  },
+  {
+   "名字": "single_suspect_finding",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"r\"",
+    "&CheckOutput { exit_code: 1, summary: Summary { clean: 2, suspect: 1, orphan: 0, lost: 0, undecided: 0, added: 0, unlinked_specs: 0 }, added: vec![], findings: vec![Verdict { spec_id: \"s1\".to_string(), kind: VerdictKind::Suspect, reason: \"hash changed\".to_string(), rule_id: \"R1\".to_string(), detail_targets: vec![] }] }"
+   ],
+   "預期": "\"repo: r\\nexit_code: 1\\nclean=2 suspect=1 orphan=0 lost=0 undecided=0 added=0 unlinked_specs=0\\n- s1 kind=Suspect rule=R1 reason=hash changed\""
+  },
+  {
+   "名字": "multiple_findings_clean_filtered",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"repo\"",
+    "&CheckOutput { exit_code: 1, summary: Summary { clean: 1, suspect: 0, orphan: 1, lost: 1, undecided: 0, added: 0, unlinked_specs: 0 }, added: vec![], findings: vec![Verdict { spec_id: \"clean_spec\".to_string(), kind: VerdictKind::Clean, reason: \"ok\".to_string(), rule_id: \"R0\".to_string(), detail_targets: vec![] }, Verdict { spec_id: \"orphan_spec\".to_string(), kind: VerdictKind::Orphan, reason: \"no link\".to_string(), rule_id: \"R2\".to_string(), detail_targets: vec![] }, Verdict { spec_id: \"lost_spec\".to_string(), kind: VerdictKind::Lost, reason: \"missing target\".to_string(), rule_id: \"R3\".to_string(), detail_targets: vec![] }] }"
+   ],
+   "預期": "\"repo: repo\\nexit_code: 1\\nclean=1 suspect=0 orphan=1 lost=1 undecided=0 added=0 unlinked_specs=0\\n- orphan_spec kind=Orphan rule=R2 reason=no link\\n- lost_spec kind=Lost rule=R3 reason=missing target\""
+  },
+  {
+   "名字": "added_and_unlinked_specs_nonzero",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"r\"",
+    "&CheckOutput { exit_code: 0, summary: Summary { clean: 0, suspect: 0, orphan: 0, lost: 0, undecided: 0, added: 3, unlinked_specs: 2 }, added: vec![\"a\".to_string(), \"b\".to_string(), \"c\".to_string()], findings: vec![] }"
+   ],
+   "預期": "\"repo: r\\nexit_code: 0\\nclean=0 suspect=0 orphan=0 lost=0 undecided=0 added=3 unlinked_specs=2\""
+  }
+ ]
+}

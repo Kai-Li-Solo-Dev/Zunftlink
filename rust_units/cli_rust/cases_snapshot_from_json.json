@@ -1,0 +1,75 @@
+{
+ "函式": "snapshot_from_json",
+ "題": [
+  {
+   "名字": "not_json",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"not json\""
+   ],
+   "預期": "Err(\"invalid_baseline_json\".to_string())"
+  },
+  {
+   "名字": "wrong_schema_version",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"{\\\"schema_version\\\":\\\"1.0\\\"}\""
+   ],
+   "預期": "Err(\"invalid_baseline_json\".to_string())"
+  },
+  {
+   "名字": "missing_rule_provenance",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"{\\\"schema_version\\\":\\\"2.0\\\",\\\"present_targets\\\":[],\\\"unreadable_targets\\\":[],\\\"coverage\\\":{\\\"total_walked_files\\\":0,\\\"scanned_files\\\":[],\\\"ignored_other_files\\\":[],\\\"excluded_files\\\":[],\\\"unreadable_files\\\":[]},\\\"links\\\":[]}\""
+   ],
+   "預期": "Err(\"invalid_baseline_json\".to_string())"
+  },
+  {
+   "名字": "missing_links_array",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"{\\\"schema_version\\\":\\\"2.0\\\",\\\"rule_provenance\\\":\\\"\\\",\\\"present_targets\\\":[],\\\"unreadable_targets\\\":[],\\\"coverage\\\":{\\\"total_walked_files\\\":0,\\\"scanned_files\\\":[],\\\"ignored_other_files\\\":[],\\\"excluded_files\\\":[],\\\"unreadable_files\\\":[]}}\""
+   ],
+   "預期": "Err(\"invalid_baseline_json\".to_string())"
+  },
+  {
+   "名字": "valid_empty_snapshot",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"{\\\"schema_version\\\":\\\"2.0\\\",\\\"rule_provenance\\\":\\\"\\\",\\\"present_targets\\\":[],\\\"unreadable_targets\\\":[],\\\"coverage\\\":{\\\"total_walked_files\\\":0,\\\"scanned_files\\\":[],\\\"ignored_other_files\\\":[],\\\"excluded_files\\\":[],\\\"unreadable_files\\\":[]},\\\"links\\\":[]}\""
+   ],
+   "預期": "Ok(Snapshot { rule_provenance: \"\".to_string(), links: vec![], present_targets: vec![], unreadable_targets: vec![], coverage: Coverage { total_walked_files: 0, scanned_files: vec![], ignored_other_files: vec![], excluded_files: vec![], unreadable_files: vec![] } })"
+  },
+  {
+   "名字": "valid_snapshot_with_link_and_null_fingerprint",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"{\\\"schema_version\\\":\\\"2.0\\\",\\\"rule_provenance\\\":\\\"x\\\",\\\"present_targets\\\":[\\\"t\\\"],\\\"unreadable_targets\\\":[],\\\"coverage\\\":{\\\"total_walked_files\\\":1,\\\"scanned_files\\\":[\\\"a.md\\\"],\\\"ignored_other_files\\\":[],\\\"excluded_files\\\":[],\\\"unreadable_files\\\":[]},\\\"links\\\":[{\\\"spec_id\\\":\\\"s1\\\",\\\"spec_uri\\\":\\\"u\\\",\\\"status\\\":\\\"linked\\\",\\\"rule_id\\\":\\\"R\\\",\\\"spec_hash\\\":null,\\\"targets\\\":[{\\\"target_id\\\":\\\"t1\\\",\\\"uri\\\":\\\"t\\\",\\\"kind\\\":\\\"fn\\\",\\\"fingerprint\\\":null}],\\\"missing_refs\\\":[],\\\"unresolved_refs\\\":[\\\"miss\\\"]}]}\""
+   ],
+   "預期": "Ok(Snapshot { rule_provenance: \"x\".to_string(), links: vec![LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"u\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"R\".to_string()), spec_hash: None, targets: vec![TargetRecord { target_id: \"t1\".to_string(), uri: \"t\".to_string(), kind: \"fn\".to_string(), fingerprint: None }], missing_refs: vec![], unresolved_refs: vec![\"miss\".to_string()] }], present_targets: vec![\"t\".to_string()], unreadable_targets: vec![], coverage: Coverage { total_walked_files: 1, scanned_files: vec![\"a.md\".to_string()], ignored_other_files: vec![], excluded_files: vec![], unreadable_files: vec![] } })"
+  },
+  {
+   "名字": "missing_coverage_total_walked_files_invalid",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"{\\\"schema_version\\\":\\\"2.0\\\",\\\"rule_provenance\\\":\\\"p\\\",\\\"links\\\":[],\\\"present_targets\\\":[],\\\"unreadable_targets\\\":[],\\\"coverage\\\":{\\\"scanned_files\\\":[],\\\"ignored_other_files\\\":[],\\\"excluded_files\\\":[],\\\"unreadable_files\\\":[]}}\""
+   ],
+   "預期": "Err(\"invalid_baseline_json\".to_string())"
+  }
+ ]
+}

@@ -1,4 +1,0 @@
-language: python
-mode: direct
-writer: config
-structure_map: ../../structure_map.md

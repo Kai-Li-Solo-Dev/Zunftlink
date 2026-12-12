@@ -1,0 +1,71 @@
+{
+ "函式": "require_strings",
+ "題": [
+  {
+   "名字": "valid string array",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&json!({\"k\":[\"a\",\"b\"]})",
+    "\"k\""
+   ],
+   "預期": "Ok(vec![\"a\".to_string(), \"b\".to_string()])"
+  },
+  {
+   "名字": "valid empty array",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&json!({\"k\":[]})",
+    "\"k\""
+   ],
+   "預期": "Ok(Vec::<String>::new())"
+  },
+  {
+   "名字": "missing key",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&json!({})",
+    "\"k\""
+   ],
+   "預期": "Err(\"invalid_baseline_json\".to_string())"
+  },
+  {
+   "名字": "wrong type string not array",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&json!({\"k\":\"a\"})",
+    "\"k\""
+   ],
+   "預期": "Err(\"invalid_baseline_json\".to_string())"
+  },
+  {
+   "名字": "array element wrong type number",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&json!({\"k\":[\"a\",2]})",
+    "\"k\""
+   ],
+   "預期": "Err(\"invalid_baseline_json\".to_string())"
+  },
+  {
+   "名字": "array element wrong type null",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&json!({\"k\":[\"a\", null]})",
+    "\"k\""
+   ],
+   "預期": "Err(\"invalid_baseline_json\".to_string())"
+  }
+ ]
+}

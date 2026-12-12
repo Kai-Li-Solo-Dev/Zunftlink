@@ -1,0 +1,17 @@
+{
+ "函式": "parse_repo_files",
+ "題": [
+  {
+   "名字": "empty_ledger_returns_empty_collections",
+   "reqs": [3],
+   "參數": ["\".\"", "&ScopeLedger::default()"],
+   "預期": "(Vec::<Part>::new(), Vec::<Part>::new(), HashMap::<String, String>::new(), HashMap::<String, String>::new(), Vec::<String>::new(), Vec::<String>::new())"
+  },
+  {
+   "名字": "missing_file_moves_to_unreadable",
+   "reqs": [3],
+   "參數": ["\"/nonexistent/repo_xyz\"", "&ScopeLedger { scanned_files: vec![\"a.md\".to_string()], spec_files: vec![\"a.md\".to_string()], ..Default::default() }"],
+   "預期": "(Vec::<Part>::new(), Vec::<Part>::new(), HashMap::<String, String>::new(), HashMap::<String, String>::new(), Vec::<String>::new(), vec![\"a.md\".to_string()])"
+  }
+ ]
+}

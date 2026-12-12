@@ -1,8 +1,0 @@
-import ast
-import re
-
-from model import norm_hash, disambiguate_fqns, make_part
-
-PY_NUM_PATTERN = r"\b\d+(?:\.\d+)?\b"
-PY_CONST_PREFIXES = ("FACTORY_", "VALID_", "DEFAULT_")
-PY_MAX_LITERALS = 12
