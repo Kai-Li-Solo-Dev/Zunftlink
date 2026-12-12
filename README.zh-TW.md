@@ -33,6 +33,17 @@ zunftlink clear .             # 4. 清除基準檔
 
 > 結束碼 `0` 代表既有已連結的規格都已證明一致；尚未建立連結的規格請查看 `counts.unlinked_specs` 與 `counts.added`。
 
+## GitHub Actions
+
+<!-- @link: Cargo.toml -->
+```yaml
+- uses: actions/checkout@v4
+- uses: Kai-Li-Solo-Dev/Zunftlink@v0.2.3
+  with:
+    path: .
+    command: check
+```
+
 ## 5 種判定結果（Verdicts）
 
 | 判定 | 意義 |

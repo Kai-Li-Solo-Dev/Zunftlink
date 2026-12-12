@@ -1,0 +1,4 @@
+[scope]
+spec_globs = ["README.md", "README.zh-TW.md"]
+placeholder_prefixes = ["src/config.py", "example/", "vendor/", "generated/", ".zunftlink.json"]
+exclude_files = ["NOTES.md", "structure_map.md"]

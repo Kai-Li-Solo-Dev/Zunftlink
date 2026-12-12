@@ -46,6 +46,16 @@ jobs:
           test "$CODE" -eq 1
           "$BIN" clear "$TMP"
           rm -rf "$TMP"
+      - name: Check spec / README drift with Zunftlink
+        uses: Kai-Li-Solo-Dev/Zunftlink@v0.2.3
+        with:
+          path: .
+          command: check
+      - name: Check env vars with Zunenv
+        uses: Kai-Li-Solo-Dev/Zunenv@v0.3.1
+        with:
+          path: .
+          mode: cli
 
   cross-platform:
     strategy:

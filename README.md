@@ -44,6 +44,17 @@ zunftlink guide . --all
 zunftlink clear .
 ```
 
+## GitHub Actions
+
+<!-- @link: Cargo.toml -->
+```yaml
+- uses: actions/checkout@v4
+- uses: Kai-Li-Solo-Dev/Zunftlink@v0.2.3
+  with:
+    path: .
+    command: check
+```
+
 ## Explicit Directives in Markdown Specs
 
 - Link a prose rule explicitly to a code symbol or file:
