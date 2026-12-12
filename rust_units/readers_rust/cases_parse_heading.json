@@ -1,0 +1,125 @@
+{
+ "函式": "parse_heading",
+ "題": [
+  {
+   "名字": "H1 basic",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"# Intro\""
+   ],
+   "預期": "Some((1, \"Intro\".to_string()))"
+  },
+  {
+   "名字": "H2 basic",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"## Details\""
+   ],
+   "預期": "Some((2, \"Details\".to_string()))"
+  },
+  {
+   "名字": "H4 basic",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"#### Deep\""
+   ],
+   "預期": "Some((4, \"Deep\".to_string()))"
+  },
+  {
+   "名字": "H5 too deep",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"##### Too deep\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "no heading",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"no heading\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "no space after hash",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"#NoSpace\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "leading whitespace",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"   # Indented\""
+   ],
+   "預期": "Some((1, \"Indented\".to_string()))"
+  },
+  {
+   "名字": "trailing spaces",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"# Title   \""
+   ],
+   "預期": "Some((1, \"Title\".to_string()))"
+  },
+  {
+   "名字": "empty string",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "only hashes",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"####\""
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "extra spaces after hash",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"#   Spaced   \""
+   ],
+   "預期": "Some((1, \"Spaced\".to_string()))"
+  },
+  {
+   "名字": "tab after hash",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"#\\tTitle\""
+   ],
+   "預期": "None"
+  }
+ ]
+}

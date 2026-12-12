@@ -1,0 +1,115 @@
+{
+ "函式": "extract_inline_links",
+ "題": [
+  {
+   "名字": "inline link basic",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"[docs](docs/guide.md)\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "vec![\"docs/guide.md\".to_string()]"
+  },
+  {
+   "名字": "http filtered",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"[x](https://example.com)\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "vec![] as Vec<String>"
+  },
+  {
+   "名字": "anchor filtered",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"[x](#anchor)\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "vec![] as Vec<String>"
+  },
+  {
+   "名字": "fragment stripped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"[x](a.md#frag)\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "vec![\"a.md\".to_string()]"
+  },
+  {
+   "名字": "reference resolved",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"[x][ref]\"",
+    "&[(\"ref\".to_string(), \"b.md\".to_string())]"
+   ],
+   "預期": "vec![\"b.md\".to_string()]"
+  },
+  {
+   "名字": "reference unresolved",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"[x][missing]\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "vec![] as Vec<String>"
+  },
+  {
+   "名字": "multiple links",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"[a](a.md) and [b](b.md)\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "vec![\"a.md\".to_string(), \"b.md\".to_string()]"
+  },
+  {
+   "名字": "empty line",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "vec![] as Vec<String>"
+  },
+  {
+   "名字": "mailto filtered",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"[x](mailto:a@b.com)\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "vec![] as Vec<String>"
+  },
+  {
+   "名字": "no links",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"no links here\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "vec![] as Vec<String>"
+  }
+ ]
+}

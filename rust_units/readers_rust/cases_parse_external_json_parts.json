@@ -1,0 +1,89 @@
+{
+ "函式": "parse_external_json_parts",
+ "題": [
+  {
+   "名字": "valid_wrapped_parts_json",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"a.go\"",
+    "PartSide::Code",
+    "\"{\\\"parts\\\":[{\\\"id\\\":\\\"a.go::Main\\\",\\\"start_line\\\":1,\\\"end_line\\\":3,\\\"norm_hash\\\":\\\"0123456789ab\\\",\\\"symbols\\\":[\\\"Main\\\"]}]}\""
+   ],
+   "預期": "Ok(vec![Part { id: \"a.go::Main\".into(), uri: \"a.go\".into(), side: PartSide::Code, start_line: 1, end_line: 3, norm_hash: \"0123456789ab\".into(), section_role: SectionRole::Active, symbols: vec![\"Main\".into()], literals: vec![], paths: vec![], explicit_links: vec![] }])"
+  },
+  {
+   "名字": "malformed_json_returns_adapter_error",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"a.go\"",
+    "PartSide::Code",
+    "\"{broken\""
+   ],
+   "預期": "Err(\"adapter_error\".to_string())"
+  },
+  {
+   "名字": "invalid_hash_returns_adapter_error",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"a.go\"",
+    "PartSide::Code",
+    "\"[{\\\"id\\\":\\\"a.go::Main\\\",\\\"start_line\\\":1,\\\"end_line\\\":2,\\\"norm_hash\\\":\\\"BAD\\\"}]\""
+   ],
+   "預期": "Err(\"adapter_error\".to_string())"
+  },
+  {
+   "名字": "bare_array_format_valid",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"a.go\"",
+    "PartSide::Code",
+    "\"[{\\\"id\\\":\\\"a.go::F\\\",\\\"start_line\\\":2,\\\"end_line\\\":2,\\\"norm_hash\\\":\\\"abcdef012345\\\"}]\""
+   ],
+   "預期": "Ok(vec![Part { id: \"a.go::F\".into(), uri: \"a.go\".into(), side: PartSide::Code, start_line: 2, end_line: 2, norm_hash: \"abcdef012345\".into(), section_role: SectionRole::Active, symbols: vec![], literals: vec![], paths: vec![], explicit_links: vec![] }])"
+  },
+  {
+   "名字": "zero_start_line_rejected",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"a.go\"",
+    "PartSide::Code",
+    "\"[{\\\"id\\\":\\\"a.go::F\\\",\\\"start_line\\\":0,\\\"end_line\\\":2,\\\"norm_hash\\\":\\\"abcdef012345\\\"}]\""
+   ],
+   "預期": "Err(\"adapter_error\".to_string())"
+  },
+  {
+   "名字": "end_before_start_rejected",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"a.go\"",
+    "PartSide::Code",
+    "\"[{\\\"id\\\":\\\"a.go::F\\\",\\\"start_line\\\":5,\\\"end_line\\\":2,\\\"norm_hash\\\":\\\"abcdef012345\\\"}]\""
+   ],
+   "預期": "Err(\"adapter_error\".to_string())"
+  },
+  {
+   "名字": "empty_id_rejected",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"a.go\"",
+    "PartSide::Code",
+    "\"[{\\\"id\\\":\\\"\\\",\\\"start_line\\\":1,\\\"end_line\\\":2,\\\"norm_hash\\\":\\\"abcdef012345\\\"}]\""
+   ],
+   "預期": "Err(\"adapter_error\".to_string())"
+  }
+ ]
+}

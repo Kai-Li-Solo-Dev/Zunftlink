@@ -1,0 +1,71 @@
+{
+ "函式": "py_item_header",
+ "題": [
+  {
+   "名字": "def_function",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"def foo(x):\"",
+    "0"
+   ],
+   "預期": "Some((\"def\", \"foo\".to_string()))"
+  },
+  {
+   "名字": "async_def_function",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"async def bar():\"",
+    "4"
+   ],
+   "預期": "Some((\"def\", \"bar\".to_string()))"
+  },
+  {
+   "名字": "class_def",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"class Client(Base):\"",
+    "0"
+   ],
+   "預期": "Some((\"class\", \"Client\".to_string()))"
+  },
+  {
+   "名字": "top_level_const",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"MAX_SIZE = 10\"",
+    "0"
+   ],
+   "預期": "Some((\"const\", \"MAX_SIZE\".to_string()))"
+  },
+  {
+   "名字": "nested_const_ignored",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"MAX_SIZE = 10\"",
+    "4"
+   ],
+   "預期": "None"
+  },
+  {
+   "名字": "plain_stmt_none",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"x = 1\"",
+    "0"
+   ],
+   "預期": "None"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "函式": "disambiguate_fqns",
+ "題": [
+  {
+   "名字": "空陣列",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[]"
+   ],
+   "預期": "Vec::<String>::new()"
+  },
+  {
+   "名字": "單一元素",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"a\".to_string()]"
+   ],
+   "預期": "vec![\"a\".to_string()]"
+  },
+  {
+   "名字": "重複元素保留順序與編號",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"a\".to_string(), \"b\".to_string(), \"a\".to_string(), \"a\".to_string()]"
+   ],
+   "預期": "vec![\"a\".to_string(), \"b\".to_string(), \"a#2\".to_string(), \"a#3\".to_string()]"
+  },
+  {
+   "名字": "第二次出現",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"x\".to_string(), \"x\".to_string()]"
+   ],
+   "預期": "vec![\"x\".to_string(), \"x#2\".to_string()]"
+  },
+  {
+   "名字": "多組交錯重複",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"b\".to_string(), \"a\".to_string(), \"b\".to_string(), \"a\".to_string(), \"b\".to_string()]"
+   ],
+   "預期": "vec![\"b\".to_string(), \"a\".to_string(), \"b#2\".to_string(), \"a#2\".to_string(), \"b#3\".to_string()]"
+  }
+ ]
+}

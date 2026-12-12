@@ -1,0 +1,165 @@
+{
+ "函式": "classify_heading_role",
+ "題": [
+  {
+   "名字": "Changelog轉Snapshot",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"Changelog\""
+   ],
+   "預期": "SectionRole::Snapshot"
+  },
+  {
+   "名字": "Release_Notes轉Snapshot",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"Release Notes\""
+   ],
+   "預期": "SectionRole::Snapshot"
+  },
+  {
+   "名字": "History轉Snapshot",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"History\""
+   ],
+   "預期": "SectionRole::Snapshot"
+  },
+  {
+   "名字": "Migration_Log轉Snapshot",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"Migration Log\""
+   ],
+   "預期": "SectionRole::Snapshot"
+  },
+  {
+   "名字": "Snapshot轉Snapshot",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"Snapshot\""
+   ],
+   "預期": "SectionRole::Snapshot"
+  },
+  {
+   "名字": "大小寫不敏感",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"RELEASE NOTES\""
+   ],
+   "預期": "SectionRole::Snapshot"
+  },
+  {
+   "名字": "Snapshot優先於Reference",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"Changelog and License\""
+   ],
+   "預期": "SectionRole::Snapshot"
+  },
+  {
+   "名字": "Reference轉Reference",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"Reference\""
+   ],
+   "預期": "SectionRole::Reference"
+  },
+  {
+   "名字": "Appendix轉Reference",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"Appendix\""
+   ],
+   "預期": "SectionRole::Reference"
+  },
+  {
+   "名字": "Glossary轉Reference",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"Glossary\""
+   ],
+   "預期": "SectionRole::Reference"
+  },
+  {
+   "名字": "Credits轉Reference",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"Credits\""
+   ],
+   "預期": "SectionRole::Reference"
+  },
+  {
+   "名字": "Acknowledgements轉Reference",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"Acknowledgements\""
+   ],
+   "預期": "SectionRole::Reference"
+  },
+  {
+   "名字": "License轉Reference",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"License\""
+   ],
+   "預期": "SectionRole::Reference"
+  },
+  {
+   "名字": "Introduction轉Active",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"Introduction\""
+   ],
+   "預期": "SectionRole::Active"
+  },
+  {
+   "名字": "空字串轉Active",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"\""
+   ],
+   "預期": "SectionRole::Active"
+  },
+  {
+   "名字": "片語包含History即Snapshot",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"some history section\""
+   ],
+   "預期": "SectionRole::Snapshot"
+  }
+ ]
+}

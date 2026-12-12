@@ -1,0 +1,105 @@
+{
+ "函式": "extract_backtick_spans",
+ "題": [
+  {
+   "名字": "path token",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"`main.py`\""
+   ],
+   "預期": "(vec![\"main.py\".to_string()], vec![], vec![])"
+  },
+  {
+   "名字": "literal flag",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"`--verbose`\""
+   ],
+   "預期": "(vec![], vec![], vec![\"--verbose\".to_string()])"
+  },
+  {
+   "名字": "literal upper",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"`MAX_SIZE`\""
+   ],
+   "預期": "(vec![], vec![], vec![\"MAX_SIZE\".to_string()])"
+  },
+  {
+   "名字": "symbol dotted",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"`foo.bar`\""
+   ],
+   "預期": "(vec![], vec![\"foo.bar\".to_string()], vec![])"
+  },
+  {
+   "名字": "symbol simple",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"`foo`\""
+   ],
+   "預期": "(vec![], vec![\"foo\".to_string()], vec![])"
+  },
+  {
+   "名字": "empty",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"\""
+   ],
+   "預期": "(vec![], vec![], vec![])"
+  },
+  {
+   "名字": "no backticks",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"no backticks\""
+   ],
+   "預期": "(vec![], vec![], vec![])"
+  },
+  {
+   "名字": "path with slash",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"`src/lib.rs`\""
+   ],
+   "預期": "(vec![\"src/lib.rs\".to_string()], vec![], vec![])"
+  },
+  {
+   "名字": "numeric ignored",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"`123`\""
+   ],
+   "預期": "(vec![], vec![], vec![])"
+  },
+  {
+   "名字": "multiple tokens",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"`a` and `b.py`\""
+   ],
+   "預期": "(vec![\"b.py\".to_string()], vec![\"a\".to_string()], vec![])"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "函式": "rs_item_header",
+ "題": [
+  {
+   "名字": "pub_fn",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"pub fn run(x: i32) {\""
+   ],
+   "預期": "Some((\"fn\", \"run\".to_string()))"
+  },
+  {
+   "名字": "pub_crate_async_fn",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"pub(crate) async fn fetch() {\""
+   ],
+   "預期": "Some((\"fn\", \"fetch\".to_string()))"
+  },
+  {
+   "名字": "struct_item",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"pub struct Config {\""
+   ],
+   "預期": "Some((\"struct\", \"Config\".to_string()))"
+  },
+  {
+   "名字": "impl_type",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"impl Client {\""
+   ],
+   "預期": "Some((\"impl\", \"Client\".to_string()))"
+  },
+  {
+   "名字": "const_item",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"pub const MAX: usize = 5;\""
+   ],
+   "預期": "Some((\"const\", \"MAX\".to_string()))"
+  },
+  {
+   "名字": "plain_let_none",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"let x = 1;\""
+   ],
+   "預期": "None"
+  }
+ ]
+}

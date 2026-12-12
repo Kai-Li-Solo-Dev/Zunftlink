@@ -1,0 +1,125 @@
+{
+ "函式": "extract_explicit_links",
+ "題": [
+  {
+   "名字": "擷取單一 @link",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"<!-- @link: src/lib.rs -->\".to_string()]"
+   ],
+   "預期": "(vec![\"src/lib.rs\".to_string()], false)"
+  },
+  {
+   "名字": "偵測 @ignore",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"<!-- @ignore -->\".to_string()]"
+   ],
+   "預期": "(vec![] as Vec<String>, true)"
+  },
+  {
+   "名字": "無標記行回傳空且未忽略",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"hello\".to_string()]"
+   ],
+   "預期": "(vec![] as Vec<String>, false)"
+  },
+  {
+   "名字": "多個 @link 保持順序",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"<!-- @link: a.md -->\".to_string(), \"<!-- @link: b.md -->\".to_string()]"
+   ],
+   "預期": "(vec![\"a.md\".to_string(), \"b.md\".to_string()], false)"
+  },
+  {
+   "名字": "@ignore 與 @link 同時存在",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"<!-- @ignore -->\".to_string(), \"<!-- @link: x -->\".to_string()]"
+   ],
+   "預期": "(vec![\"x\".to_string()], true)"
+  },
+  {
+   "名字": "@link 內容前後空白被 trim",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"<!-- @link:   spaced.md   -->\".to_string()]"
+   ],
+   "預期": "(vec![\"spaced.md\".to_string()], false)"
+  },
+  {
+   "名字": "多行中 @ignore 影響整體",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"<!-- @link: a -->\".to_string(), \"<!-- @ignore -->\".to_string(), \"<!-- @link: b -->\".to_string()]"
+   ],
+   "預期": "(vec![\"a\".to_string(), \"b\".to_string()], true)"
+  },
+  {
+   "名字": "空 @link 內容仍 push 空字串",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"<!-- @link: -->\".to_string()]"
+   ],
+   "預期": "(vec![\"\".to_string()], false)"
+  },
+  {
+   "名字": "@link 後有額外文字仍擷取",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"<!-- @link: a --> extra\".to_string()]"
+   ],
+   "預期": "(vec![\"a\".to_string()], false)"
+  },
+  {
+   "名字": "重複 @link 不去重",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"<!-- @link: a -->\".to_string(), \"<!-- @link: a -->\".to_string()]"
+   ],
+   "預期": "(vec![\"a\".to_string(), \"a\".to_string()], false)"
+  },
+  {
+   "名字": "@ignore 後有額外文字仍偵測",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"<!-- @ignore --> extra\".to_string()]"
+   ],
+   "預期": "(vec![] as Vec<String>, true)"
+  },
+  {
+   "名字": "@link 與 @ignore 順序不影響忽略旗標",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"<!-- @link: a -->\".to_string(), \"<!-- @ignore -->\".to_string()]"
+   ],
+   "預期": "(vec![\"a\".to_string()], true)"
+  }
+ ]
+}

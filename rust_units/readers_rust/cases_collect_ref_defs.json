@@ -1,0 +1,85 @@
+{
+ "函式": "collect_ref_defs",
+ "題": [
+  {
+   "名字": "basic ref def",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"[ref]: b.md\".to_string()]"
+   ],
+   "預期": "vec![(\"ref\".to_string(), \"b.md\".to_string())]"
+  },
+  {
+   "名字": "multiple ref defs",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"[a]: a.md\".to_string(), \"[b]: b.md\".to_string()]"
+   ],
+   "預期": "vec![(\"a\".to_string(), \"a.md\".to_string()), (\"b\".to_string(), \"b.md\".to_string())]"
+  },
+  {
+   "名字": "ignore non-matching lines",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"hello\".to_string(), \"[ref]: b.md\".to_string()]"
+   ],
+   "預期": "vec![(\"ref\".to_string(), \"b.md\".to_string())]"
+  },
+  {
+   "名字": "ignore missing colon",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"[ref] b.md\".to_string()]"
+   ],
+   "預期": "vec![] as Vec<(String, String)>"
+  },
+  {
+   "名字": "ignore colon before bracket",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"[ref: b.md]\".to_string()]"
+   ],
+   "預期": "vec![] as Vec<(String, String)>"
+  },
+  {
+   "名字": "leading whitespace",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"   [ref]: b.md\".to_string()]"
+   ],
+   "預期": "vec![(\"ref\".to_string(), \"b.md\".to_string())]"
+  },
+  {
+   "名字": "empty lines",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"\".to_string(), \"[ref]: b.md\".to_string()]"
+   ],
+   "預期": "vec![(\"ref\".to_string(), \"b.md\".to_string())]"
+  },
+  {
+   "名字": "whitespace around id and url",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"[ ref ]:  b.md  \".to_string()]"
+   ],
+   "預期": "vec![(\"ref\".to_string(), \"b.md\".to_string())]"
+  }
+ ]
+}
