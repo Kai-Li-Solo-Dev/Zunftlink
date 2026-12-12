@@ -1,16 +1,16 @@
 # Zunftlink
 
-**Type-checker for Specs** — a fast, deterministic, zero-LLM Spec ↔ Code drift checker for existing repositories.
+**Type-checker for Specs** — a fast, deterministic, zero-LLM Spec ↔ Code drift checker compiled into a single static Rust binary.
 
-Specs and code inevitably drift apart: code changes while the spec stays stale, symbols get renamed, or defaults silently shift. `zunftlink` scans your existing Markdown / config specs and Python / Rust / TOML code in milliseconds, maintains a persistent logical-FQN Link Map (`.zunftlink.json`), and flags exact `suspect` and `orphan` drifts — without forcing you to rewrite your specs or adopt a heavy agent framework.
+Specs and code inevitably drift apart: code changes while the spec stays stale, symbols get renamed, or defaults silently shift. `zunftlink` scans your existing Markdown / TOML specs and Python / Rust / TOML code in milliseconds, maintains a byte-deterministic logical-FQN Link Map (`.zunftlink.json`), and emits fail-closed verdicts (`Clean`, `Suspect`, `Orphan`, `Lost`, `Undecided`) — without forcing you to rewrite your specs or adopt an LLM in the check loop.
 
 ## Why Zunftlink?
 
-- **Zero LLM in the core, zero runtime dependencies** — pure Python stdlib (Python ≥ 3.11), deterministic output, millisecond scans.
+- **Single static Rust binary, zero LLM in the core** — deterministic output, millisecond scans (`15 ms`–`285 ms` on real repositories).
+- **Fail-closed `Clean` (proven, never defaulted)** — `core_verdict` emits `Clean` only when both ends exist, neither endpoint is unreadable, `missing_refs` and `unresolved_refs` are empty, target sets match, and every 12-hex fingerprint matches.
+- **Closed file coverage** — every walked file lands in exactly one bucket (`scanned_files`, `ignored_other_files`, `excluded_files`, `unreadable_files`); broken symlinks, oversized files, and disguised binaries produce `Undecided`, never crashes or false `Orphan`s.
 - **Immune to formatting & line shifts** — identity is keyed strictly by logical FQN (never line numbers), and hashes collapse whitespace (`norm_hash`).
-- **No silent orphans** — renamed or deleted symbols/sections are explicitly flagged as `orphan_code` / `orphan_spec` / `orphan_both`.
-- **Auto-Paste Packets** — `zunftlink check --json` emits paired spec + code slices only for `suspect` links, ready for humans or any AI assistant.
-- **Day-0 onboarding with Fix Guides** — `zunftlink guide` surfaces only high-value unlinked rules with Top-5 candidate symbols so you (or your AI) can progressively add `<!-- @link: file::symbol -->` or `<!-- @ignore -->`.
+- **Day-0 onboarding with Fix Guides** — `zunftlink guide` surfaces high-value unlinked rules (normative & numeric-limit, English + Chinese) with Top-K candidate symbols so you or your AI can progressively add `<!-- @link: file::symbol -->` or `<!-- @ignore -->`.
 
 ## Installation
 
@@ -18,10 +18,10 @@ Specs and code inevitably drift apart: code changes while the spec stays stale, 
 pip install zunftlink
 ```
 
-Or install from source:
+Or build from source with Rust (`cargo`):
 
 ```bash
-pip install -e .
+cargo build --release
 ```
 
 ## Quick Start
@@ -31,23 +31,22 @@ pip install -e .
 zunftlink scan .
 
 # 2. After editing code or specs, check for drift or orphans
-#    Exit code: 0 = clean, 1 = suspect or orphan found, 2 = no baseline
+#    Exit code: 0 = all proven clean, 1 = non-clean verdict found, 2 = error / pre-gate block
 zunftlink check .
 zunftlink check . --json
 
 # 3. Get a compact Fix Guide for high-value unlinked spec rules
 zunftlink guide .
-zunftlink guide . --file docs/limits.md --max 15
+zunftlink guide . --max-items 15 --top-k 5
 zunftlink guide . --all
 
-# 4. Acknowledge a resolved drift (single spec or full baseline)
-zunftlink clear . --id "spec:docs/limits.md::Limits"
+# 4. Clear the baseline (.zunftlink.json)
 zunftlink clear .
 ```
 
 ## Explicit Directives in Markdown Specs
 
-- Link a prose rule explicitly to a code symbol:
+- Link a prose rule explicitly to a code symbol or file:
   ```markdown
   <!-- @link: src/config.py::Limits -->
   Connection pool defaults to 100 max connections.
@@ -59,40 +58,42 @@ zunftlink clear .
 
 ## Optional Configuration (`zunftlink.toml`)
 
-`zunftlink` works out of the box with universal defaults. To customize spec globs or extend exclusions, add a `zunftlink.toml` at your repo root:
+`zunftlink` works out of the box with universal build/VCS defaults (`.git`, `node_modules`, `target`, `dist`, `build`, `__pycache__`, `.venv`, `LICENSE*`, `CHANGELOG*`, and `.zunftlink.json` self-exclusion). Repo-specific exclusions live in `zunftlink.toml`:
 
 ```toml
 [zunftlink]
 spec_globs = ["*.md", "docs/**/*.md", "*.toml.example"]
 exclude_dirs = ["vendor", "generated"]
 exclude_files = ["NOTES.md"]
+placeholder_prefixes = ["example/"]
 max_depth = 6
 ```
 
-`exclude_dirs` and `exclude_files` extend the built-in universal exclusions (`.git`, `node_modules`, `target`, `dist`, `build`, `__pycache__`, `.venv`, `tests`, `LICENSE*`, `CHANGELOG*`, etc.).
+## Architecture (v0.2 Rust Core + Swappable Adapters)
 
-## Architecture
+Two-part architecture built from 7 cohesive Rust units (inspired by SCIP, Doorstop Suspect Links, and SARIF 2.1.0):
 
-3-layer architecture built around a shared `model` contract (inspired by SCIP, Doorstop Suspect Links, and SARIF 2.1.0):
+1. **Fixed Core (`rust_units/core_verdict/core_verdict.rs`)** — zero-I/O fail-closed verdict engine (`core_check`), 3 snapshot pre-gates (own-output leak, rule provenance, closed coverage accounting), and 5 per-link correctness gates.
+2. **Scope Adapter (`rust_units/scope_rust/scope_rust.rs`)** — `.gitignore`-aware file ledger (`ignore` crate), `zunftlink.toml` loader, `rule_provenance` digest, and resilience guards.
+3. **Readers Adapter (`rust_units/readers_rust/readers_rust.rs`)** — built-in pure-Rust readers (Markdown, TOML, Python, Rust) plus external stdin/stdout JSON reader socket.
+4. **Path Resolver (`rust_units/path_resolver_rust/path_resolver_rust.rs`)** — O(1) pre-indexed `PathIndex` and closed 5-bucket `RefBuckets` classifier (`resolved`, `excluded`, `placeholder`, `unresolved`, `missing`).
+5. **Deterministic Linker (`rust_units/linker_rust/linker_rust.rs`)** — 5-tier spec-to-code matching (`explicit`, `qualified`, `colocated`, `unique`, `file_ref`) and bidirectional `present_targets` / `uncovered_targets` accounting.
+6. **Fix Guide (`rust_units/guide_rust/guide_rust.rs`)** — satellite bilingual rule detector, Top-K candidate ranker, and compact Markdown renderer (never affects `check` verdicts).
+7. **Thin CLI & Store (`rust_units/cli_rust/cli_rust.rs`, `src/main.rs`)** — `scan`, `check`, `guide`, `clear`, byte-deterministic v2.0 `.zunftlink.json` Store, and `0`/`1`/`2` exit codes.
 
-1. **Shared Contract (`model.py`)** — `Part`, `Link`, `Packet` constructors/validators, `norm_hash`, deterministic ordinal `#2` FQN disambiguation.
-2. **Layer 1 — Moveable Format Readers** (`readers_spec.py`, `reader_python.py`, `reader_rust.py`, `reader_toml.py`) — pure, zero-I/O adapters depending only on `model`.
-3. **Layer 2 — Core Engines** (`linker.py`, `core_diff.py`, `core_guide.py`) — pure, zero-I/O, zero-LLM linking, diffing (`clean` / `suspect` / `orphan`), and Fix Guide ranking/rendering.
-4. **Layer 3 — Thin I/O Shell** (`store.py`, `cli.py`) — `.zunftlink.json` persistence, `zunftlink.toml` loader, path-traversal-safe Auto-Paste slice reader, and CLI commands.
+## Real-World Benchmarks (v0.2 Release Binary)
 
-## Real-World Benchmarks
+Measured on real repositories (single static Rust binary, 0 LLM):
 
-Measured on unmodified open-source repositories (Python 3.14, pure stdlib, 0 LLM):
-
-| Repository | Files (Spec / Code) | Full Scan | Linked | High-Value Guide Items |
-|---|---|---|---|---|
-| `encode/httpx` | 25 / 24 | **400 ms** | 118 | 14 |
-| `BurntSushi/ripgrep` | 20 / 94 | **820 ms** | 70 | 18 |
-| `PyO3/pyo3` | 90 / 348 | **6.7 s** | 516 | 30 |
+| Repository | Full Scan | Proven Clean | Undecided (Fail-Closed) | High-Value Guide Items |
+|---|---:|---:|---:|---:|
+| `zunftlink` | **15 ms** | 18 | 21 | 46 |
+| `zunenv` | **32 ms** | 56 | 24 | 129 |
+| `Zunft` | **285 ms** | 86 | 185 | 192 |
 
 ## Built with Zunft
 
-All 10 product modules (129 functions, 1,737 unit tests) were engineered and verified through the [Zunft](https://github.com/Kai-Li-Solo-Dev/Zunft) fail-closed engineering harness (`KP1 → KP2 → KP2b → KP3 → KP4`).
+All 7 Rust units (105 functions total, every unit ≤ 20 functions, 0 simplicity exceptions) were engineered and verified through the [Zunft](https://github.com/Kai-Li-Solo-Dev/Zunft) fail-closed engineering harness (`KP1 → KP2 → KP2b local 12B cold audit → KP3 → KP4`).
 
 ## License
 
