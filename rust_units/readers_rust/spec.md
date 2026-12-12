@@ -6,7 +6,7 @@ Implement Base 2 of the v0.2 Swappable Adapter Layer: the **Format Readers & Ext
 ## Requirements
 
 1. **Normalized Fingerprint & Logical Identity (`norm_hash`, `disambiguate_fqns`)**:
-- `norm_hash(text: &str) -> String`: strip leading UTF-8 BOM (`\u{feff}`), collapse all whitespace runs (`split_whitespace().collect::<Vec<_>>().join(" ")`), and return the first 12 lowercase hex characters of SHA-256 (`sha2::Sha256`).
+- `norm_hash(text: &str) -> String`: strip leading UTF-8 BOM (`\u{feff}`), normalize line endings (`\r\n` and `\r` to `\n`), trim trailing spaces/tabs per line, trim leading/trailing `\n` (preserving leading indentation and interior whitespace so semantic string/indentation changes are never hidden), and return the first 12 lowercase hex characters of SHA-256 (`sha2::Sha256`).
 - `disambiguate_fqns(raw_fqns: &[String]) -> Vec<String>`: preserve exact order; first occurrence of an FQN stays unchanged, second occurrence becomes `"{fqn}#2"`, third becomes `"{fqn}#3"`, etc. Never include line numbers in `Part.id`.
 
 2. **Markdown Spec Reader (`classify_heading_role`, `extract_md_anchors`, `parse_markdown`)**:
