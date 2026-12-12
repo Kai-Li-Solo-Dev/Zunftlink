@@ -1,0 +1,120 @@
+name: 'Zunftlink Spec Drift Check'
+description: 'Fast, deterministic, zero-LLM Spec <-> Code drift checker compiled into a single static Rust binary.'
+author: 'Kai-Li-Solo-Dev'
+
+branding:
+  icon: 'link'
+  color: 'blue'
+
+inputs:
+  path:
+    description: 'Repository or directory path to inspect.'
+    required: false
+    default: '.'
+  command:
+    description: 'Zunftlink subcommand to run (check or guide).'
+    required: false
+    default: 'check'
+  json:
+    description: 'Emit structured JSON output (true or false).'
+    required: false
+    default: 'false'
+  version:
+    description: 'Release tag to download (e.g. v0.2.2) or latest.'
+    required: false
+    default: 'latest'
+  args:
+    description: 'Additional CLI arguments passed to zunftlink.'
+    required: false
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Download and run zunftlink
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_JSON: ${{ inputs.json }}
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_ARGS: ${{ inputs.args }}
+      run: |
+        set -euo pipefail
+
+        case "${INPUT_COMMAND}" in
+          check|guide|scan) ;;
+          *)
+            echo "::error::Unsupported command '${INPUT_COMMAND}'. Expected 'check', 'guide', or 'scan'."
+            exit 2
+            ;;
+        esac
+
+        case "${RUNNER_OS}-${RUNNER_ARCH}" in
+          Linux-X64)
+            ASSET="zunftlink-linux-x86_64-musl.tar.gz"
+            BIN_NAME="zunftlink"
+            ;;
+          macOS-ARM64)
+            ASSET="zunftlink-macos-aarch64.tar.gz"
+            BIN_NAME="zunftlink"
+            ;;
+          Windows-X64)
+            ASSET="zunftlink-windows-x86_64.zip"
+            BIN_NAME="zunftlink.exe"
+            ;;
+          *)
+            echo "::error::Unsupported runner platform: ${RUNNER_OS}-${RUNNER_ARCH}"
+            exit 2
+            ;;
+        esac
+
+        if [ "${INPUT_VERSION}" = "latest" ] || [ -z "${INPUT_VERSION}" ]; then
+          BASE_URL="https://github.com/Kai-Li-Solo-Dev/Zunftlink/releases/latest/download"
+        else
+          TAG="v${INPUT_VERSION#v}"
+          BASE_URL="https://github.com/Kai-Li-Solo-Dev/Zunftlink/releases/download/${TAG}"
+        fi
+
+        TMPDIR="$(mktemp -d "${RUNNER_TEMP:-/tmp}/zunftlink-XXXXXX")"
+        trap 'rm -rf "${TMPDIR}"' EXIT
+
+        curl -fsSL "${BASE_URL}/${ASSET}" -o "${TMPDIR}/${ASSET}"
+        curl -fsSL "${BASE_URL}/SHA256SUMS" -o "${TMPDIR}/SHA256SUMS"
+
+        EXPECTED="$(awk -v f="${ASSET}" '$2 == f || $2 == ("*" f) { print $1 }' "${TMPDIR}/SHA256SUMS")"
+        if [ -z "${EXPECTED}" ]; then
+          echo "::error::Could not find ${ASSET} in SHA256SUMS"
+          exit 2
+        fi
+
+        if command -v sha256sum >/dev/null 2>&1; then
+          ACTUAL="$(sha256sum "${TMPDIR}/${ASSET}" | awk '{ print $1 }')"
+        else
+          ACTUAL="$(shasum -a 256 "${TMPDIR}/${ASSET}" | awk '{ print $1 }')"
+        fi
+
+        if [ "${ACTUAL}" != "${EXPECTED}" ]; then
+          echo "::error::SHA256 mismatch for ${ASSET} (expected ${EXPECTED}, got ${ACTUAL})"
+          exit 2
+        fi
+
+        if [[ "${ASSET}" == *.tar.gz ]]; then
+          tar -xzf "${TMPDIR}/${ASSET}" -C "${TMPDIR}"
+        else
+          unzip -q "${TMPDIR}/${ASSET}" -d "${TMPDIR}"
+        fi
+
+        BIN="${TMPDIR}/${BIN_NAME}"
+        chmod +x "${BIN}"
+
+        CMD=("${BIN}" "${INPUT_COMMAND}" "${INPUT_PATH}")
+        if [ "${INPUT_JSON}" = "true" ]; then
+          CMD+=("--json")
+        fi
+        if [ -n "${INPUT_ARGS}" ]; then
+          read -r -a EXTRA_ARGS <<< "${INPUT_ARGS}"
+          CMD+=("${EXTRA_ARGS[@]}")
+        fi
+
+        "${CMD[@]}"
