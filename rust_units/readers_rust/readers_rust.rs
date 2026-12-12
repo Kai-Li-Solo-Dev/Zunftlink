@@ -403,28 +403,6 @@ pub fn collect_ref_defs(lines: &[String]) -> Vec<(String, String)> {
     out
 }
 
-pub fn build_md_part(uri: &str, id: String, start_line: usize, end_line: usize, base_role: SectionRole, body: &str, ref_defs: &[(String, String)]) -> Part {
-    let anchors = extract_md_anchors(body, ref_defs);
-    let section_role = if anchors.is_ignored {
-        SectionRole::Ignored
-    } else {
-        base_role
-    };
-    Part {
-        id,
-        uri: uri.to_string(),
-        side: PartSide::Spec,
-        start_line,
-        end_line,
-        norm_hash: norm_hash(body),
-        section_role,
-        symbols: anchors.symbols,
-        literals: anchors.literals,
-        paths: anchors.paths,
-        explicit_links: anchors.explicit_links,
-    }
-}
-
 pub fn parse_markdown(uri: &str, text: &str) -> Vec<Part> {
     let lines: Vec<String> = text.strip_prefix('\u{feff}').unwrap_or(text).lines().map(String::from).collect();
     let (refs, mut fence, mut stk) = (collect_ref_defs(&lines), false, Vec::<(usize, String, SectionRole)>::new());
