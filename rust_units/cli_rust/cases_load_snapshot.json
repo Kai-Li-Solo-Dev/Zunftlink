@@ -1,0 +1,25 @@
+{
+ "函式": "load_snapshot",
+ "題": [
+  {
+   "名字": "missing_baseline_nonexistent_path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"/nonexistent_zunftlink_test_repo_12345\""
+   ],
+   "預期": "Err(\"no_baseline\".to_string())"
+  },
+  {
+   "名字": "missing_baseline_another_nonexistent_path",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"/tmp/nonexistent_zunftlink_test_repo_67890\""
+   ],
+   "預期": "Err(\"no_baseline\".to_string())"
+  }
+ ]
+}

@@ -5,7 +5,6 @@ on:
     branches: [main, master]
   pull_request:
 
-# A new commit on the same PR cancels that PR's older run; pushes to main are never cancelled.
 concurrency:
   group: ci-${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -17,29 +16,36 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]   # 3.11 is the lowest version pyproject.toml promises
+        python-version: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Unit cases (every units/<unit>/cases_*.json against the shipped module)
-        run: python scripts/run_cases.py
-      - name: Static checks (undefined names; complexity ratchet, new code stays at CC <= 10)
-        run: |
-          python -m pip install --upgrade pip ruff
-          ruff check --select F821,F822,F823 .
-          python scripts/complexity_ratchet.py
+      - uses: dtolnay/rust-toolchain@stable
       - name: Relative links in Markdown files
         run: python .github/scripts/check_md_links.py
-      - name: Install the wheel and run zunftlink on this repository
+      - name: Build single Rust binary (v0.2)
+        run: cargo build --release
+      - name: E2E scan, check, drift detection, guide, and clear
+        shell: bash
         run: |
-          python -m venv /tmp/wheel_venv
-          /tmp/wheel_venv/bin/pip install --no-deps .
-          cd "$RUNNER_TEMP" && cp -r "$GITHUB_WORKSPACE" repo && cd repo
-          /tmp/wheel_venv/bin/zunftlink scan .
-          /tmp/wheel_venv/bin/zunftlink check .
-          /tmp/wheel_venv/bin/zunftlink guide . --max 3
+          BIN="./target/release/zunftlink"
+          TMP=$(mktemp -d)
+          printf '# Core\nMust call `foo` in `src/lib.rs`.\n\n# Extra\nMust finish within 5 ms.\n' > "$TMP/README.md"
+          mkdir -p "$TMP/src"
+          printf 'pub fn foo() -> i32 { 1 }\n' > "$TMP/src/lib.rs"
+          "$BIN" scan "$TMP"
+          "$BIN" check "$TMP" --json
+          "$BIN" guide "$TMP" --max-items 5
+          printf 'pub fn foo() -> i32 { 2 }\n' > "$TMP/src/lib.rs"
+          set +e
+          "$BIN" check "$TMP"
+          CODE=$?
+          set -e
+          test "$CODE" -eq 1
+          "$BIN" clear "$TMP"
+          rm -rf "$TMP"
 
   cross-platform:
     strategy:
@@ -49,16 +55,25 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Unit cases
-        run: python scripts/run_cases.py
-      - name: Install and run zunftlink on this repository
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build single Rust binary (v0.2)
+        run: cargo build --release
+      - name: E2E scan, check, drift detection, guide, and clear
         shell: bash
         run: |
-          python -m pip install .
-          cd "$RUNNER_TEMP" && cp -r "$GITHUB_WORKSPACE" repo && cd repo
-          zunftlink scan .
-          zunftlink check .
-          zunftlink guide . --max 3
+          BIN="./target/release/zunftlink.exe"
+          TMP=$(mktemp -d)
+          printf '# Core\nMust call `foo` in `src/lib.rs`.\n\n# Extra\nMust finish within 5 ms.\n' > "$TMP/README.md"
+          mkdir -p "$TMP/src"
+          printf 'pub fn foo() -> i32 { 1 }\n' > "$TMP/src/lib.rs"
+          "$BIN" scan "$TMP"
+          "$BIN" check "$TMP" --json
+          "$BIN" guide "$TMP" --max-items 5
+          printf 'pub fn foo() -> i32 { 2 }\n' > "$TMP/src/lib.rs"
+          set +e
+          "$BIN" check "$TMP"
+          CODE=$?
+          set -e
+          test "$CODE" -eq 1
+          "$BIN" clear "$TMP"
+          rm -rf "$TMP"

@@ -1,0 +1,38 @@
+{
+ "函式": "save_snapshot",
+ "題": [
+  {
+   "名字": "writes_dot_repo_json",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\".\"",
+    "\"{}\""
+   ],
+   "預期": "Ok(\"./.zunftlink.json\".to_string())"
+  },
+  {
+   "名字": "writes_dot_repo_arbitrary_text",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\".\"",
+    "\"hello\""
+   ],
+   "預期": "Ok(\"./.zunftlink.json\".to_string())"
+  },
+  {
+   "名字": "returns_path_under_tmp",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"/tmp\"",
+    "\"x\""
+   ],
+   "預期": "Ok(\"/tmp/.zunftlink.json\".to_string())"
+  }
+ ]
+}

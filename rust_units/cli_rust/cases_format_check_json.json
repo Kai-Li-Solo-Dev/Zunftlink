@@ -1,0 +1,27 @@
+{
+ "函式": "format_check_json",
+ "題": [
+  {
+   "名字": "empty_findings_json",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\".\"",
+    "&CheckOutput { exit_code: 0, summary: Summary { clean: 0, suspect: 0, orphan: 0, lost: 0, undecided: 0, added: 0, unlinked_specs: 0 }, added: vec![], findings: vec![] }"
+   ],
+   "預期": "\"{\\n  \\\"added\\\": [],\\n  \\\"counts\\\": {\\n    \\\"added\\\": 0,\\n    \\\"clean\\\": 0,\\n    \\\"lost\\\": 0,\\n    \\\"orphan\\\": 0,\\n    \\\"suspect\\\": 0,\\n    \\\"undecided\\\": 0,\\n    \\\"unlinked_specs\\\": 0\\n  },\\n  \\\"exit_code\\\": 0,\\n  \\\"findings\\\": [],\\n  \\\"repo\\\": \\\".\\\"\\n}\".to_string()"
+  },
+  {
+   "名字": "suspect_finding_json",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"r\"",
+    "&CheckOutput { exit_code: 1, summary: Summary { clean: 2, suspect: 1, orphan: 0, lost: 0, undecided: 0, added: 1, unlinked_specs: 1 }, added: vec![\"a\".to_string()], findings: vec![Verdict { spec_id: \"s1\".to_string(), kind: VerdictKind::Suspect, reason: \"hash changed\".to_string(), rule_id: \"R1\".to_string(), detail_targets: vec![\"t1\".to_string()] }] }"
+   ],
+   "預期": "\"{\\n  \\\"added\\\": [\\n    \\\"a\\\"\\n  ],\\n  \\\"counts\\\": {\\n    \\\"added\\\": 1,\\n    \\\"clean\\\": 2,\\n    \\\"lost\\\": 0,\\n    \\\"orphan\\\": 0,\\n    \\\"suspect\\\": 1,\\n    \\\"undecided\\\": 0,\\n    \\\"unlinked_specs\\\": 1\\n  },\\n  \\\"exit_code\\\": 1,\\n  \\\"findings\\\": [\\n    {\\n      \\\"detail_targets\\\": [\\n        \\\"t1\\\"\\n      ],\\n      \\\"kind\\\": \\\"Suspect\\\",\\n      \\\"reason\\\": \\\"hash changed\\\",\\n      \\\"rule_id\\\": \\\"R1\\\",\\n      \\\"spec_id\\\": \\\"s1\\\"\\n    }\\n  ],\\n  \\\"repo\\\": \\\"r\\\"\\n}\".to_string()"
+  }
+ ]
+}

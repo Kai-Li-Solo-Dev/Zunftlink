@@ -1,0 +1,145 @@
+{
+ "函式": "parse_cli_args",
+ "題": [
+  {
+   "名字": "empty args returns usage",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&Vec::<String>::new()"
+   ],
+   "預期": "Err(\"usage: zunftlink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string())"
+  },
+  {
+   "名字": "invalid command returns usage",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"nope\".to_string()]"
+   ],
+   "預期": "Err(\"usage: zunftlink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string())"
+  },
+  {
+   "名字": "check defaults",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"check\".to_string()]"
+   ],
+   "預期": "Ok(CliArgs { command: \"check\".to_string(), repo: \".\".to_string(), as_json: false, include_all: false, top_k: 5, max_items: 20 })"
+  },
+  {
+   "名字": "clear defaults",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"clear\".to_string()]"
+   ],
+   "預期": "Ok(CliArgs { command: \"clear\".to_string(), repo: \".\".to_string(), as_json: false, include_all: false, top_k: 5, max_items: 20 })"
+  },
+  {
+   "名字": "scan full flags and repo",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"scan\".to_string(), \"/tmp/repo\".to_string(), \"--json\".to_string(), \"--all\".to_string(), \"--top-k\".to_string(), \"3\".to_string(), \"--max-items\".to_string(), \"7\".to_string()]"
+   ],
+   "預期": "Ok(CliArgs { command: \"scan\".to_string(), repo: \"/tmp/repo\".to_string(), as_json: true, include_all: true, top_k: 3, max_items: 7 })"
+  },
+  {
+   "名字": "check with json flag",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"check\".to_string(), \"--json\".to_string()]"
+   ],
+   "預期": "Ok(CliArgs { command: \"check\".to_string(), repo: \".\".to_string(), as_json: true, include_all: false, top_k: 5, max_items: 20 })"
+  },
+  {
+   "名字": "guide with all and top-k",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"guide\".to_string(), \"--all\".to_string(), \"--top-k\".to_string(), \"10\".to_string()]"
+   ],
+   "預期": "Ok(CliArgs { command: \"guide\".to_string(), repo: \".\".to_string(), as_json: false, include_all: true, top_k: 10, max_items: 20 })"
+  },
+  {
+   "名字": "repo positional override",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"check\".to_string(), \"repo2\".to_string()]"
+   ],
+   "預期": "Ok(CliArgs { command: \"check\".to_string(), repo: \"repo2\".to_string(), as_json: false, include_all: false, top_k: 5, max_items: 20 })"
+  },
+  {
+   "名字": "unknown flag",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"scan\".to_string(), \"--bogus\".to_string()]"
+   ],
+   "預期": "Err(\"unknown flag: --bogus\".to_string())"
+  },
+  {
+   "名字": "two positional args returns usage",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"scan\".to_string(), \"a\".to_string(), \"b\".to_string()]"
+   ],
+   "預期": "Err(\"usage: zunftlink <scan|check|guide|clear> [repo] [--json] [--all] [--top-k N] [--max-items N]\".to_string())"
+  },
+  {
+   "名字": "missing top-k value",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"guide\".to_string(), \"--top-k\".to_string()]"
+   ],
+   "預期": "Err(\"invalid_top_k\".to_string())"
+  },
+  {
+   "名字": "invalid top-k number",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"guide\".to_string(), \"--top-k\".to_string(), \"abc\".to_string()]"
+   ],
+   "預期": "Err(\"invalid_top_k\".to_string())"
+  },
+  {
+   "名字": "missing max-items value",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"check\".to_string(), \"--max-items\".to_string()]"
+   ],
+   "預期": "Err(\"invalid_max_items\".to_string())"
+  },
+  {
+   "名字": "invalid max-items number",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&[\"check\".to_string(), \"--max-items\".to_string(), \"abc\".to_string()]"
+   ],
+   "預期": "Err(\"invalid_max_items\".to_string())"
+  }
+ ]
+}

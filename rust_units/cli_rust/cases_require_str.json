@@ -1,0 +1,49 @@
+{
+ "函式": "require_str",
+ "題": [
+  {
+   "名字": "valid string field",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&json!({\"a\":\"hi\"})",
+    "\"a\""
+   ],
+   "預期": "Ok(\"hi\".to_string())"
+  },
+  {
+   "名字": "missing key",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&json!({})",
+    "\"a\""
+   ],
+   "預期": "Err(\"invalid_baseline_json\".to_string())"
+  },
+  {
+   "名字": "wrong type number",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&json!({\"a\":123})",
+    "\"a\""
+   ],
+   "預期": "Err(\"invalid_baseline_json\".to_string())"
+  },
+  {
+   "名字": "wrong type null",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&json!({\"a\": null})",
+    "\"a\""
+   ],
+   "預期": "Err(\"invalid_baseline_json\".to_string())"
+  }
+ ]
+}
