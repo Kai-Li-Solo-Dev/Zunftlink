@@ -1,0 +1,65 @@
+{
+ "函式": "run_external_reader",
+ "題": [
+  {
+   "名字": "missing_command_returns_adapter_error",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"/nonexistent_reader_bin_xyz\"",
+    "&[]",
+    "\"a.go\"",
+    "PartSide::Code",
+    "\"package main\"",
+    "100u64"
+   ],
+   "預期": "Err(\"adapter_error\".to_string())"
+  },
+  {
+   "名字": "slow_command_returns_adapter_timeout",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"sleep\"",
+    "&[\"2\".to_string()]",
+    "\"a.go\"",
+    "PartSide::Code",
+    "\"package main\"",
+    "30u64"
+   ],
+   "預期": "Err(\"adapter_timeout\".to_string())"
+  },
+  {
+   "名字": "nonzero_exit_returns_adapter_error",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"false\"",
+    "&[]",
+    "\"a.go\"",
+    "PartSide::Code",
+    "\"package main\"",
+    "500u64"
+   ],
+   "預期": "Err(\"adapter_error\".to_string())"
+  },
+  {
+   "名字": "valid_stdout_json_returns_parts",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"printf\"",
+    "&[\"{\\\"parts\\\":[{\\\"id\\\":\\\"a.go::Run\\\",\\\"start_line\\\":1,\\\"end_line\\\":2,\\\"norm_hash\\\":\\\"0123456789ab\\\"}]}\".to_string()]",
+    "\"a.go\"",
+    "PartSide::Code",
+    "\"package main\"",
+    "500u64"
+   ],
+   "預期": "Ok(vec![Part { id: \"a.go::Run\".into(), uri: \"a.go\".into(), side: PartSide::Code, start_line: 1, end_line: 2, norm_hash: \"0123456789ab\".into(), section_role: SectionRole::Active, symbols: vec![], literals: vec![], paths: vec![], explicit_links: vec![] }])"
+  }
+ ]
+}

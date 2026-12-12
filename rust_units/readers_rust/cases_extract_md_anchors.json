@@ -1,0 +1,104 @@
+{
+ "函式": "extract_md_anchors",
+ "題": [
+  {
+   "名字": "basic link and backtick",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"See [docs](docs/guide.md) and `main.py`.\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "MdAnchors { paths: vec![\"docs/guide.md\".to_string(), \"main.py\".to_string()], symbols: vec![], literals: vec![], explicit_links: vec![], is_ignored: false }"
+  },
+  {
+   "名字": "ignore marker",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"<!-- @ignore -->\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "MdAnchors { paths: vec![], symbols: vec![], literals: vec![], explicit_links: vec![], is_ignored: true }"
+  },
+  {
+   "名字": "explicit link",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"<!-- @link: src/lib.rs -->\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "MdAnchors { paths: vec![], symbols: vec![], literals: vec![], explicit_links: vec![\"src/lib.rs\".to_string()], is_ignored: false }"
+  },
+  {
+   "名字": "fenced code ignored",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"```\\n[hidden](x.md)\\n```\\n[visible](y.md)\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "MdAnchors { paths: vec![\"y.md\".to_string()], symbols: vec![], literals: vec![], explicit_links: vec![], is_ignored: false }"
+  },
+  {
+   "名字": "reference link",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"[x][ref]\"",
+    "&[(\"ref\".to_string(), \"b.md\".to_string())]"
+   ],
+   "預期": "MdAnchors { paths: vec![\"b.md\".to_string()], symbols: vec![], literals: vec![], explicit_links: vec![], is_ignored: false }"
+  },
+  {
+   "名字": "mixed tokens",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"`--flag` and `CONST` and `foo.bar`\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "MdAnchors { paths: vec![], symbols: vec![\"foo.bar\".to_string()], literals: vec![\"--flag\".to_string(), \"CONST\".to_string()], explicit_links: vec![], is_ignored: false }"
+  },
+  {
+   "名字": "empty body",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "MdAnchors { paths: vec![], symbols: vec![], literals: vec![], explicit_links: vec![], is_ignored: false }"
+  },
+  {
+   "名字": "sorted dedup paths",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"`b.py` `a.py` `b.py`\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "MdAnchors { paths: vec![\"a.py\".to_string(), \"b.py\".to_string()], symbols: vec![], literals: vec![], explicit_links: vec![], is_ignored: false }"
+  },
+  {
+   "名字": "explicit link and ignore",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "\"<!-- @link: z.rs -->\\n<!-- @ignore -->\"",
+    "&[] as &[(String, String)]"
+   ],
+   "預期": "MdAnchors { paths: vec![], symbols: vec![], literals: vec![], explicit_links: vec![\"z.rs\".to_string()], is_ignored: true }"
+  }
+ ]
+}

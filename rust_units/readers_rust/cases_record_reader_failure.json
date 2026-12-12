@@ -1,0 +1,35 @@
+{
+ "函式": "record_reader_failure",
+ "題": [
+  {
+   "名字": "removes_from_scanned_and_records_unreadable",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"a.go\"",
+    "\"adapter_timeout\"",
+    "&mut vec![\"a.go\".into(), \"b.rs\".into()]",
+    "&mut vec![]",
+    "&mut vec![\"a.go\".into(), \"b.rs\".into()]",
+    "&mut vec![]"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "handles_empty_lists_cleanly",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"x.go\"",
+    "\"adapter_error\"",
+    "&mut vec![]",
+    "&mut vec![]",
+    "&mut vec![]",
+    "&mut vec![]"
+   ],
+   "預期": "()"
+  }
+ ]
+}
