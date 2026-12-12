@@ -1,0 +1,53 @@
+{
+ "函式": "match_case_mismatch",
+ "題": [
+  {
+   "名字": "rel_lower_hit",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"foo.rs\"",
+    "\"bar.rs\"",
+    "&PathIndex { lower_map: std::collections::HashMap::from([(\"foo.rs\".to_string(), \"FOO.rs\".to_string())]), ..Default::default() }"
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "root_lower_hit",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"x\"",
+    "\"foo.rs\"",
+    "&PathIndex { lower_map: std::collections::HashMap::from([(\"foo.rs\".to_string(), \"FOO.rs\".to_string())]), ..Default::default() }"
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "neither_hit",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"baz.rs\"",
+    "\"qux.rs\"",
+    "&PathIndex { lower_map: std::collections::HashMap::from([(\"foo.rs\".to_string(), \"FOO.rs\".to_string())]), ..Default::default() }"
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "empty_map",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"a\"",
+    "\"b\"",
+    "&PathIndex::default()"
+   ],
+   "預期": "false"
+  }
+ ]
+}

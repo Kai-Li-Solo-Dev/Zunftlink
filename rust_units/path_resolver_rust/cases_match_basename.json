@@ -1,0 +1,49 @@
+{
+ "函式": "match_basename",
+ "題": [
+  {
+   "名字": "two_hits",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"lib.rs\"",
+    "&PathIndex { basename_map: std::collections::HashMap::from([(\"lib.rs\".to_string(), vec![\"a/lib.rs\".to_string(), \"b/lib.rs\".to_string()])]), ..Default::default() }"
+   ],
+   "預期": "vec![\"a/lib.rs\".to_string(), \"b/lib.rs\".to_string()]"
+  },
+  {
+   "名字": "no_hit",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"x.rs\"",
+    "&PathIndex { basename_map: std::collections::HashMap::from([(\"lib.rs\".to_string(), vec![\"a/lib.rs\".to_string()])]), ..Default::default() }"
+   ],
+   "預期": "Vec::<String>::new()"
+  },
+  {
+   "名字": "single_hit",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"main.rs\"",
+    "&PathIndex { basename_map: std::collections::HashMap::from([(\"main.rs\".to_string(), vec![\"src/main.rs\".to_string()])]), ..Default::default() }"
+   ],
+   "預期": "vec![\"src/main.rs\".to_string()]"
+  },
+  {
+   "名字": "empty_index",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"lib.rs\"",
+    "&PathIndex::default()"
+   ],
+   "預期": "Vec::<String>::new()"
+  }
+ ]
+}

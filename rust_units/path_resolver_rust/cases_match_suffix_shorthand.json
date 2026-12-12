@@ -1,0 +1,60 @@
+{
+ "函式": "match_suffix_shorthand",
+ "題": [
+  {
+   "名字": "suffix_match",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"a/b.rs\"",
+    "&PathIndex { scanned_sorted: vec![\"x/a/b.rs\".to_string()], ..Default::default() }"
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "suffix_no_match",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"z/b.rs\"",
+    "&PathIndex { scanned_sorted: vec![\"x/a/b.rs\".to_string()], ..Default::default() }"
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "no_slash_rejected",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"b.rs\"",
+    "&PathIndex { scanned_sorted: vec![\"x/a/b.rs\".to_string()], ..Default::default() }"
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "exact_self_only",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"x/a/b.rs\"",
+    "&PathIndex { scanned_sorted: vec![\"x/a/b.rs\".to_string()], ..Default::default() }"
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "multi_entry_one_match",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"a/b.rs\"",
+    "&PathIndex { scanned_sorted: vec![\"x/a/b.rs\".to_string(), \"y/c.rs\".to_string()], ..Default::default() }"
+   ],
+   "預期": "true"
+  }
+ ]
+}

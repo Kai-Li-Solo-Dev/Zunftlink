@@ -1,0 +1,71 @@
+{
+ "函式": "join_spec_relative",
+ "題": [
+  {
+   "名字": "case_1",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"docs/spec.md\"",
+    "\"foo.rs\""
+   ],
+   "預期": "\"docs/foo.rs\".to_string()"
+  },
+  {
+   "名字": "case_2",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"spec.md\"",
+    "\"foo.rs\""
+   ],
+   "預期": "\"foo.rs\".to_string()"
+  },
+  {
+   "名字": "case_3",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"docs/spec.md\"",
+    "\"../a/b.rs\""
+   ],
+   "預期": "\"a/b.rs\".to_string()"
+  },
+  {
+   "名字": "case_4",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"a/b/c.md\"",
+    "\"./x\""
+   ],
+   "預期": "\"a/b/x\".to_string()"
+  },
+  {
+   "名字": "case_5",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"spec.md\"",
+    "\"\""
+   ],
+   "預期": "\"\".to_string()"
+  },
+  {
+   "名字": "case_6",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"docs\\\\spec.md\"",
+    "\"foo.rs\""
+   ],
+   "預期": "\"docs/foo.rs\".to_string()"
+  }
+ ]
+}

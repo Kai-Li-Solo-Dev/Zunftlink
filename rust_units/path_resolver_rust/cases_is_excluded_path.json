@@ -1,0 +1,104 @@
+{
+ "函式": "is_excluded_path",
+ "題": [
+  {
+   "名字": "excluded_file_exact_hit",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"a/b.rs\"",
+    "&PathIndex { excluded_files_set: std::collections::HashSet::from([\"a/b.rs\".to_string()]), excluded_dirs: vec![\"vendor\".to_string()], ..Default::default() }"
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "excluded_dir_exact_hit",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"vendor\"",
+    "&PathIndex { excluded_files_set: std::collections::HashSet::from([\"a/b.rs\".to_string()]), excluded_dirs: vec![\"vendor\".to_string()], ..Default::default() }"
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "excluded_dir_under_hit",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"vendor/x/y.rs\"",
+    "&PathIndex { excluded_files_set: std::collections::HashSet::from([\"a/b.rs\".to_string()]), excluded_dirs: vec![\"vendor\".to_string()], ..Default::default() }"
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "prefix_without_slash_not_hit",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"vendorx/y.rs\"",
+    "&PathIndex { excluded_files_set: std::collections::HashSet::from([\"a/b.rs\".to_string()]), excluded_dirs: vec![\"vendor\".to_string()], ..Default::default() }"
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "unrelated_path_not_hit",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"other\"",
+    "&PathIndex { excluded_files_set: std::collections::HashSet::from([\"a/b.rs\".to_string()]), excluded_dirs: vec![\"vendor\".to_string()], ..Default::default() }"
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "empty_norm_not_hit",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"\"",
+    "&PathIndex { excluded_files_set: std::collections::HashSet::from([\"a/b.rs\".to_string()]), excluded_dirs: vec![\"vendor\".to_string()], ..Default::default() }"
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "default_index_never_hits",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"anything\"",
+    "&PathIndex::default()"
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "empty_dir_skipped",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"x\"",
+    "&PathIndex { excluded_dirs: vec![\"\".to_string()], ..Default::default() }"
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "nested_dir_match",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "\"vendor/sub/file.rs\"",
+    "&PathIndex { excluded_dirs: vec![\"vendor\".to_string()], ..Default::default() }"
+   ],
+   "預期": "true"
+  }
+ ]
+}

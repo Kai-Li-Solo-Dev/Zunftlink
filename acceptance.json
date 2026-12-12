@@ -44,28 +44,62 @@
       "readers_rust_simplicity_gate": "20/20 PASS (zero exceptions)",
       "readers_rust_real_parse_ms": 42.84,
       "readers_rust_real_spec_parts": 300,
-      "readers_rust_real_code_parts": 316
+      "readers_rust_real_code_parts": 316,
+      "path_resolver_rust_unit_tests": "68/68",
+      "path_resolver_rust_simplicity_gate": "11/11 PASS (zero exceptions)",
+      "path_resolver_rust_index_ms": 0.202,
+      "path_resolver_rust_total_refs": 295
     },
     "scope_rust_real_repo_scan_closed_coverage": true,
     "readers_rust_real_repo_parse_and_ext_socket": true
   },
   "structure_review": {
-    "unit": "readers_rust",
-    "reason": "Trim readers_rust from 21 to 20 functions to meet the <=20 per-unit Simple Core ceiling (fold extract_explicit_links into extract_md_anchors); verified via local Gemma 4 12B cold audit and real 3-unit Rust compile (42.84 ms).",
+    "unit": "path_resolver_rust",
+    "reason": "Split Unit 4 into cohesive 11-function path_resolver_rust (O(1) PathIndex + closed 5-bucket RefBuckets seam); approved by Claude Overall Auditor (gate map PASS), local Gemma 4 12B cold audit PASS, 68/68 tests, 0 simplicity exceptions, real repo index_ms=0.202ms.",
     "changed_files": [
-      "rust_units/readers_rust/cases_extract_explicit_links.json",
-      "rust_units/readers_rust/readers_rust.rs",
-      "rust_units/readers_rust/設計.md"
+      "rust_units/path_resolver_rust/cases_build_path_index.json",
+      "rust_units/path_resolver_rust/cases_classify_refs.json",
+      "rust_units/path_resolver_rust/cases_is_excluded_path.json",
+      "rust_units/path_resolver_rust/cases_is_placeholder_ref.json",
+      "rust_units/path_resolver_rust/cases_join_spec_relative.json",
+      "rust_units/path_resolver_rust/cases_match_basename.json",
+      "rust_units/path_resolver_rust/cases_match_case_mismatch.json",
+      "rust_units/path_resolver_rust/cases_match_suffix_shorthand.json",
+      "rust_units/path_resolver_rust/cases_normalize_rel_path.json",
+      "rust_units/path_resolver_rust/cases_resolve_exact.json",
+      "rust_units/path_resolver_rust/cases_resolve_one_ref.json",
+      "rust_units/path_resolver_rust/design.md",
+      "rust_units/path_resolver_rust/mode.txt",
+      "rust_units/path_resolver_rust/path_resolver_rust.rs",
+      "rust_units/path_resolver_rust/spec.md",
+      "rust_units/path_resolver_rust/型別.rs",
+      "rust_units/path_resolver_rust/模式.txt",
+      "structure_map.md"
     ],
     "kai_decision": "Discussed and approved with kai: v0.2 Rust Core + 3-base Swappable Adapter redesign (structure_map.md passed Claude Overall Auditor), building Unit 3 readers_rust via Zunft with 0 simplicity exceptions and opening PR."
   },
   "結構驗證": {
-    "單元": "readers_rust",
-    "歸屬理由": "Trim readers_rust from 21 to 20 functions to meet the <=20 per-unit Simple Core ceiling (fold extract_explicit_links into extract_md_anchors); verified via local Gemma 4 12B cold audit and real 3-unit Rust compile (42.84 ms).",
+    "單元": "path_resolver_rust",
+    "歸屬理由": "Split Unit 4 into cohesive 11-function path_resolver_rust (O(1) PathIndex + closed 5-bucket RefBuckets seam); approved by Claude Overall Auditor (gate map PASS), local Gemma 4 12B cold audit PASS, 68/68 tests, 0 simplicity exceptions, real repo index_ms=0.202ms.",
     "變更檔案": [
-      "rust_units/readers_rust/cases_extract_explicit_links.json",
-      "rust_units/readers_rust/readers_rust.rs",
-      "rust_units/readers_rust/設計.md"
+      "rust_units/path_resolver_rust/cases_build_path_index.json",
+      "rust_units/path_resolver_rust/cases_classify_refs.json",
+      "rust_units/path_resolver_rust/cases_is_excluded_path.json",
+      "rust_units/path_resolver_rust/cases_is_placeholder_ref.json",
+      "rust_units/path_resolver_rust/cases_join_spec_relative.json",
+      "rust_units/path_resolver_rust/cases_match_basename.json",
+      "rust_units/path_resolver_rust/cases_match_case_mismatch.json",
+      "rust_units/path_resolver_rust/cases_match_suffix_shorthand.json",
+      "rust_units/path_resolver_rust/cases_normalize_rel_path.json",
+      "rust_units/path_resolver_rust/cases_resolve_exact.json",
+      "rust_units/path_resolver_rust/cases_resolve_one_ref.json",
+      "rust_units/path_resolver_rust/design.md",
+      "rust_units/path_resolver_rust/mode.txt",
+      "rust_units/path_resolver_rust/path_resolver_rust.rs",
+      "rust_units/path_resolver_rust/spec.md",
+      "rust_units/path_resolver_rust/型別.rs",
+      "rust_units/path_resolver_rust/模式.txt",
+      "structure_map.md"
     ],
     "kai討論決議": "Discussed and approved with kai: v0.2 Rust Core + 3-base Swappable Adapter redesign (structure_map.md passed Claude Overall Auditor), building Unit 3 readers_rust via Zunft with 0 simplicity exceptions and opening PR."
   },
