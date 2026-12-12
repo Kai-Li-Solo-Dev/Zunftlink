@@ -270,20 +270,6 @@ pub fn strip_fenced_blocks(text: &str) -> Vec<String> {
     result
 }
 
-pub fn extract_explicit_links(lines: &[String]) -> (Vec<String>, bool) {
-    let mut links: Vec<String> = Vec::new();
-    let mut is_ignored = false;
-    for line in lines {
-        if line.contains("<!-- @ignore -->") {
-            is_ignored = true;
-        }
-        let Some((_, rest)) = line.split_once("<!-- @link:") else { continue };
-        let Some((target, _)) = rest.split_once("-->") else { continue };
-        links.push(target.trim().to_string());
-    }
-    (links, is_ignored)
-}
-
 pub fn extract_inline_links(line: &str, ref_defs: &[(String, String)]) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     let skip = ["http://", "https://", "mailto:", "#"];
@@ -337,21 +323,34 @@ pub fn extract_backtick_spans(line: &str) -> (Vec<String>, Vec<String>, Vec<Stri
 
 pub fn extract_md_anchors(body: &str, ref_defs: &[(String, String)]) -> MdAnchors {
     let lines = strip_fenced_blocks(body);
-    let (explicit_links, is_ignored) = extract_explicit_links(&lines);
     let mut paths: Vec<String> = Vec::new();
     let mut symbols: Vec<String> = Vec::new();
     let mut literals: Vec<String> = Vec::new();
+    let mut explicit_links: Vec<String> = Vec::new();
+    let mut is_ignored = false;
+
     for line in &lines {
+        if line.contains("<!-- @ignore -->") {
+            is_ignored = true;
+        }
+        if let Some(t) = line
+            .split_once("<!-- @link:")
+            .and_then(|(_, r)| r.split_once("-->"))
+        {
+            explicit_links.push(t.0.trim().to_string());
+        }
         paths.extend(extract_inline_links(line, ref_defs));
         let (p, s, l) = extract_backtick_spans(line);
         paths.extend(p);
         symbols.extend(s);
         literals.extend(l);
     }
+
     let paths = sorted_unique(&paths);
     let symbols = sorted_unique(&symbols);
     let literals = sorted_unique(&literals);
     let explicit_links = sorted_unique(&explicit_links);
+
     MdAnchors {
         paths,
         symbols,
