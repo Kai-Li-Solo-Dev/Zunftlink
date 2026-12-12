@@ -31,7 +31,7 @@ cargo build --release
 zunftlink scan .
 
 # 2. After editing code or specs, check for drift or orphans
-#    Exit code: 0 = all proven clean, 1 = non-clean verdict found, 2 = error / pre-gate block
+#    Exit code: 0 = all baseline linked specs proven clean (check counts.unlinked_specs / counts.added for uncovered items), 1 = non-clean verdict found, 2 = error / pre-gate block
 zunftlink check .
 zunftlink check . --json
 
@@ -85,11 +85,14 @@ Two-part architecture built from 7 cohesive Rust units (inspired by SCIP, Doorst
 
 Measured on real repositories (single static Rust binary, 0 LLM):
 
-| Repository | Full Scan | Proven Clean | Undecided (Fail-Closed) | High-Value Guide Items |
+| Repository | Full Scan (v0.2 Rust) | Proven Clean | Undecided (Fail-Closed) | High-Value Guide Items |
 |---|---:|---:|---:|---:|
 | `zunftlink` | **15 ms** | 18 | 21 | 46 |
+| `encode/httpx` | **26 ms** *(15.4x vs v0.1)* | 60 | 3 | 32 |
 | `zunenv` | **32 ms** | 56 | 24 | 129 |
+| `BurntSushi/ripgrep` | **57 ms** *(14.4x vs v0.1)* | 27 | 7 | 20 |
 | `Zunft` | **285 ms** | 86 | 185 | 192 |
+| `PyO3/pyo3` | **487 ms** *(13.8x vs v0.1)* | 215 | 12 | 57 |
 
 ## Built with Zunft
 

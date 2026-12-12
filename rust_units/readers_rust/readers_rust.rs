@@ -171,13 +171,19 @@ pub struct MdAnchors {
 }
 
 pub fn norm_hash(text: &str) -> String {
-    let s = text.strip_prefix('\u{feff}').unwrap_or(text);
-    let normalized = s.split_whitespace().collect::<Vec<_>>().join(" ");
+    let s = text
+        .strip_prefix('\u{feff}')
+        .unwrap_or(text)
+        .replace("\r\n", "\n")
+        .replace('\r', "\n");
+    let normalized = s
+        .split('\n')
+        .map(|l| l.trim_end_matches([' ', '\t']))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let normalized = normalized.trim_matches('\n');
     let digest = <sha2::Sha256 as sha2::Digest>::digest(normalized.as_bytes());
-    let mut hex = String::new();
-    for b in digest {
-        hex.push_str(&format!("{:02x}", b));
-    }
+    let hex: String = digest.iter().map(|b| format!("{:02x}", b)).collect();
     hex.chars().take(12).collect()
 }
 
