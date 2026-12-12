@@ -1,0 +1,93 @@
+{
+ "函式": "compute_uncovered_targets",
+ "題": [
+  {
+   "名字": "empty_links",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&[]",
+    "&[\"b\".to_string(), \"a\".to_string()]"
+   ],
+   "預期": "vec![\"a\".to_string(), \"b\".to_string()]"
+  },
+  {
+   "名字": "non_linked_ignored",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&[LinkRecord { spec_id: \"s\".to_string(), spec_uri: \"s\".to_string(), status: \"unlinked\".to_string(), rule_id: None, spec_hash: None, targets: vec![TargetRecord { target_id: \"a\".to_string(), uri: \"a\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], missing_refs: vec![], unresolved_refs: vec![] }]",
+    "&[\"a\".to_string()]"
+   ],
+   "預期": "vec![\"a\".to_string()]"
+  },
+  {
+   "名字": "covered_by_target_id",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&[LinkRecord { spec_id: \"s\".to_string(), spec_uri: \"s\".to_string(), status: \"linked\".to_string(), rule_id: None, spec_hash: None, targets: vec![TargetRecord { target_id: \"a\".to_string(), uri: \"a\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], missing_refs: vec![], unresolved_refs: vec![] }]",
+    "&[\"a\".to_string(), \"b\".to_string()]"
+   ],
+   "預期": "vec![\"b\".to_string()]"
+  },
+  {
+   "名字": "covered_by_uri_prefix_target_has_colons",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&[LinkRecord { spec_id: \"s\".to_string(), spec_uri: \"s\".to_string(), status: \"linked\".to_string(), rule_id: None, spec_hash: None, targets: vec![TargetRecord { target_id: \"x::foo\".to_string(), uri: \"x\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], missing_refs: vec![], unresolved_refs: vec![] }]",
+    "&[\"x::bar\".to_string(), \"y\".to_string()]"
+   ],
+   "預期": "vec![\"y\".to_string()]"
+  },
+  {
+   "名字": "covered_by_uri_prefix_present_has_colons",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&[LinkRecord { spec_id: \"s\".to_string(), spec_uri: \"s\".to_string(), status: \"linked\".to_string(), rule_id: None, spec_hash: None, targets: vec![TargetRecord { target_id: \"a\".to_string(), uri: \"a\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], missing_refs: vec![], unresolved_refs: vec![] }]",
+    "&[\"a::b\".to_string(), \"c\".to_string()]"
+   ],
+   "預期": "vec![\"c\".to_string()]"
+  },
+  {
+   "名字": "multiple_links_some_linked",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&[LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"s1\".to_string(), status: \"linked\".to_string(), rule_id: None, spec_hash: None, targets: vec![TargetRecord { target_id: \"a\".to_string(), uri: \"a\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], missing_refs: vec![], unresolved_refs: vec![] }, LinkRecord { spec_id: \"s2\".to_string(), spec_uri: \"s2\".to_string(), status: \"unlinked\".to_string(), rule_id: None, spec_hash: None, targets: vec![TargetRecord { target_id: \"b\".to_string(), uri: \"b\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], missing_refs: vec![], unresolved_refs: vec![] }]",
+    "&[\"a\".to_string(), \"b\".to_string(), \"c\".to_string()]"
+   ],
+   "預期": "vec![\"b\".to_string(), \"c\".to_string()]"
+  },
+  {
+   "名字": "empty_present_targets",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&[]",
+    "&[]"
+   ],
+   "預期": "Vec::<String>::new()"
+  },
+  {
+   "名字": "sorted_unique",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&[LinkRecord { spec_id: \"s\".to_string(), spec_uri: \"s\".to_string(), status: \"linked\".to_string(), rule_id: None, spec_hash: None, targets: vec![TargetRecord { target_id: \"a\".to_string(), uri: \"a\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], missing_refs: vec![], unresolved_refs: vec![] }]",
+    "&[\"b\".to_string(), \"a\".to_string(), \"c\".to_string()]"
+   ],
+   "預期": "vec![\"b\".to_string(), \"c\".to_string()]"
+  }
+ ]
+}

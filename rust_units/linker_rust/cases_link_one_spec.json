@@ -1,0 +1,136 @@
+{
+ "函式": "link_one_spec",
+ "題": [
+  {
+   "名字": "non_binding_with_hash",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"s1\".to_string(), uri: \"s1\".to_string(), section_role: SectionRole::Reference, norm_hash: \"h1\".to_string(), ..Default::default() }",
+    "&[]",
+    "&HashMap::new()",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "LinkDiagnostics { link: LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"s1\".to_string(), status: \"non_binding\".to_string(), rule_id: Some(\"linker.v2.non_binding\".to_string()), spec_hash: Some(\"h1\".to_string()), targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }, excluded_refs: vec![], placeholder_refs: vec![] }"
+  },
+  {
+   "名字": "non_binding_empty_hash",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"s2\".to_string(), uri: \"s2\".to_string(), section_role: SectionRole::Snapshot, norm_hash: \"\".to_string(), ..Default::default() }",
+    "&[]",
+    "&HashMap::new()",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "LinkDiagnostics { link: LinkRecord { spec_id: \"s2\".to_string(), spec_uri: \"s2\".to_string(), status: \"non_binding\".to_string(), rule_id: Some(\"linker.v2.non_binding\".to_string()), spec_hash: None, targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }, excluded_refs: vec![], placeholder_refs: vec![] }"
+  },
+  {
+   "名字": "explicit_tier",
+   "reqs": [
+    3,
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s3\".to_string(), uri: \"s3\".to_string(), section_role: SectionRole::Active, explicit_links: vec![\"a\".to_string()], norm_hash: \"h3\".to_string(), ..Default::default() }",
+    "&[Part { id: \"a\".to_string(), uri: \"a\".to_string(), norm_hash: \"h_a\".to_string(), ..Default::default() }]",
+    "&HashMap::new()",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "LinkDiagnostics { link: LinkRecord { spec_id: \"s3\".to_string(), spec_uri: \"s3\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"linker.v2.explicit\".to_string()), spec_hash: Some(\"h3\".to_string()), targets: vec![TargetRecord { target_id: \"a\".to_string(), uri: \"a\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"h_a\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }, excluded_refs: vec![], placeholder_refs: vec![] }"
+  },
+  {
+   "名字": "explicit_tier_empty_fingerprint",
+   "reqs": [
+    3,
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s4\".to_string(), uri: \"s4\".to_string(), section_role: SectionRole::Active, explicit_links: vec![\"b\".to_string()], norm_hash: \"h4\".to_string(), ..Default::default() }",
+    "&[Part { id: \"b\".to_string(), uri: \"b\".to_string(), norm_hash: \"\".to_string(), ..Default::default() }]",
+    "&HashMap::new()",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "LinkDiagnostics { link: LinkRecord { spec_id: \"s4\".to_string(), spec_uri: \"s4\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"linker.v2.explicit\".to_string()), spec_hash: Some(\"h4\".to_string()), targets: vec![TargetRecord { target_id: \"b\".to_string(), uri: \"b\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], missing_refs: vec![], unresolved_refs: vec![] }, excluded_refs: vec![], placeholder_refs: vec![] }"
+  },
+  {
+   "名字": "qualified_tier",
+   "reqs": [
+    3,
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s5\".to_string(), uri: \"s5\".to_string(), section_role: SectionRole::Active, symbols: vec![\"Foo.bar\".to_string()], norm_hash: \"h5\".to_string(), ..Default::default() }",
+    "&[Part { id: \"x::Foo.bar\".to_string(), uri: \"x\".to_string(), symbols: vec![\"Foo.bar\".to_string()], norm_hash: \"hx\".to_string(), ..Default::default() }]",
+    "&HashMap::new()",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "LinkDiagnostics { link: LinkRecord { spec_id: \"s5\".to_string(), spec_uri: \"s5\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"linker.v2.qualified\".to_string()), spec_hash: Some(\"h5\".to_string()), targets: vec![TargetRecord { target_id: \"x::Foo.bar\".to_string(), uri: \"x\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"hx\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }, excluded_refs: vec![], placeholder_refs: vec![] }"
+  },
+  {
+   "名字": "unique_tier",
+   "reqs": [
+    3,
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s6\".to_string(), uri: \"s6\".to_string(), section_role: SectionRole::Active, symbols: vec![\"foobar\".to_string()], norm_hash: \"h6\".to_string(), ..Default::default() }",
+    "&[Part { id: \"z\".to_string(), uri: \"z\".to_string(), symbols: vec![\"foobar\".to_string()], norm_hash: \"hz\".to_string(), ..Default::default() }]",
+    "&HashMap::new()",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "LinkDiagnostics { link: LinkRecord { spec_id: \"s6\".to_string(), spec_uri: \"s6\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"linker.v2.unique\".to_string()), spec_hash: Some(\"h6\".to_string()), targets: vec![TargetRecord { target_id: \"z\".to_string(), uri: \"z\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"hz\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }, excluded_refs: vec![], placeholder_refs: vec![] }"
+  },
+  {
+   "名字": "unlinked",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"s7\".to_string(), uri: \"s7\".to_string(), section_role: SectionRole::Active, norm_hash: \"h7\".to_string(), ..Default::default() }",
+    "&[]",
+    "&HashMap::new()",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "LinkDiagnostics { link: LinkRecord { spec_id: \"s7\".to_string(), spec_uri: \"s7\".to_string(), status: \"unlinked\".to_string(), rule_id: None, spec_hash: Some(\"h7\".to_string()), targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }, excluded_refs: vec![], placeholder_refs: vec![] }"
+  },
+  {
+   "名字": "explicit_priority_over_qualified",
+   "reqs": [
+    3,
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s8\".to_string(), uri: \"s8\".to_string(), section_role: SectionRole::Active, explicit_links: vec![\"a\".to_string()], symbols: vec![\"Foo.bar\".to_string()], norm_hash: \"h8\".to_string(), ..Default::default() }",
+    "&[Part { id: \"a\".to_string(), uri: \"a\".to_string(), norm_hash: \"ha\".to_string(), ..Default::default() }, Part { id: \"x::Foo.bar\".to_string(), uri: \"x\".to_string(), symbols: vec![\"Foo.bar\".to_string()], norm_hash: \"hx\".to_string(), ..Default::default() }]",
+    "&HashMap::new()",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "LinkDiagnostics { link: LinkRecord { spec_id: \"s8\".to_string(), spec_uri: \"s8\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"linker.v2.explicit\".to_string()), spec_hash: Some(\"h8\".to_string()), targets: vec![TargetRecord { target_id: \"a\".to_string(), uri: \"a\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"ha\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }, excluded_refs: vec![], placeholder_refs: vec![] }"
+  },
+  {
+   "名字": "active_empty_hash",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"s9\".to_string(), uri: \"s9\".to_string(), section_role: SectionRole::Active, explicit_links: vec![\"a\".to_string()], norm_hash: \"\".to_string(), ..Default::default() }",
+    "&[Part { id: \"a\".to_string(), uri: \"a\".to_string(), norm_hash: \"ha\".to_string(), ..Default::default() }]",
+    "&HashMap::new()",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "LinkDiagnostics { link: LinkRecord { spec_id: \"s9\".to_string(), spec_uri: \"s9\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"linker.v2.explicit\".to_string()), spec_hash: None, targets: vec![TargetRecord { target_id: \"a\".to_string(), uri: \"a\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"ha\".to_string()) }], missing_refs: vec![], unresolved_refs: vec![] }, excluded_refs: vec![], placeholder_refs: vec![] }"
+  }
+ ]
+}

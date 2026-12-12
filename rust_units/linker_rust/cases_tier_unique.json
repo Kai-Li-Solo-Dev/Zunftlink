@@ -1,0 +1,71 @@
+{
+ "函式": "tier_unique",
+ "題": [
+  {
+   "名字": "unique_match_emits",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"x\".to_string(), symbols: vec![\"foobar\".to_string()], ..Default::default() }",
+    "&[Part { id: \"x\".to_string(), symbols: vec![\"foobar\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![TargetRecord { target_id: \"x\".to_string(), uri: \"\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }]"
+  },
+  {
+   "名字": "short_symbol_skipped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), symbols: vec![\"abc\".to_string()], ..Default::default() }",
+    "&[Part { id: \"x\".to_string(), symbols: vec![\"abc\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![]"
+  },
+  {
+   "名字": "ambiguous_symbol_skipped",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), symbols: vec![\"foobar\".to_string()], ..Default::default() }",
+    "&[Part { id: \"x\".to_string(), symbols: vec![\"foobar\".to_string()], ..Default::default() }, Part { id: \"y\".to_string(), symbols: vec![\"foobar\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![]"
+  },
+  {
+   "名字": "boundary_len_4_included",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), symbols: vec![\"abcd\".to_string()], ..Default::default() }",
+    "&[Part { id: \"x\".to_string(), symbols: vec![\"abcd\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![TargetRecord { target_id: \"x\".to_string(), uri: \"\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }]"
+  },
+  {
+   "名字": "multiple_symbols_dedup",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), symbols: vec![\"foobar\".to_string(), \"foobar\".to_string()], ..Default::default() }",
+    "&[Part { id: \"x\".to_string(), symbols: vec![\"foobar\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![TargetRecord { target_id: \"x\".to_string(), uri: \"\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }]"
+  },
+  {
+   "名字": "empty_symbols",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), symbols: vec![], ..Default::default() }",
+    "&[Part { id: \"x\".to_string(), symbols: vec![\"foobar\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![]"
+  }
+ ]
+}

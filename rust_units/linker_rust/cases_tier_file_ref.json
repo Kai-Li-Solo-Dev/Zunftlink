@@ -1,0 +1,49 @@
+{
+ "函式": "tier_file_ref",
+ "題": [
+  {
+   "名字": "empty_resolved",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[]",
+    "&HashMap::new()"
+   ],
+   "預期": "vec![]"
+  },
+  {
+   "名字": "single_uri_with_hash",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"src/a.rs\".to_string()]",
+    "&HashMap::from([(\"src/a.rs\".to_string(), \"h1\".to_string())])"
+   ],
+   "預期": "vec![TargetRecord { target_id: \"src/a.rs\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"file\".to_string(), fingerprint: Some(\"h1\".to_string()) }]"
+  },
+  {
+   "名字": "missing_hash",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"src/a.rs\".to_string()]",
+    "&HashMap::new()"
+   ],
+   "預期": "vec![TargetRecord { target_id: \"src/a.rs\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"file\".to_string(), fingerprint: None }]"
+  },
+  {
+   "名字": "multiple_sorted_dedup",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&[\"src/b.rs\".to_string(), \"src/a.rs\".to_string(), \"src/b.rs\".to_string()]",
+    "&HashMap::from([(\"src/a.rs\".to_string(), \"h1\".to_string())])"
+   ],
+   "預期": "vec![TargetRecord { target_id: \"src/a.rs\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"file\".to_string(), fingerprint: Some(\"h1\".to_string()) }, TargetRecord { target_id: \"src/b.rs\".to_string(), uri: \"src/b.rs\".to_string(), kind: \"file\".to_string(), fingerprint: None }]"
+  }
+ ]
+}
