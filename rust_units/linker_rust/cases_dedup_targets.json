@@ -1,0 +1,35 @@
+{
+ "函式": "dedup_targets",
+ "題": [
+  {
+   "名字": "保留首次出現並依 target_id 排序",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "vec![TargetRecord { target_id: \"b\".to_string(), uri: \"u_b\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }, TargetRecord { target_id: \"a\".to_string(), uri: \"u_a\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }, TargetRecord { target_id: \"b\".to_string(), uri: \"u_b2\".to_string(), kind: \"file\".to_string(), fingerprint: Some(\"h\".to_string()) }]"
+   ],
+   "預期": "vec![TargetRecord { target_id: \"a\".to_string(), uri: \"u_a\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }, TargetRecord { target_id: \"b\".to_string(), uri: \"u_b\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }]"
+  },
+  {
+   "名字": "空輸入回傳空向量",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "vec![]"
+   ],
+   "預期": "vec![]"
+  },
+  {
+   "名字": "無重複但需排序",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "vec![TargetRecord { target_id: \"z\".to_string(), uri: \"z\".to_string(), kind: \"file\".to_string(), fingerprint: None }, TargetRecord { target_id: \"m\".to_string(), uri: \"m\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }]"
+   ],
+   "預期": "vec![TargetRecord { target_id: \"m\".to_string(), uri: \"m\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }, TargetRecord { target_id: \"z\".to_string(), uri: \"z\".to_string(), kind: \"file\".to_string(), fingerprint: None }]"
+  }
+ ]
+}

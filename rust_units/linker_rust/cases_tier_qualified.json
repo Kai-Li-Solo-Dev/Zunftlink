@@ -1,0 +1,71 @@
+{
+ "函式": "tier_qualified",
+ "題": [
+  {
+   "名字": "含點符號命中symbols",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), symbols: vec![\"Foo.bar\".to_string()], ..Default::default() }",
+    "&[Part { id: \"x\".to_string(), uri: \"x\".to_string(), norm_hash: \"hx\".to_string(), symbols: vec![\"Foo.bar\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![TargetRecord { target_id: \"x\".to_string(), uri: \"x\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"hx\".to_string()) }]"
+  },
+  {
+   "名字": "含雙冒號符號以id後綴命中",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), symbols: vec![\"Foo::bar\".to_string()], ..Default::default() }",
+    "&[Part { id: \"m::Foo::bar\".to_string(), uri: \"m\".to_string(), norm_hash: \"hm\".to_string(), ..Default::default() }]"
+   ],
+   "預期": "vec![TargetRecord { target_id: \"m::Foo::bar\".to_string(), uri: \"m\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"hm\".to_string()) }]"
+  },
+  {
+   "名字": "非限定符號被跳過",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), symbols: vec![\"foo\".to_string()], ..Default::default() }",
+    "&[Part { id: \"x\".to_string(), uri: \"x\".to_string(), norm_hash: \"hx\".to_string(), symbols: vec![\"foo\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![]"
+  },
+  {
+   "名字": "限定符號無對應Part回空",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), symbols: vec![\"Foo.bar\".to_string()], ..Default::default() }",
+    "&[Part { id: \"y\".to_string(), uri: \"y\".to_string(), norm_hash: \"hy\".to_string(), symbols: vec![\"other\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![]"
+  },
+  {
+   "名字": "多個符號命中同一Part去重",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), symbols: vec![\"Foo.bar\".to_string(), \"Bar.baz\".to_string()], ..Default::default() }",
+    "&[Part { id: \"x\".to_string(), uri: \"x\".to_string(), norm_hash: \"hx\".to_string(), symbols: vec![\"Foo.bar\".to_string(), \"Bar.baz\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![TargetRecord { target_id: \"x\".to_string(), uri: \"x\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"hx\".to_string()) }]"
+  },
+  {
+   "名字": "空code_parts回空",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), symbols: vec![\"Foo.bar\".to_string()], ..Default::default() }",
+    "&[]"
+   ],
+   "預期": "vec![]"
+  }
+ ]
+}

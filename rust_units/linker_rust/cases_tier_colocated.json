@@ -1,0 +1,77 @@
+{
+ "函式": "tier_colocated",
+ "題": [
+  {
+   "名字": "同位置命中resolved_uris與symbols",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), symbols: vec![\"foo\".to_string()], ..Default::default() }",
+    "&[\"src/a.rs\".to_string()]",
+    "&[Part { id: \"a\".to_string(), uri: \"src/a.rs\".to_string(), norm_hash: \"ha\".to_string(), symbols: vec![\"foo\".to_string()], ..Default::default() }, Part { id: \"b\".to_string(), uri: \"src/b.rs\".to_string(), norm_hash: \"hb\".to_string(), symbols: vec![\"foo\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![TargetRecord { target_id: \"a\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"ha\".to_string()) }]"
+  },
+  {
+   "名字": "uri不在resolved_uris不匹配",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), symbols: vec![\"foo\".to_string()], ..Default::default() }",
+    "&[\"src/c.rs\".to_string()]",
+    "&[Part { id: \"a\".to_string(), uri: \"src/a.rs\".to_string(), norm_hash: \"ha\".to_string(), symbols: vec![\"foo\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![]"
+  },
+  {
+   "名字": "符號不存在不匹配",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), symbols: vec![\"missing\".to_string()], ..Default::default() }",
+    "&[\"src/a.rs\".to_string()]",
+    "&[Part { id: \"a\".to_string(), uri: \"src/a.rs\".to_string(), norm_hash: \"ha\".to_string(), symbols: vec![\"foo\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![]"
+  },
+  {
+   "名字": "多符號命中同一Part去重",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), symbols: vec![\"foo\".to_string(), \"bar\".to_string()], ..Default::default() }",
+    "&[\"src/a.rs\".to_string()]",
+    "&[Part { id: \"a\".to_string(), uri: \"src/a.rs\".to_string(), norm_hash: \"ha\".to_string(), symbols: vec![\"foo\".to_string(), \"bar\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![TargetRecord { target_id: \"a\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"ha\".to_string()) }]"
+  },
+  {
+   "名字": "空resolved_uris回空",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), symbols: vec![\"foo\".to_string()], ..Default::default() }",
+    "&[]",
+    "&[Part { id: \"a\".to_string(), uri: \"src/a.rs\".to_string(), norm_hash: \"ha\".to_string(), symbols: vec![\"foo\".to_string()], ..Default::default() }]"
+   ],
+   "預期": "vec![]"
+  },
+  {
+   "名字": "空code_parts回空",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), symbols: vec![\"foo\".to_string()], ..Default::default() }",
+    "&[\"src/a.rs\".to_string()]",
+    "&[]"
+   ],
+   "預期": "vec![]"
+  }
+ ]
+}

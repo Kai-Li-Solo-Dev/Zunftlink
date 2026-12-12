@@ -1,0 +1,66 @@
+{
+ "函式": "link_all",
+ "題": [
+  {
+   "名字": "empty_inputs",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "&[]",
+    "&[]",
+    "&std::collections::HashMap::new()",
+    "&ScopeLedger::default()",
+    "&[]"
+   ],
+   "預期": "LinkerOutput { links: vec![], present_targets: vec![], uncovered_targets: vec![], excluded_refs: vec![], placeholder_refs: vec![] }"
+  },
+  {
+   "名字": "explicit_link_active_spec",
+   "reqs": [
+    5,
+    3,
+    2,
+    1
+   ],
+   "參數": [
+    "&[Part { id: \"s1\".to_string(), uri: \"src/s.rs\".to_string(), section_role: SectionRole::Active, explicit_links: vec![\"src/a.rs::foo\".to_string()], ..Default::default() }]",
+    "&[Part { id: \"src/a.rs::foo\".to_string(), uri: \"src/a.rs\".to_string(), symbols: vec![\"foo\".to_string()], ..Default::default() }]",
+    "&std::collections::HashMap::new()",
+    "&ScopeLedger::default()",
+    "&[]"
+   ],
+   "預期": "LinkerOutput { links: vec![LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"src/s.rs\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"linker.v2.explicit\".to_string()), spec_hash: None, targets: vec![TargetRecord { target_id: \"src/a.rs::foo\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], missing_refs: vec![], unresolved_refs: vec![] }], present_targets: vec![\"src/a.rs::foo\".to_string()], uncovered_targets: vec![], excluded_refs: vec![], placeholder_refs: vec![] }"
+  },
+  {
+   "名字": "non_binding_spec",
+   "reqs": [
+    5,
+    3
+   ],
+   "參數": [
+    "&[Part { id: \"s2\".to_string(), uri: \"src/s2.rs\".to_string(), section_role: SectionRole::Reference, norm_hash: \"h\".to_string(), ..Default::default() }]",
+    "&[]",
+    "&std::collections::HashMap::new()",
+    "&ScopeLedger::default()",
+    "&[]"
+   ],
+   "預期": "LinkerOutput { links: vec![LinkRecord { spec_id: \"s2\".to_string(), spec_uri: \"src/s2.rs\".to_string(), status: \"non_binding\".to_string(), rule_id: Some(\"linker.v2.non_binding\".to_string()), spec_hash: Some(\"h\".to_string()), targets: vec![], missing_refs: vec![], unresolved_refs: vec![] }], present_targets: vec![], uncovered_targets: vec![], excluded_refs: vec![], placeholder_refs: vec![] }"
+  },
+  {
+   "名字": "uncovered_targets_with_file_hashes",
+   "reqs": [
+    5,
+    4
+   ],
+   "參數": [
+    "&[Part { id: \"s1\".to_string(), uri: \"src/s.rs\".to_string(), section_role: SectionRole::Active, explicit_links: vec![\"src/a.rs::foo\".to_string()], ..Default::default() }]",
+    "&[Part { id: \"src/a.rs::foo\".to_string(), uri: \"src/a.rs\".to_string(), ..Default::default() }, Part { id: \"src/c.rs::bar\".to_string(), uri: \"src/c.rs\".to_string(), ..Default::default() }]",
+    "&std::collections::HashMap::from([(\"src/d.rs\".to_string(), \"h\".to_string())])",
+    "&ScopeLedger::default()",
+    "&[]"
+   ],
+   "預期": "LinkerOutput { links: vec![LinkRecord { spec_id: \"s1\".to_string(), spec_uri: \"src/s.rs\".to_string(), status: \"linked\".to_string(), rule_id: Some(\"linker.v2.explicit\".to_string()), spec_hash: None, targets: vec![TargetRecord { target_id: \"src/a.rs::foo\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], missing_refs: vec![], unresolved_refs: vec![] }], present_targets: vec![\"src/a.rs::foo\".to_string(), \"src/c.rs::bar\".to_string(), \"src/d.rs\".to_string()], uncovered_targets: vec![\"src/c.rs::bar\".to_string(), \"src/d.rs\".to_string()], excluded_refs: vec![], placeholder_refs: vec![] }"
+  }
+ ]
+}

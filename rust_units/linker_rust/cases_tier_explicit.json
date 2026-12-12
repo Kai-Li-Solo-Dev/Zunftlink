@@ -1,0 +1,75 @@
+{
+ "函式": "tier_explicit",
+ "題": [
+  {
+   "名字": "符號標的_命中code_parts",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"src/a.rs::foo\".to_string(), uri: \"src/a.rs\".to_string(), norm_hash: \"h1\".to_string(), explicit_links: vec![\"src/a.rs::foo\".to_string()], ..Default::default() }",
+    "&[Part { id: \"src/a.rs::foo\".to_string(), uri: \"src/a.rs\".to_string(), norm_hash: \"h1\".to_string(), ..Default::default() }]",
+    "&std::collections::HashMap::new()",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "(vec![TargetRecord { target_id: \"src/a.rs::foo\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"h1\".to_string()) }], RefBuckets { resolved: vec![], excluded: vec![], placeholder: vec![], unresolved: vec![], missing: vec![] })"
+  },
+  {
+   "名字": "空norm_hash時fingerprint為None",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"x::y\".to_string(), uri: \"x\".to_string(), norm_hash: \"\".to_string(), explicit_links: vec![\"x::y\".to_string()], ..Default::default() }",
+    "&[Part { id: \"x::y\".to_string(), uri: \"x\".to_string(), norm_hash: \"\".to_string(), ..Default::default() }]",
+    "&std::collections::HashMap::new()",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "(vec![TargetRecord { target_id: \"x::y\".to_string(), uri: \"x\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], RefBuckets { resolved: vec![], excluded: vec![], placeholder: vec![], unresolved: vec![], missing: vec![] })"
+  },
+  {
+   "名字": "重複explicit_links去重後依target_id排序",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), norm_hash: \"hs\".to_string(), explicit_links: vec![\"p1\".to_string(), \"p2\".to_string(), \"p1\".to_string()], ..Default::default() }",
+    "&[Part { id: \"p2\".to_string(), uri: \"u2\".to_string(), norm_hash: \"h2\".to_string(), ..Default::default() }, Part { id: \"p1\".to_string(), uri: \"u1\".to_string(), norm_hash: \"h1\".to_string(), ..Default::default() }]",
+    "&std::collections::HashMap::new()",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "(vec![TargetRecord { target_id: \"p1\".to_string(), uri: \"u1\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"h1\".to_string()) }, TargetRecord { target_id: \"p2\".to_string(), uri: \"u2\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"h2\".to_string()) }], RefBuckets { resolved: vec![], excluded: vec![], placeholder: vec![], unresolved: vec![], missing: vec![] })"
+  },
+  {
+   "名字": "空explicit_links與空code_parts得到空結果",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), norm_hash: \"hs\".to_string(), explicit_links: vec![], ..Default::default() }",
+    "&[]",
+    "&std::collections::HashMap::new()",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "(vec![], RefBuckets { resolved: vec![], excluded: vec![], placeholder: vec![], unresolved: vec![], missing: vec![] })"
+  },
+  {
+   "名字": "多個explicit_links皆命中保留各自標的",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), uri: \"s\".to_string(), norm_hash: \"hs\".to_string(), explicit_links: vec![\"a\".to_string(), \"b\".to_string()], ..Default::default() }",
+    "&[Part { id: \"a\".to_string(), uri: \"ua\".to_string(), norm_hash: \"ha\".to_string(), ..Default::default() }, Part { id: \"b\".to_string(), uri: \"ub\".to_string(), norm_hash: \"hb\".to_string(), ..Default::default() }]",
+    "&std::collections::HashMap::new()",
+    "&PathIndex::default()",
+    "&[]"
+   ],
+   "預期": "(vec![TargetRecord { target_id: \"a\".to_string(), uri: \"ua\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"ha\".to_string()) }, TargetRecord { target_id: \"b\".to_string(), uri: \"ub\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"hb\".to_string()) }], RefBuckets { resolved: vec![], excluded: vec![], placeholder: vec![], unresolved: vec![], missing: vec![] })"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "函式": "select_tier",
+ "題": [
+  {
+   "名字": "explicit_wins",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { ..Default::default() }",
+    "&[]",
+    "&HashMap::new()",
+    "&[]",
+    "vec![TargetRecord { target_id: \"e\".to_string(), uri: \"e\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }]"
+   ],
+   "預期": "(vec![TargetRecord { target_id: \"e\".to_string(), uri: \"e\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], Some(\"linker.v2.explicit\".to_string()))"
+  },
+  {
+   "名字": "qualified_when_no_explicit",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), symbols: vec![\"Foo.bar\".to_string()], ..Default::default() }",
+    "&[Part { id: \"x::Foo.bar\".to_string(), symbols: vec![\"Foo.bar\".to_string()], ..Default::default() }]",
+    "&HashMap::new()",
+    "&[]",
+    "vec![]"
+   ],
+   "預期": "(vec![TargetRecord { target_id: \"x::Foo.bar\".to_string(), uri: \"\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], Some(\"linker.v2.qualified\".to_string()))"
+  },
+  {
+   "名字": "colocated_when_no_qualified",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), symbols: vec![\"foo\".to_string()], ..Default::default() }",
+    "&[Part { id: \"x\".to_string(), uri: \"src/a.rs\".to_string(), symbols: vec![\"foo\".to_string()], ..Default::default() }]",
+    "&HashMap::new()",
+    "&[\"src/a.rs\".to_string()]",
+    "vec![]"
+   ],
+   "預期": "(vec![TargetRecord { target_id: \"x\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], Some(\"linker.v2.colocated\".to_string()))"
+  },
+  {
+   "名字": "unique_when_no_colocated",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), symbols: vec![\"foobar\".to_string()], ..Default::default() }",
+    "&[Part { id: \"x\".to_string(), symbols: vec![\"foobar\".to_string()], ..Default::default() }]",
+    "&HashMap::new()",
+    "&[]",
+    "vec![]"
+   ],
+   "預期": "(vec![TargetRecord { target_id: \"x\".to_string(), uri: \"\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }], Some(\"linker.v2.unique\".to_string()))"
+  },
+  {
+   "名字": "file_ref_when_no_unique",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { id: \"s\".to_string(), symbols: vec![], ..Default::default() }",
+    "&[]",
+    "&HashMap::from([(\"src/a.rs\".to_string(), \"h1\".to_string())])",
+    "&[\"src/a.rs\".to_string()]",
+    "vec![]"
+   ],
+   "預期": "(vec![TargetRecord { target_id: \"src/a.rs\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"file\".to_string(), fingerprint: Some(\"h1\".to_string()) }], Some(\"linker.v2.file_ref\".to_string()))"
+  },
+  {
+   "名字": "all_empty_returns_none",
+   "reqs": [
+    3
+   ],
+   "參數": [
+    "&Part { ..Default::default() }",
+    "&[]",
+    "&HashMap::new()",
+    "&[]",
+    "vec![]"
+   ],
+   "預期": "(vec![], None)"
+  }
+ ]
+}

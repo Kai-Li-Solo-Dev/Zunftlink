@@ -1,0 +1,25 @@
+{
+ "函式": "make_symbol_target",
+ "題": [
+  {
+   "名字": "建立 symbol target 含 fingerprint",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&Part { id: \"src/a.rs::foo\".to_string(), uri: \"src/a.rs\".to_string(), norm_hash: \"abc123\".to_string(), ..Default::default() }"
+   ],
+   "預期": "TargetRecord { target_id: \"src/a.rs::foo\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: Some(\"abc123\".to_string()) }"
+  },
+  {
+   "名字": "空 norm_hash 時 fingerprint 為 None",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "&Part { id: \"src/b.rs::bar\".to_string(), uri: \"src/b.rs\".to_string(), norm_hash: \"\".to_string(), ..Default::default() }"
+   ],
+   "預期": "TargetRecord { target_id: \"src/b.rs::bar\".to_string(), uri: \"src/b.rs\".to_string(), kind: \"symbol\".to_string(), fingerprint: None }"
+  }
+ ]
+}

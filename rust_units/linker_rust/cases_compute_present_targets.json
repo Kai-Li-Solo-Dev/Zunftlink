@@ -1,0 +1,60 @@
+{
+ "函式": "compute_present_targets",
+ "題": [
+  {
+   "名字": "empty",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&[]",
+    "&HashMap::new()"
+   ],
+   "預期": "Vec::<String>::new()"
+  },
+  {
+   "名字": "code_parts_only",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&[Part { id: \"b\".to_string(), ..Default::default() }, Part { id: \"a\".to_string(), ..Default::default() }]",
+    "&HashMap::new()"
+   ],
+   "預期": "vec![\"a\".to_string(), \"b\".to_string()]"
+  },
+  {
+   "名字": "file_hashes_only",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&[]",
+    "&HashMap::from([(\"c\".to_string(), \"h\".to_string()), (\"a\".to_string(), \"h\".to_string())])"
+   ],
+   "預期": "vec![\"a\".to_string(), \"c\".to_string()]"
+  },
+  {
+   "名字": "both_with_overlap",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&[Part { id: \"a\".to_string(), ..Default::default() }, Part { id: \"b\".to_string(), ..Default::default() }]",
+    "&HashMap::from([(\"b\".to_string(), \"h\".to_string()), (\"c\".to_string(), \"h\".to_string())])"
+   ],
+   "預期": "vec![\"a\".to_string(), \"b\".to_string(), \"c\".to_string()]"
+  },
+  {
+   "名字": "duplicate_ids",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "&[Part { id: \"a\".to_string(), ..Default::default() }, Part { id: \"a\".to_string(), ..Default::default() }]",
+    "&HashMap::new()"
+   ],
+   "預期": "vec![\"a\".to_string()]"
+  }
+ ]
+}

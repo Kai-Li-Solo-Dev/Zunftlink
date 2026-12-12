@@ -1,0 +1,27 @@
+{
+ "函式": "make_file_target",
+ "題": [
+  {
+   "名字": "file hash 存在時 fingerprint 有值",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"src/a.rs\"",
+    "&std::collections::HashMap::from([(\"src/a.rs\".to_string(), \"def456\".to_string())])"
+   ],
+   "預期": "TargetRecord { target_id: \"src/a.rs\".to_string(), uri: \"src/a.rs\".to_string(), kind: \"file\".to_string(), fingerprint: Some(\"def456\".to_string()) }"
+  },
+  {
+   "名字": "file hash 不存在時 fingerprint 為 None",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"src/b.rs\"",
+    "&std::collections::HashMap::<String, String>::new()"
+   ],
+   "預期": "TargetRecord { target_id: \"src/b.rs\".to_string(), uri: \"src/b.rs\".to_string(), kind: \"file\".to_string(), fingerprint: None }"
+  }
+ ]
+}
