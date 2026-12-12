@@ -21,21 +21,22 @@ Implement Base 2 of the v0.2 Swappable Adapter Layer: the **Format Readers & Ext
   - Extract backtick spans `` `...` ``: file-like tokens (containing `/` or ending with `.py`, `.rs`, `.md`, `.toml`, `.json`, `.ts`, `.js`, `.go`) into `paths`; identifier/qualified tokens into `symbols`; `--flag` or `UPPER_KEY` tokens into `literals`.
   - All returned lists are sorted and deduplicated.
 - `parse_markdown(uri: &str, text: &str) -> Vec<Part>`:
+  - Strip leading UTF-8 BOM (`\u{feff}`) before splitting lines.
   - Split document into heading sections (`#`..`####`, ignoring headings inside fenced code blocks), maintaining a breadcrumb stack (`H1 > H2 > H3`) and inheriting non-active section roles (`Reference`/`Snapshot`) to child headings unless overridden.
   - Collect reference-style link definitions `[id]: url` across the file.
   - Emit one `Part` per non-empty section (or `_root` if prose precedes the first heading) with `side: PartSide::Spec`, 1-based `start_line`..`end_line`, `norm_hash`, `section_role` (overridden to `SectionRole::Ignored` if `<!-- @ignore -->` is present), and disambiguated `id = "<uri>::<breadcrumb>"`.
 
 3. **TOML & `.toml.example` Reader (`parse_toml_file`)**:
 - `parse_toml_file(uri: &str, text: &str, side: PartSide) -> Vec<Part>`:
-  - Scan lines for `[section]` headers and `key = value` assignments (ignoring `#` comment lines and blank lines).
+  - Strip leading UTF-8 BOM (`\u{feff}`), then scan lines for `[section]` headers and `key = value` assignments (ignoring `#` comment lines and blank lines).
   - Emit one `Part` per section (or `_root` for top-level keys) with `id = "<uri>::<section>"` (disambiguated via `disambiguate_fqns`), 1-based `start_line`..`end_line`, `norm_hash`, `side`, `section_role: SectionRole::Active`, and sorted/deduped keys in `symbols` and `literals`.
 
 4. **Built-in Code Readers (`parse_python`, `parse_rust`)**:
 - `parse_python(uri: &str, text: &str) -> Vec<Part>`:
-  - Indentation-aware scanner extracting `class Name`, `def name` / `async def name` (nested methods use `Class.method`), and top-level `UPPER_CASE = ...` constants.
+  - Strip leading UTF-8 BOM (`\u{feff}`), then run indentation-aware scanner extracting `class Name`, `def name` / `async def name` (nested methods use `Class.method`), and top-level `UPPER_CASE = ...` constants.
   - Compute 1-based `start_line`..`end_line` enclosing range for each item, `norm_hash` of its slice, `symbols` containing the bare symbol name (and `Class.method` for methods), `side: PartSide::Code`, `section_role: SectionRole::Active`, and disambiguated `id = "<uri>::<qual_name>"`.
 - `parse_rust(uri: &str, text: &str) -> Vec<Part>`:
-  - Brace-depth-aware scanner extracting `fn`, `struct`, `enum`, `trait`, `const`, `static`, `mod`, and methods inside `impl Type` blocks (`Type::method`), supporting visibility/modifier prefixes (`pub`, `pub(...)`, `async`, `unsafe`, `const`).
+  - Strip leading UTF-8 BOM (`\u{feff}`), then run brace-depth-aware scanner extracting `fn`, `struct`, `enum`, `trait`, `const`, `static`, `mod`, and methods inside `impl Type` blocks (`Type::method`), supporting visibility/modifier prefixes (`pub`, `pub(...)`, `async`, `unsafe`, `const`).
   - Compute 1-based `start_line`..`end_line` enclosing range, `norm_hash` of its slice, `symbols` containing bare name (and `Type::method` for impl methods), `side: PartSide::Code`, `section_role: SectionRole::Active`, and disambiguated `id = "<uri>::<qual_name>"`.
 
 5. **External stdin/stdout JSON Reader Socket & Closed-Coverage Rollback (`parse_external_json_parts`, `run_external_reader`, `record_reader_failure`)**:

@@ -21,7 +21,7 @@
     "\"a.py\"",
     "\"def hi():\\n    return 1\\n\""
    ],
-   "預期": "vec![Part { id: \"a.py::hi\".into(), uri: \"a.py\".into(), side: PartSide::Code, start_line: 1, end_line: 2, norm_hash: \"4a4e72e73013\".into(), section_role: SectionRole::Active, symbols: vec![\"hi\".into()], literals: vec![], paths: vec![], explicit_links: vec![] }]"
+   "預期": "vec![Part { id: \"a.py::hi\".into(), uri: \"a.py\".into(), side: PartSide::Code, start_line: 1, end_line: 2, norm_hash: \"8f7b068efd31\".into(), section_role: SectionRole::Active, symbols: vec![\"hi\".into()], literals: vec![], paths: vec![], explicit_links: vec![] }]"
   },
   {
    "名字": "class_with_method_and_const",
@@ -32,7 +32,18 @@
     "\"app.py\"",
     "\"MAX = 5\\nclass App:\\n    def run(self):\\n        return 1\\n\""
    ],
-   "預期": "vec![Part { id: \"app.py::MAX\".into(), uri: \"app.py\".into(), side: PartSide::Code, start_line: 1, end_line: 1, norm_hash: \"9ecb03f4a911\".into(), section_role: SectionRole::Active, symbols: vec![\"MAX\".into()], literals: vec![], paths: vec![], explicit_links: vec![] }, Part { id: \"app.py::App\".into(), uri: \"app.py\".into(), side: PartSide::Code, start_line: 2, end_line: 4, norm_hash: \"e84b96ca84d2\".into(), section_role: SectionRole::Active, symbols: vec![\"App\".into()], literals: vec![], paths: vec![], explicit_links: vec![] }, Part { id: \"app.py::App.run\".into(), uri: \"app.py\".into(), side: PartSide::Code, start_line: 3, end_line: 4, norm_hash: \"da57520a0939\".into(), section_role: SectionRole::Active, symbols: vec![\"App.run\".into(), \"run\".into()], literals: vec![], paths: vec![], explicit_links: vec![] }]"
+   "預期": "vec![Part { id: \"app.py::MAX\".into(), uri: \"app.py\".into(), side: PartSide::Code, start_line: 1, end_line: 1, norm_hash: \"9ecb03f4a911\".into(), section_role: SectionRole::Active, symbols: vec![\"MAX\".into()], literals: vec![], paths: vec![], explicit_links: vec![] }, Part { id: \"app.py::App\".into(), uri: \"app.py\".into(), side: PartSide::Code, start_line: 2, end_line: 4, norm_hash: \"604951b75812\".into(), section_role: SectionRole::Active, symbols: vec![\"App\".into()], literals: vec![], paths: vec![], explicit_links: vec![] }, Part { id: \"app.py::App.run\".into(), uri: \"app.py\".into(), side: PartSide::Code, start_line: 3, end_line: 4, norm_hash: \"d48d538126f0\".into(), section_role: SectionRole::Active, symbols: vec![\"App.run\".into(), \"run\".into()], literals: vec![], paths: vec![], explicit_links: vec![] }]"
+  },
+  {
+   "名字": "utf8_bom_first_def_preserved",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"a.py\"",
+    "\"\\u{feff}def hi():\\n    return 1\\n\""
+   ],
+   "預期": "vec![Part { id: \"a.py::hi\".into(), uri: \"a.py\".into(), side: PartSide::Code, start_line: 1, end_line: 2, norm_hash: \"8f7b068efd31\".into(), section_role: SectionRole::Active, symbols: vec![\"hi\".into()], literals: vec![], paths: vec![], explicit_links: vec![] }]"
   }
  ]
 }
