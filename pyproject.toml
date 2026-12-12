@@ -1,0 +1,24 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "zunftlink"
+version = "0.2.0"
+description = "Type-checker for Specs — deterministic, zero-LLM Spec <-> Code drift checker"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Rust",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/Kai-Li-Solo-Dev/Zunftlink"
+Repository = "https://github.com/Kai-Li-Solo-Dev/Zunftlink"
+
+[tool.maturin]
+bindings = "bin"
