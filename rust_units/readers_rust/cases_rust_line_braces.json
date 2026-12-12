@@ -1,0 +1,55 @@
+{
+ "函式": "rust_line_braces",
+ "題": [
+  {
+   "名字": "plain_open_and_close",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"pub fn f() { 1 }\""
+   ],
+   "預期": "(1, 1)"
+  },
+  {
+   "名字": "char_literal_brace_and_line_comment",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"if ch == '{' { // }\""
+   ],
+   "預期": "(1, 0)"
+  },
+  {
+   "名字": "string_literal_with_escaped_quote_and_braces",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"let s = \\\"{\\\\\\\"}\\\"; }\""
+   ],
+   "預期": "(0, 1)"
+  },
+  {
+   "名字": "lifetimes_do_not_eat_brace",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"pub fn f<'a>(x: &'a str, y: &'static str) {\""
+   ],
+   "預期": "(1, 0)"
+  },
+  {
+   "名字": "escaped_char_literals",
+   "reqs": [
+    4
+   ],
+   "參數": [
+    "\"let q = '\\\\''; let b = '}'; let e = '\\\\\\\\'; {\""
+   ],
+   "預期": "(1, 0)"
+  }
+ ]
+}

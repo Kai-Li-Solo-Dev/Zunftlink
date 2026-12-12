@@ -1,2 +1,2 @@
 language: rust
-builder: config
+builder: gemma4

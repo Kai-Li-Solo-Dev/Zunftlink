@@ -213,15 +213,33 @@ pub fn apply_toml_config(cfg: &mut ScopeConfig, scope: &toml::Value) {
 pub fn load_scope_config(root_dir: &str) -> Result<ScopeConfig, String> {
     let mut cfg = default_scope_config();
     let path = std::path::Path::new(root_dir).join("zunftlink.toml");
+
     if !path.exists() {
-        cfg.config_hash = "default".into();
+        cfg.config_hash = "default".to_string();
         return Ok(cfg);
     }
+
     let bytes = std::fs::read(&path).map_err(|_| "io_error".to_string())?;
     cfg.config_hash = sha256_hex12(&bytes);
     let text = String::from_utf8(bytes).map_err(|_| "invalid_toml".to_string())?;
     let val: toml::Value = text.parse().map_err(|_| "invalid_toml".to_string())?;
-    let scope = val.get("scope").unwrap_or(&val);
+
+    let tbl = val.as_table().ok_or_else(|| "invalid_toml".to_string())?;
+    let scope = match (tbl.get("scope"), tbl.get("zunftlink"), tbl.len()) {
+        (Some(v), None, 1) | (None, Some(v), 1) => v,
+        (None, None, _) => &val,
+        _ => return Err("invalid_toml".into()),
+    };
+
+    let stbl = scope.as_table().ok_or_else(|| "invalid_toml".to_string())?;
+    let known = ["spec_globs", "exclude_dirs", "exclude_globs", "exclude_files", "placeholder_prefixes", "max_depth", "max_file_bytes", "extra_code_extensions"];
+
+    for k in stbl.keys() {
+        if !known.contains(&k.as_str()) {
+            return Err("invalid_toml".into());
+        }
+    }
+
     apply_toml_config(&mut cfg, scope);
     Ok(cfg)
 }

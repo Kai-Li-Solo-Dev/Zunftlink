@@ -247,28 +247,35 @@ pub fn build_path_index(ledger: &ScopeLedger) -> PathIndex {
     let mut basename_map: HashMap<String, Vec<String>> = HashMap::new();
     let mut lower_map: HashMap<String, String> = HashMap::new();
 
-    for raw in ledger.scanned_files.iter() {
+    for raw in &ledger.scanned_files {
         let p = normalize_rel_path(raw);
-        if p.is_empty() || !scanned_set.insert(p.clone()) {
+        if p.is_empty() || scanned_set.contains(&p) {
             continue;
         }
+        scanned_set.insert(p.clone());
         scanned_vec.push(p.clone());
         let base = p.rsplit('/').next().unwrap_or("").to_string();
-        basename_map.entry(base).or_default().push(p.clone());
-        lower_map.entry(p.to_lowercase()).or_insert(p.clone());
+        basename_map.entry(base).or_insert_with(Vec::new).push(p.clone());
+        lower_map.entry(p.to_lowercase()).or_insert(p);
     }
 
-    let mut excluded_files_set: HashSet<String> = HashSet::new();
-    for fe in ledger.excluded_files.iter() {
-        excluded_files_set.insert(normalize_rel_path(&fe.uri));
-    }
-
-    let excluded_dirs: Vec<String> = ledger
-        .excluded_dirs
-        .iter()
-        .map(|d| normalize_rel_path(d))
+    let mut excluded_files_set: HashSet<String> = ledger.excluded_files.iter()
+        .map(|fe| fe.uri.as_str())
+        .chain(ledger.ignored_other_files.iter().map(|s| s.as_str()))
+        .map(normalize_rel_path)
+        .filter(|p| !p.is_empty())
         .collect();
 
+    let all: Vec<String> = scanned_vec.iter().chain(excluded_files_set.iter()).cloned().collect();
+    for p in &all {
+        let mut cur: &str = p.as_str();
+        while let Some(i) = cur.rfind('/') {
+            cur = &cur[..i];
+            excluded_files_set.insert(cur.to_string());
+        }
+    }
+
+    let excluded_dirs: Vec<String> = ledger.excluded_dirs.iter().map(|d| normalize_rel_path(d)).collect();
     let scanned_sorted = sorted_unique(&scanned_vec);
 
     PathIndex {

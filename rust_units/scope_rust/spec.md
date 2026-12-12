@@ -6,12 +6,12 @@ Implement Base 1 of the v0.2 Swappable Adapter Layer: the **File Ledger Scope Ad
 ## Requirements
 
 ### REQ-1: Universal Defaults & `zunftlink.toml` Loader (`load_scope_config`)
-- Load optional `<root_dir>/zunftlink.toml` via `toml::Value` (if absent, return defaults with `config_hash = "default"`). If present, compute `config_hash = sha256_hex12(raw_bytes)`. If malformed TOML, return `Err(String)`.
+- Load optional `<root_dir>/zunftlink.toml` via `toml::Value` (if absent, return defaults with `config_hash = "default"`). If present, compute `config_hash = sha256_hex12(raw_bytes)`. If malformed TOML or schema violation, return `Err("invalid_toml")`.
 - Universal defaults (strictly build/VCS/meta only — NEVER hardcode repo conventions like `tests`, `experiments`, `archive`, `examples`, `benches`, `units`, or hidden `.*.md`):
   - `universal_exclude_dirs`: `[".git", "node_modules", "target", "dist", "build", "__pycache__", ".venv", ".pytest_cache"]`
   - `universal_exclude_file_prefixes` (case-insensitive basename prefix): `["license", "changelog", "contributing", "security"]`
   - Own output file `".zunftlink.json"` is ALWAYS excluded with reason `"own_output"` and must NEVER appear in `scanned_files`.
-- Configurable `zunftlink.toml` fields (read from top-level or `[scope]` table, optional, merged with defaults):
+- Configurable `zunftlink.toml` fields (fail-closed schema: read from `[scope]` sole top-level table, `[zunftlink]` backward-compatible sole top-level table, or top-level known keys; empty file is valid; any unknown top-level table/key, both `[scope]` and `[zunftlink]` together, non-table `[scope]`/`[zunftlink]`, or any unknown key inside the table MUST fail closed with `Err("invalid_toml")`):
   - `spec_globs: Vec<String>` (default: `["*.md", "docs/**/*.md", "*.toml.example"]`)
   - `exclude_dirs: Vec<String>` (default: `[]`, repo-specific directory names)
   - `exclude_globs: Vec<String>` (default: `[]`, repo-specific glob patterns such as `".*.md"`, `"tests/**"`)
