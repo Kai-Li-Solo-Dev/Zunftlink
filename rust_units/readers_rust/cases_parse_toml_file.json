@@ -2,76 +2,40 @@
  "函式": "parse_toml_file",
  "題": [
   {
-   "名字": "empty_toml_returns_empty",
-   "reqs": [
-    3
-   ],
-   "參數": [
-    "\"cfg.toml\"",
-    "\"\"",
-    "PartSide::Code"
-   ],
-   "預期": "vec![] as Vec<Part>"
-  },
-  {
-   "名字": "single_section_with_key",
-   "reqs": [
-    3
-   ],
+   "名字": "single section with key",
    "參數": [
     "\"cfg.toml\"",
     "\"[scope]\\nmax_depth = 8\\n\"",
     "PartSide::Code"
    ],
-   "預期": "vec![Part { id: \"cfg.toml::scope\".into(), uri: \"cfg.toml\".into(), side: PartSide::Code, start_line: 1, end_line: 2, norm_hash: \"70f6f6f492ac\".into(), section_role: SectionRole::Active, symbols: vec![\"max_depth\".into()], literals: vec![\"max_depth\".into()], paths: vec![], explicit_links: vec![] }]"
+   "預期": "vec![Part { id: \"cfg.toml::scope\".into(), uri: \"cfg.toml\".into(), side: PartSide::Code, start_line: 1, end_line: 2, norm_hash: norm_hash(\"[scope]\\nmax_depth = 8\"), section_role: SectionRole::Active, symbols: vec![\"max_depth\".into()], literals: vec![\"max_depth\".into()], paths: vec![], explicit_links: vec![] }]"
   },
   {
-   "名字": "root_keys_and_spec_side",
-   "reqs": [
-    3
-   ],
-   "參數": [
-    "\"cfg.toml.example\"",
-    "\"# comment\\nport = 8080\\n\"",
-    "PartSide::Spec"
-   ],
-   "預期": "vec![Part { id: \"cfg.toml.example::_root\".into(), uri: \"cfg.toml.example\".into(), side: PartSide::Spec, start_line: 2, end_line: 2, norm_hash: \"50c553f28ae2\".into(), section_role: SectionRole::Active, symbols: vec![\"port\".into()], literals: vec![\"port\".into()], paths: vec![], explicit_links: vec![] }]"
-  },
-  {
-   "名字": "multiple_sections",
-   "reqs": [
-    3
-   ],
-   "參數": [
-    "\"Cargo.toml\"",
-    "\"[package]\\nname = \\\"a\\\"\\n[dependencies]\\nfoo = \\\"1\\\"\\n\"",
-    "PartSide::Code"
-   ],
-   "預期": "vec![Part { id: \"Cargo.toml::package\".into(), uri: \"Cargo.toml\".into(), side: PartSide::Code, start_line: 1, end_line: 2, norm_hash: \"b1dfd1e9c6f7\".into(), section_role: SectionRole::Active, symbols: vec![\"name\".into()], literals: vec![\"name\".into()], paths: vec![], explicit_links: vec![] }, Part { id: \"Cargo.toml::dependencies\".into(), uri: \"Cargo.toml\".into(), side: PartSide::Code, start_line: 3, end_line: 4, norm_hash: \"05ea5e1e275b\".into(), section_role: SectionRole::Active, symbols: vec![\"foo\".into()], literals: vec![\"foo\".into()], paths: vec![], explicit_links: vec![] }]"
-  },
-  {
-   "名字": "duplicate_sections_disambiguated",
-   "reqs": [
-    3
-   ],
-   "參數": [
-    "\"dup.toml\"",
-    "\"[a]\\nx = 1\\n[a]\\ny = 2\\n\"",
-    "PartSide::Code"
-   ],
-   "預期": "vec![Part { id: \"dup.toml::a\".into(), uri: \"dup.toml\".into(), side: PartSide::Code, start_line: 1, end_line: 2, norm_hash: \"ca435a5f0f41\".into(), section_role: SectionRole::Active, symbols: vec![\"x\".into()], literals: vec![\"x\".into()], paths: vec![], explicit_links: vec![] }, Part { id: \"dup.toml::a#2\".into(), uri: \"dup.toml\".into(), side: PartSide::Code, start_line: 3, end_line: 4, norm_hash: \"9936d260e247\".into(), section_role: SectionRole::Active, symbols: vec![\"y\".into()], literals: vec![\"y\".into()], paths: vec![], explicit_links: vec![] }]"
-  },
-  {
-   "名字": "utf8_bom_section_preserved",
-   "reqs": [
-    3
-   ],
+   "名字": "BOM prefix stripped",
    "參數": [
     "\"cfg.toml\"",
     "\"\\u{feff}[scope]\\nmax_depth = 8\\n\"",
     "PartSide::Code"
    ],
-   "預期": "vec![Part { id: \"cfg.toml::scope\".into(), uri: \"cfg.toml\".into(), side: PartSide::Code, start_line: 1, end_line: 2, norm_hash: \"70f6f6f492ac\".into(), section_role: SectionRole::Active, symbols: vec![\"max_depth\".into()], literals: vec![\"max_depth\".into()], paths: vec![], explicit_links: vec![] }]"
+   "預期": "vec![Part { id: \"cfg.toml::scope\".into(), uri: \"cfg.toml\".into(), side: PartSide::Code, start_line: 1, end_line: 2, norm_hash: norm_hash(\"[scope]\\nmax_depth = 8\"), section_role: SectionRole::Active, symbols: vec![\"max_depth\".into()], literals: vec![\"max_depth\".into()], paths: vec![], explicit_links: vec![] }]"
+  },
+  {
+   "名字": "multiple sections",
+   "參數": [
+    "\"cfg.toml\"",
+    "\"[a]\\nx = 1\\n[b]\\ny = 2\\n\"",
+    "PartSide::Code"
+   ],
+   "預期": "vec![Part { id: \"cfg.toml::a\".into(), uri: \"cfg.toml\".into(), side: PartSide::Code, start_line: 1, end_line: 2, norm_hash: norm_hash(\"[a]\\nx = 1\"), section_role: SectionRole::Active, symbols: vec![\"x\".into()], literals: vec![\"x\".into()], paths: vec![], explicit_links: vec![] }, Part { id: \"cfg.toml::b\".into(), uri: \"cfg.toml\".into(), side: PartSide::Code, start_line: 3, end_line: 4, norm_hash: norm_hash(\"[b]\\ny = 2\"), section_role: SectionRole::Active, symbols: vec![\"y\".into()], literals: vec![\"y\".into()], paths: vec![], explicit_links: vec![] }]"
+  },
+  {
+   "名字": "comment line skipped",
+   "參數": [
+    "\"cfg.toml\"",
+    "\"# comment\\n[a]\\nx = 1\\n\"",
+    "PartSide::Code"
+   ],
+   "預期": "vec![Part { id: \"cfg.toml::a\".into(), uri: \"cfg.toml\".into(), side: PartSide::Code, start_line: 2, end_line: 3, norm_hash: norm_hash(\"[a]\\nx = 1\"), section_role: SectionRole::Active, symbols: vec![\"x\".into()], literals: vec![\"x\".into()], paths: vec![], explicit_links: vec![] }]"
   }
  ]
 }

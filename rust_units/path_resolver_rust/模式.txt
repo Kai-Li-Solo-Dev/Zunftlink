@@ -1,2 +1,2 @@
 語言：rust
-寫碼模型：config
+寫碼模型：gemma4

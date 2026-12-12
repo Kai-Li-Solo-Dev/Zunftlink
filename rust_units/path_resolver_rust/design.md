@@ -47,13 +47,18 @@
   - is_placeholder_ref("src/lib.rs", &[String::new()]) → false
 
 ### build_path_index
-- 拿到：ledger: &ScopeLedger
-- 交出：PathIndex
-- 要做的事：宣告 `scanned_set: HashSet<String>`、`scanned_vec: Vec<String>`、`basename_map: HashMap<String, Vec<String>>`、`lower_map: HashMap<String, String>`；對 `ledger.scanned_files.iter()` 迴圈，每個 `raw`（`&String`）：`let p = normalize_rel_path(raw)`；若 `p.is_empty() || !scanned_set.insert(p.clone())` 則 `continue`；`scanned_vec.push(p.clone())`；`let base = p.rsplit('/').next().unwrap().to_string()`；`basename_map.entry(base).or_default().push(p.clone())`；`lower_map.entry(p.to_lowercase()).or_insert(p.clone())`；宣告 `excluded_files_set: HashSet<String>`；對 `ledger.excluded_files.iter()` 迴圈（元素為 `FileEntry`）：`excluded_files_set.insert(normalize_rel_path(&fe.uri))`；`let excluded_dirs: Vec<String> = ledger.excluded_dirs.iter().map(|d| normalize_rel_path(d)).collect()`；`let scanned_sorted = sorted_unique(&scanned_vec)`；回傳 `PathIndex { scanned_set, excluded_files_set, excluded_dirs, lower_map, basename_map, scanned_sorted }`。
+- 拿到：`ledger: &ScopeLedger`
+- 交出：`PathIndex`
+- 要做的事：
+  1. 宣告 `scanned_set: HashSet<String>`、`scanned_vec: Vec<String>`、`basename_map: HashMap<String, Vec<String>>`、`lower_map: HashMap<String, String>`；對 `ledger.scanned_files.iter()` 迴圈，每個 `raw`：`let p = normalize_rel_path(raw);`；若 `p.is_empty() || scanned_set.contains(&p)` 則 `continue`；`scanned_set.insert(p.clone());`；`scanned_vec.push(p.clone());`；`let base = p.rsplit('/').next().unwrap_or("").to_string();`；`basename_map.entry(base).or_insert_with(Vec::new).push(p.clone());`；`lower_map.entry(p.to_lowercase()).or_insert(p);`。
+  2. 用 iterator chain 一次建 `excluded_files_set: HashSet<String>`（避免多餘迴圈與超行）：`let mut excluded_files_set: HashSet<String> = ledger.excluded_files.iter().map(|fe| fe.uri.as_str()).chain(ledger.ignored_other_files.iter().map(|s| s.as_str())).map(normalize_rel_path).filter(|p| !p.is_empty()).collect();`。
+  3. 蒐集所有已存在檔案路徑並補齊祖先目錄到 `excluded_files_set`（**不**塞進 `excluded_dirs`）：`let all: Vec<String> = scanned_vec.iter().chain(excluded_files_set.iter()).cloned().collect();`；對 `for p in &all`：`let mut cur: &str = p.as_str(); while let Some(i) = cur.rfind('/') { cur = &cur[..i]; excluded_files_set.insert(cur.to_string()); }`（`cur` 必須為 `&str`）。
+  4. `let excluded_dirs: Vec<String> = ledger.excluded_dirs.iter().map(|d| normalize_rel_path(d)).collect();`；`let scanned_sorted = sorted_unique(&scanned_vec);`；回傳 `PathIndex { scanned_set, excluded_files_set, excluded_dirs, lower_map, basename_map, scanned_sorted }`。
 - 例子：
   - 空 ledger（各欄位皆空）→ PathIndex::default()
-  - ledger.scanned_files = ["src/lib.rs"], excluded_files = [], excluded_dirs = [] → scanned_set={"src/lib.rs"}, scanned_sorted=["src/lib.rs"], basename_map={"lib.rs": ["src/lib.rs"]}, lower_map={"src/lib.rs": "src/lib.rs"}
-  - ledger.scanned_files = ["SRC/App.rs"], excluded_files = [FileEntry{uri:"a/b.rs", reason:""}], excluded_dirs = ["vendor"] → scanned_set={"SRC/App.rs"}, excluded_files_set={"a/b.rs"}, excluded_dirs=["vendor"], lower_map={"src/app.rs": "SRC/App.rs"}, basename_map={"App.rs": ["SRC/App.rs"]}
+  - ledger.scanned_files = ["src/lib.rs"], excluded_files = [], ignored_other_files = [], excluded_dirs = [] → scanned_set={"src/lib.rs"}, scanned_sorted=["src/lib.rs"], basename_map={"lib.rs": ["src/lib.rs"]}, lower_map={"src/lib.rs": "src/lib.rs"}, excluded_files_set={"src"}（祖先目錄前綴）, excluded_dirs=[]
+  - ledger.scanned_files = ["SRC/App.rs"], excluded_files = [FileEntry{uri:"a/b.rs", reason:""}], ignored_other_files = ["zunftlink.toml"], excluded_dirs = ["vendor"] → scanned_set={"SRC/App.rs"}, excluded_files_set={"a/b.rs", "a", "zunftlink.toml", "SRC"}（含祖先目錄 "a" 與 "SRC"）, excluded_dirs=["vendor"], lower_map={"src/app.rs": "SRC/App.rs"}, basename_map={"App.rs": ["SRC/App.rs"]}
+  - ledger.scanned_files = ["src/util/helpers.rs"], excluded_files = [], ignored_other_files = [], excluded_dirs = [] → excluded_files_set={"src/util", "src"}（兩層祖先目錄前綴，皆在 excluded_files_set 而非 excluded_dirs）
 
 ### is_excluded_path
 - 拿到：norm: &str, index: &PathIndex

@@ -1,4 +1,4 @@
 language: rust
 mode: direct
-writer: config
+builder: gemma4
 structure_map: ../../structure_map.md
