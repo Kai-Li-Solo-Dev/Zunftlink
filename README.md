@@ -1,5 +1,7 @@
 # Zunftlink
 
+English | [繁體中文](README.zh-TW.md)
+
 **Type-checker for Specs** — a fast, deterministic, zero-LLM Spec ↔ Code drift checker compiled into a single static Rust binary.
 
 Specs and code inevitably drift apart: code changes while the spec stays stale, symbols get renamed, or defaults silently shift. `zunftlink` scans your existing Markdown / TOML specs and Python / Rust / TOML code in milliseconds, maintains a byte-deterministic logical-FQN Link Map (`.zunftlink.json`), and emits fail-closed verdicts (`Clean`, `Suspect`, `Orphan`, `Lost`, `Undecided`) — without forcing you to rewrite your specs or adopt an LLM in the check loop.

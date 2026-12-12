@@ -1,7 +1,7 @@
 {
   "coverage": {
     "excluded_files": [
-      ".git",
+      ".zunftlink.json",
       "LICENSE",
       "structure_map.md"
     ],
@@ -183,12 +183,19 @@
   "links": [
     {
       "missing_refs": [],
-      "rule_id": null,
-      "spec_hash": "e93a8bb5aa50",
+      "rule_id": "linker.v2.file_ref",
+      "spec_hash": "1b58096e0a43",
       "spec_id": "README.md::Zunftlink",
       "spec_uri": "README.md",
-      "status": "unlinked",
-      "targets": [],
+      "status": "linked",
+      "targets": [
+        {
+          "fingerprint": "b38e3dcf5c92",
+          "kind": "file",
+          "target_id": "README.zh-TW.md",
+          "uri": "README.zh-TW.md"
+        }
+      ],
       "unresolved_refs": []
     },
     {
@@ -366,7 +373,7 @@
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "d607dbd2927d",
+          "fingerprint": "be18fc58a9e5",
           "kind": "file",
           "target_id": "README.md",
           "uri": "README.md"
@@ -789,7 +796,6 @@
     ".github/scripts/check_md_links.py::broken_links",
     ".github/scripts/check_md_links.py::main",
     ".github/scripts/check_md_links.py::tracked_markdown",
-    "README.zh-TW.md",
     "build.rs",
     "build.rs::body_after_types",
     "build.rs::main",
