@@ -1,0 +1,85 @@
+{
+ "函式": "strip_urls",
+ "題": [
+  {
+   "名字": "mixed_url_and_text",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"see https://x.com must\""
+   ],
+   "預期": "\"see must\".to_string()"
+  },
+  {
+   "名字": "empty_string",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"\""
+   ],
+   "預期": "\"\".to_string()"
+  },
+  {
+   "名字": "all_urls",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"http://a http://b\""
+   ],
+   "預期": "\"\".to_string()"
+  },
+  {
+   "名字": "multiple_whitespace_collapsed",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"  a   b  \""
+   ],
+   "預期": "\"a b\".to_string()"
+  },
+  {
+   "名字": "https_url_with_path",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"https://a.com/path?q=1 keep\""
+   ],
+   "預期": "\"keep\".to_string()"
+  },
+  {
+   "名字": "token_not_starting_with_http",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"xhttps://a\""
+   ],
+   "預期": "\"xhttps://a\".to_string()"
+  },
+  {
+   "名字": "url_with_punctuation_filtered",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"http://a, b\""
+   ],
+   "預期": "\"b\".to_string()"
+  },
+  {
+   "名字": "mixed_http_https_and_text",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"http://a https://b c\""
+   ],
+   "預期": "\"c\".to_string()"
+  }
+ ]
+}

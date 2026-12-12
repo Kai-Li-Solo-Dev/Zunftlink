@@ -1,0 +1,93 @@
+{
+ "函式": "flush_ascii_word",
+ "題": [
+  {
+   "名字": "camelCase_拆分",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&mut \"fooBar\".to_string()",
+    "&mut Vec::<String>::new()"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "停用詞_the",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&mut \"the\".to_string()",
+    "&mut Vec::<String>::new()"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "空字串",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&mut String::new()",
+    "&mut Vec::<String>::new()"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "snake_case_拆分",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&mut \"snake_case_foo\".to_string()",
+    "&mut Vec::<String>::new()"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "短詞_piece_len_小於3",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&mut \"aB\".to_string()",
+    "&mut Vec::<String>::new()"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "單一大寫開頭詞",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&mut \"ABCDef\".to_string()",
+    "&mut Vec::<String>::new()"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "含數字",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&mut \"abc123_xyz\".to_string()",
+    "&mut Vec::<String>::new()"
+   ],
+   "預期": "()"
+  },
+  {
+   "名字": "既有out內容",
+   "reqs": [
+    2
+   ],
+   "參數": [
+    "&mut \"fooBar\".to_string()",
+    "&mut vec![\"existing\".to_string()]"
+   ],
+   "預期": "()"
+  }
+ ]
+}

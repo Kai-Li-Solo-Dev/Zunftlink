@@ -1,0 +1,77 @@
+{
+ "函式": "render_fix_guide",
+ "題": [
+  {
+   "名字": "empty_items_renders_no_rules_message",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"myrepo\"",
+    "&Vec::<GuideItem>::new()",
+    "5usize"
+   ],
+   "預期": "\"# Fix Guide: myrepo\\n\\nNo unlinked high-value rules found.\\n\".to_string()"
+  },
+  {
+   "名字": "single_item_with_candidate",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"myrepo\"",
+    "&[GuideItem { spec_id: \"s1\".to_string(), spec_uri: \"a.md\".to_string(), start_line: 3, signals: vec![\"normative_rule\".to_string()], preview: \"must do x\".to_string(), candidates: vec![GuideCandidate { fqn: \"f\".to_string(), uri: \"b.rs\".to_string(), line: 10, score: 7 }] }]",
+    "5usize"
+   ],
+   "預期": "\"# Fix Guide: myrepo\\n\\nFound 1 unlinked high-value rule(s).\\n\\n1. `s1` — `a.md:L3` [normative_rule]\\n   > must do x\\n   - `f` — `b.rs:L10` (score 7)\\n\\n\".to_string()"
+  },
+  {
+   "名字": "single_item_without_candidates",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"myrepo\"",
+    "&[GuideItem { spec_id: \"s1\".to_string(), spec_uri: \"a.md\".to_string(), start_line: 3, signals: vec![\"normative_rule\".to_string()], preview: \"must do x\".to_string(), candidates: Vec::<GuideCandidate>::new() }]",
+    "5usize"
+   ],
+   "預期": "\"# Fix Guide: myrepo\\n\\nFound 1 unlinked high-value rule(s).\\n\\n1. `s1` — `a.md:L3` [normative_rule]\\n   > must do x\\n   *(none — likely policy/doc-only -> consider `<!-- @ignore -->`)*\\n\\n\".to_string()"
+  },
+  {
+   "名字": "max_items_truncates_and_reports_more",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"myrepo\"",
+    "&[GuideItem { spec_id: \"s1\".to_string(), spec_uri: \"a.md\".to_string(), start_line: 3, signals: vec![\"normative_rule\".to_string()], preview: \"must do x\".to_string(), candidates: vec![GuideCandidate { fqn: \"f\".to_string(), uri: \"b.rs\".to_string(), line: 10, score: 7 }] }, GuideItem { spec_id: \"s2\".to_string(), spec_uri: \"b.md\".to_string(), start_line: 5, signals: vec![\"numeric_limit\".to_string()], preview: \"5 分鐘\".to_string(), candidates: Vec::<GuideCandidate>::new() }]",
+    "1usize"
+   ],
+   "預期": "\"# Fix Guide: myrepo\\n\\nFound 2 unlinked high-value rule(s).\\n\\n1. `s1` — `a.md:L3` [normative_rule]\\n   > must do x\\n   - `f` — `b.rs:L10` (score 7)\\n\\n... and 1 more items.\\n\".to_string()"
+  },
+  {
+   "名字": "max_items_zero_renders_all_items",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"myrepo\"",
+    "&[GuideItem { spec_id: \"s1\".to_string(), spec_uri: \"a.md\".to_string(), start_line: 3, signals: vec![\"normative_rule\".to_string()], preview: \"must do x\".to_string(), candidates: vec![GuideCandidate { fqn: \"f\".to_string(), uri: \"b.rs\".to_string(), line: 10, score: 7 }] }, GuideItem { spec_id: \"s2\".to_string(), spec_uri: \"b.md\".to_string(), start_line: 5, signals: vec![\"numeric_limit\".to_string()], preview: \"5 分鐘\".to_string(), candidates: Vec::<GuideCandidate>::new() }]",
+    "0usize"
+   ],
+   "預期": "\"# Fix Guide: myrepo\\n\\nFound 2 unlinked high-value rule(s).\\n\\n1. `s1` — `a.md:L3` [normative_rule]\\n   > must do x\\n   - `f` — `b.rs:L10` (score 7)\\n\\n2. `s2` — `b.md:L5` [numeric_limit]\\n   > 5 分鐘\\n   *(none — likely policy/doc-only -> consider `<!-- @ignore -->`)*\\n\\n\".to_string()"
+  },
+  {
+   "名字": "multiple_signals_and_candidates",
+   "reqs": [
+    5
+   ],
+   "參數": [
+    "\"myrepo\"",
+    "&[GuideItem { spec_id: \"s1\".to_string(), spec_uri: \"a.md\".to_string(), start_line: 3, signals: vec![\"normative_rule\".to_string(), \"numeric_limit\".to_string()], preview: \"must 5 分鐘\".to_string(), candidates: vec![GuideCandidate { fqn: \"f\".to_string(), uri: \"b.rs\".to_string(), line: 10, score: 7 }, GuideCandidate { fqn: \"g\".to_string(), uri: \"c.rs\".to_string(), line: 20, score: 3 }] }]",
+    "5usize"
+   ],
+   "預期": "\"# Fix Guide: myrepo\\n\\nFound 1 unlinked high-value rule(s).\\n\\n1. `s1` — `a.md:L3` [normative_rule, numeric_limit]\\n   > must 5 分鐘\\n   - `f` — `b.rs:L10` (score 7)\\n   - `g` — `c.rs:L20` (score 3)\\n\\n\".to_string()"
+  }
+ ]
+}

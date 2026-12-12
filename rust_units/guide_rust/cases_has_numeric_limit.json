@@ -1,0 +1,355 @@
+{
+ "函式": "has_numeric_limit",
+ "題": [
+  {
+   "名字": "chinese_minutes_with_space",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"5 分鐘\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_ms_no_space",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10ms\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_ms_with_space",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 ms\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_ms_followed_by_letter",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10msx\""
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "no_digits",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"abc\""
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "chinese_minutes_no_space",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"5分鐘\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_hours",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"3 小時\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_lines",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"2 行\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_times",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"1 次\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_seconds",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"30 秒\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_days",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"7 天\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_places",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"4 處\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_items",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"6 個\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "chinese_percent",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"50%\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_sec",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 sec\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_seconds",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 seconds\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_min",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 min\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_minutes",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 minutes\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_hours",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 hours\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_days",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 days\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_mb",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 mb\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_mib",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 mib\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_kb",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 kb\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_gb",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 gb\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_bytes",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 bytes\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_retries",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"3 retries\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_ms_followed_by_letter_with_space",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 msx\""
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "english_m_not_a_unit",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10m\""
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "digits_only",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10\""
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "chinese_percent_with_space",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 %\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "url_only_containing_numeric_limit",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"https://x.com/10ms\""
+   ],
+   "預期": "false"
+  },
+  {
+   "名字": "numeric_limit_before_url",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10ms https://x\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_ms_followed_by_punctuation",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 ms.\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_ms_followed_by_underscore",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 ms_\""
+   ],
+   "預期": "true"
+  },
+  {
+   "名字": "english_ms_followed_by_digit",
+   "reqs": [
+    1
+   ],
+   "參數": [
+    "\"10 ms1\""
+   ],
+   "預期": "true"
+  }
+ ]
+}
