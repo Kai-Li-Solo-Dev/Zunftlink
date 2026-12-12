@@ -14,11 +14,25 @@ Specs and code inevitably drift apart: code changes while the spec stays stale, 
 
 ## Installation
 
+### Prebuilt static binaries (recommended for AI sandboxes & CI — no Python or Rust required)
+
+Download the archive for your platform from [GitHub Releases](https://github.com/Kai-Li-Solo-Dev/Zunftlink/releases) (`zunftlink-linux-x86_64-musl.tar.gz`, `zunftlink-macos-aarch64.tar.gz`, `zunftlink-windows-x86_64.zip`) and verify with `SHA256SUMS`:
+
+```bash
+curl -sLO https://github.com/Kai-Li-Solo-Dev/Zunftlink/releases/latest/download/zunftlink-linux-x86_64-musl.tar.gz
+curl -sLO https://github.com/Kai-Li-Solo-Dev/Zunftlink/releases/latest/download/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing
+tar -xzf zunftlink-linux-x86_64-musl.tar.gz
+./zunftlink --help
+```
+
+### PyPI (prebuilt binary wheels)
+
 ```bash
 pip install zunftlink
 ```
 
-Or build from source with Rust (`cargo`):
+### From source (Rust `cargo`)
 
 ```bash
 cargo build --release
@@ -44,6 +58,26 @@ zunftlink guide . --all
 zunftlink clear .
 ```
 
+## Verdicts
+
+Every linked spec receives exactly one fail-closed verdict from `core_verdict`:
+
+| Verdict | Meaning | What to do |
+|---|---|---|
+| `Clean` | Both ends exist, zero missing/unresolved refs, and all 12-hex fingerprints match | Nothing — proven in sync |
+| `Suspect` | Both ends still link, but code or spec content changed | Review and update the stale side, then re-`scan` |
+| `Orphan` | A linked spec, target symbol/file, or referenced file disappeared | Fix the broken reference or remove the obsolete spec |
+| `Lost` | Both ends still exist, but the link target set changed (e.g., symbol renamed) | Re-link or update the spec to match the new target |
+| `Undecided` | Cannot prove `Clean` (unreadable/binary/oversized file, or ambiguous/case-mismatched ref) | Resolve ambiguity or mark non-binding prose with `<!-- @ignore -->` |
+
+## First-Time Onboarding (Day-0 → `exit 0`)
+
+On existing repositories, your first `zunftlink check .` may report `Undecided` on example paths or prose-only sections:
+
+1. Run `zunftlink scan .` and inspect `zunftlink check . --json`.
+2. Add repo-specific exclusions or placeholder prefixes under `[scope]` in `zunftlink.toml`, and add `<!-- @ignore -->` to purely descriptive sections.
+3. Re-run `zunftlink scan .` to refresh the baseline — `zunftlink check .` now exits `0` until real drift occurs.
+
 ## Explicit Directives in Markdown Specs
 
 - Link a prose rule explicitly to a code symbol or file:
@@ -61,7 +95,7 @@ zunftlink clear .
 `zunftlink` works out of the box with universal build/VCS defaults (`.git`, `node_modules`, `target`, `dist`, `build`, `__pycache__`, `.venv`, `LICENSE*`, `CHANGELOG*`, and `.zunftlink.json` self-exclusion). Repo-specific exclusions live in `zunftlink.toml`:
 
 ```toml
-[zunftlink]
+[scope]
 spec_globs = ["*.md", "docs/**/*.md", "*.toml.example"]
 exclude_dirs = ["vendor", "generated"]
 exclude_files = ["NOTES.md"]
@@ -83,16 +117,20 @@ Two-part architecture built from 7 cohesive Rust units (inspired by SCIP, Doorst
 
 ## Real-World Benchmarks (v0.2 Release Binary)
 
-Measured on real repositories (single static Rust binary, 0 LLM):
+Measured across 10 real repositories (single static Rust binary, 0 LLM, 0 crashes, 0 pre-gate errors):
 
 | Repository | Full Scan (v0.2 Rust) | Proven Clean | Undecided (Fail-Closed) | High-Value Guide Items |
 |---|---:|---:|---:|---:|
 | `zunftlink` | **15 ms** | 18 | 21 | 46 |
+| `pallets/flask` | **15 ms** | 0 | 0 | 2 |
 | `encode/httpx` | **26 ms** *(15.4x vs v0.1)* | 60 | 3 | 32 |
+| `serde-rs/serde` | **32 ms** | 0 | 0 | 4 |
 | `zunenv` | **32 ms** | 56 | 24 | 129 |
 | `BurntSushi/ripgrep` | **57 ms** *(14.4x vs v0.1)* | 27 | 7 | 20 |
+| `sharkdp/bat` | **66 ms** | 33 | 1 | 45 |
 | `Zunft` | **285 ms** | 86 | 185 | 192 |
 | `PyO3/pyo3` | **487 ms** *(13.8x vs v0.1)* | 215 | 12 | 57 |
+| `fastapi/fastapi` *(15,168 multi-lang specs)* | **7,309 ms** | 3,489 | 625 | 1,097 |
 
 ## Built with Zunft
 
